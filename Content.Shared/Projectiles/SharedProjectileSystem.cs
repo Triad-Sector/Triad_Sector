@@ -143,6 +143,10 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             || component.ProjectileSpent || component is { Weapon: null, OnlyCollideWhenShot: true })
             return;
 
+        // Triad - the client gun prediction system handles its own predicted projectiles
+        if (_net.IsClient && HasComp<PredictedProjectileClientComponent>(uid))
+            return;
+
         ProjectileCollide((uid, component, args.OurBody), args.OtherEntity);
     }
 
@@ -250,6 +254,10 @@ public abstract partial class SharedProjectileSystem : EntitySystem
                 _sharedCameraRecoil.KickCamera(target, direction);
             }
         }
+
+        // Triad - client copies stop after their first hit, the server decides penetration
+        if (_net.IsClient && IsClientSide(uid))
+            component.ProjectileSpent = true;
 
         Dirty(uid, component);
         if (!predicted && component.DeleteOnCollide && component.ProjectileSpent && (_net.IsServer || IsClientSide(uid)))

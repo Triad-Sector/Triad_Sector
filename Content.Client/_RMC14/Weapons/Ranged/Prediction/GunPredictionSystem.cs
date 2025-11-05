@@ -162,7 +162,8 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
         var ev = new PredictedProjectileHitEvent(ent.Owner.Id, hit);
         RaiseNetworkEvent(ev);
 
-        _projectile.ProjectileCollide((ent, projectile, physics), args.OtherEntity, predicted: true);
+        ent.Comp.Hit = true;
+        _projectile.ProjectileCollide((ent, projectile, physics), args.OtherEntity);
     }
 
     private void OnServerProjectileStartup(Entity<PredictedProjectileServerComponent> ent, ref ComponentStartup args)
@@ -170,12 +171,15 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
         if (!GunPrediction)
             return;
 
-        // Keep the server's projectile visible for the shooter so they can see it
-        // Impact effects will be handled on the server side
-        if (ent.Comp.ClientEnt == _player.LocalEntity && _spriteQuery.TryComp(ent, out var sprite))
-        {
-            _sprite.SetVisible((ent.Owner, sprite), true);
-        }
+        // The shooter already sees their own predicted copy
+        if (ent.Comp.ClientEnt == null || ent.Comp.ClientEnt != _player.LocalEntity)
+            return;
+
+        if (_ignorePredictionHideQuery.HasComp(ent))
+            return;
+
+        if (_spriteQuery.TryComp(ent, out var sprite))
+            _sprite.SetVisible((ent.Owner, sprite), false);
     }
 
     public override void Update(float frameTime)
@@ -184,14 +188,6 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
 
         if (!_timing.IsFirstTimePredicted)
             return;
-
-        // Ensure server projectiles are visible for the shooter
-        var serverProjectiles = EntityQueryEnumerator<PredictedProjectileServerComponent, SpriteComponent>();
-        while (serverProjectiles.MoveNext(out var uid, out var serverProjectile, out var sprite))
-        {
-            if (serverProjectile.ClientEnt == _player.LocalEntity && !sprite.Visible)
-                _sprite.SetVisible((uid, sprite), true);
-        }
 
         // TODO gun prediction remove this once the client reliably detects collisions
         var projectiles = EntityQueryEnumerator<PredictedProjectileClientComponent, ProjectileComponent, PhysicsComponent>();
@@ -310,8 +306,8 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
             var ev = new PredictedProjectileHitEvent(uid.Id, hit);
             RaiseNetworkEvent(ev);
 
-            // Impact effects will be handled on the server side
-            _projectile.ProjectileCollide((uid, projectile, physics), filteredContacts.First(), null, true);
+            predicted.Hit = true;
+            _projectile.ProjectileCollide((uid, projectile, physics), filteredContacts.First());
         }
 
         var predictedQuery = EntityQueryEnumerator<PredictedProjectileHitComponent, SpriteComponent, TransformComponent>();
