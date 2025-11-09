@@ -1,3 +1,11 @@
+// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
+// SPDX-FileCopyrightText: 2025 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 Toaster <mrtoastymyroasty@gmail.com>
+// SPDX-FileCopyrightText: 2025 Toastermeister <215405651+Toastermeister@users.noreply.github.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using System.Linq;
 using Content.Client.Projectiles;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
@@ -105,6 +113,10 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
             return;
         }
 
+        // Skip collision with shooter and weapon if IgnoreShooter is true, matching SharedProjectileSystem.PreventCollision behavior
+        if (projectile.IgnoreShooter && (args.OtherEntity == projectile.Shooter || args.OtherEntity == projectile.Weapon))
+            return;
+
         var netEnt = GetNetEntity(args.OtherEntity);
         var pos = _transform.GetMapCoordinates(args.OtherEntity);
         var hit = new HashSet<(NetEntity, MapCoordinates)> { (netEnt, pos) };
@@ -153,8 +165,22 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
             if (contacts.Count == 0)
                 continue;
 
-            var hit = new HashSet<(NetEntity, MapCoordinates)>();
+            // Filter out shooter and weapon if IgnoreShooter is true, matching SharedProjectileSystem.PreventCollision behavior
+            var filteredContacts = new List<EntityUid>();
             foreach (var contact in contacts)
+            {
+                // Skip shooter and weapon to prevent immediate collision at spawn point
+                if (projectile.IgnoreShooter && (contact == projectile.Shooter || contact == projectile.Weapon))
+                    continue;
+
+                filteredContacts.Add(contact);
+            }
+
+            if (filteredContacts.Count == 0)
+                continue;
+
+            var hit = new HashSet<(NetEntity, MapCoordinates)>();
+            foreach (var contact in filteredContacts)
             {
                 var netEnt = GetNetEntity(contact);
                 var pos = _transform.GetMapCoordinates(contact);
@@ -165,7 +191,7 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
             RaiseNetworkEvent(ev);
 
             // Impact effects will be handled on the server side
-            _projectile.ProjectileCollide((uid, projectile, physics), contacts.First(), null, true);
+            _projectile.ProjectileCollide((uid, projectile, physics), filteredContacts.First(), null, true);
         }
 
         var predictedQuery = EntityQueryEnumerator<PredictedProjectileHitComponent, SpriteComponent, TransformComponent>();
