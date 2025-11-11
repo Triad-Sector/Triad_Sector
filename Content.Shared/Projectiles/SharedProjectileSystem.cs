@@ -272,7 +272,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             var targetName = ToPrettyString(target);
             var damageAmount = modifiedDamage.GetTotal();
             _adminLogger.Add(LogType.BulletHit,
-                HasComp<ActorComponent>(target) ? LogImpact.Extreme : LogImpact.High,
+                HasComp<ActorComponent>(target) ? LogImpact.Low : LogImpact.Medium,
                 $"Projectile {projectileName:projectile} shot by {shooterName:source} hit {targetName:target} and dealt {damageAmount:damage} damage");
         }
 
