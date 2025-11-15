@@ -216,7 +216,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             ? _transform.ToCoordinates(collisionCoordinates.Value)
             : Transform(projectile).Coordinates;
         var otherName = ToPrettyString(target);
-        
+
         // Calculate direction for camera recoil, ensuring it's valid
         var velocity = ourBody.LinearVelocity;
         Vector2 direction = Vector2.Zero;
@@ -228,7 +228,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             if (!float.IsFinite(direction.X) || !float.IsFinite(direction.Y))
                 direction = Vector2.Zero;
         }
-        
+
         DamageSpecifier modifiedDamage;
         if (_net.IsServer)
         {
