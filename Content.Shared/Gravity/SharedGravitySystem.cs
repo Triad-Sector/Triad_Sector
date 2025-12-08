@@ -1,4 +1,5 @@
 using Content.Shared._NF.Clothing.Components; // Triad
+using Content.Shared._EE.Flight; // DeltaV - Harpy Flight
 using Content.Shared.Alert;
 using Content.Shared.Clothing; // Triad
 using Content.Shared.Inventory;
@@ -13,6 +14,17 @@ using Robust.Shared.Timing;
 namespace Content.Shared.Gravity
 {
     public abstract partial class SharedGravitySystem : EntitySystem
+    [Dependency] protected readonly IGameTiming Timing = default!;
+    [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] private readonly SharedFlightSystem _flight = default!; // DeltaV - Harpy Flight
+
+    public static readonly ProtoId<AlertPrototype> WeightlessAlert = "Weightless";
+
+    protected EntityQuery<GravityComponent> GravityQuery;
+    private EntityQuery<GravityAffectedComponent> _weightlessQuery;
+    private EntityQuery<PhysicsComponent> _physicsQuery;
+
+    public override void Initialize()
     {
         [Dependency] protected IGameTiming Timing = default!;
         [Dependency] private AlertsSystem _alerts = default!;
@@ -62,6 +74,14 @@ namespace Content.Shared.Gravity
             RaiseLocalEvent(uid, ref ev);
             if (ev.Handled)
                 return ev.IsWeightless;
+        if (_flight.IsFlying(entity.Owner)) // DeltaV - Harpy Flight
+            return true;
+
+        // Check if something other than the grid or map is overriding our gravity
+        var ev = new IsWeightlessEvent();
+        RaiseLocalEvent(entity, ref ev);
+        if (ev.Handled)
+            return ev.IsWeightless;
 
             if (!Resolve(uid, ref xform))
                 return true;
