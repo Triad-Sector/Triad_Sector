@@ -1,3 +1,12 @@
+// SPDX-FileCopyrightText: 2023 Pieter-Jan Briers <pieterjan.briers@gmail.com>
+// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2024 Roudenn <149893554+Roudenn@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 taydeo <td12233a@gmail.com>
+// SPDX-FileCopyrightText: 2026 alex-infdev <185717397+alex-infdev@users.noreply.github.com>
+//
+// SPDX-License-Identifier: MIT
+
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Utility;
@@ -63,6 +72,12 @@ public sealed partial class GrapplingGunComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public EntityUid? Projectile;
+
+    /// <summary>
+    /// Tracks the client-side predicted projectile entity so it can be cleaned up cleanly on the client visually.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite)]
+    public EntityUid? ClientProjectile;
 
     /// <summary>
     /// Whether or not the grappling gun is currently reeling in
