@@ -25,3 +25,4 @@ jobs:
         run: |
           git fetch origin
           git reset --hard origin/main
+          git push origin test-merge --force
