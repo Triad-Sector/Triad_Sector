@@ -6505,3 +6505,12 @@ Entries:
   id: 2758
   time: '2026-11-28T03:37:06.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/860
+- author: Malfaltto
+  changes:
+    - type: Tweak
+      message: >-
+        Crusher and Crusher Glaive now fire with leftclick, and wideswing with
+        rightclick.
+  id: 2759
+  time: '2026-11-28T20:58:55.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/865
