@@ -854,10 +854,9 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
     private void AlertItemLoss(EntityUid player, Guid? boxId, EntityUid? item, string reason)
     {
         var itemText = item is { } i && Exists(i) ? ToPrettyString(i) : "unknown item";
-        _adminLogger.Add(LogType.Action, LogImpact.Extreme,
-            $"SAFETY DEPOSIT BOX ITEM LOSS Due to system error: {ToPrettyString(player):actor}, box {boxId}, {itemText} - {reason}");
-        Log.Error($"Safety deposit box item loss: box {boxId}, {itemText} - {reason}");
-        _chat.SendAdminAlert(player, $"Safety deposit box item fault Detected Expect A potental A-HELP check Alogs: box {boxId}, {itemText} - {reason}");
+        _adminLogger.Add(LogType.Action, LogImpact.Medium,
+            $"SAFETY DEPOSIT BOX ITEM LOSS. System error: {ToPrettyString(player):actor}, box {boxId}, {itemText} - {reason}");
+        _chat.SendAdminAlert(player, $"Safety deposit box item fault detected. Check admin logs: box {boxId}, {itemText} - {reason}");
     }
     // triad end
     private void OnSlotChanged(EntityUid uid, SafetyDepositConsoleComponent component, ContainerModifiedMessage args)
