@@ -6521,3 +6521,12 @@ Entries:
   id: 2760
   time: '2026-11-28T21:21:05.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/866
+- author: GhostC10
+  changes:
+    - type: Add
+      message: Various TDF rules and SOP clarifications
+    - type: Remove
+      message: Drone core TCC payouts
+  id: 2761
+  time: '2026-11-28T21:54:32.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/867
