@@ -26,5 +26,6 @@ jobs:
       - name: Fetch and merge PR branch
         run: |
           git fetch origin pull/${{ github.event.pull_request.number }}/head:pr-${{ github.event.pull_request.number }}
-          git merge --squash pr-${{ github.event.pull_request.number }} -m "Test merge PR #${{ github.event.pull_request.number }}"
+          git merge --squash pr-${{ github.event.pull_request.number }}
+          git commit -m "Test merge for PR #${{ github.event.pull_request.number }}"
           git push origin test-merge
