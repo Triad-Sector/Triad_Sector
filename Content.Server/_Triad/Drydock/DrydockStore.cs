@@ -1996,7 +1996,7 @@ public sealed partial class DrydockStore
             if (ship == null || ship.OwnerUserId != ownerUserId)
                 return DrydockBerthResult.NotFound;
 
-            if (ship.State != DrydockShipState.Stored)
+            if (ship.State is not (DrydockShipState.Stored or DrydockShipState.Impounded))
                 return DrydockBerthResult.WrongState;
 
             var now = DateTime.UtcNow;

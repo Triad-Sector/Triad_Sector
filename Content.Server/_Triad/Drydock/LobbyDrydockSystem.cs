@@ -4,6 +4,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
+using Content.Server.Preferences.Managers;
 using Content.Shared._NF.Shipyard.BUI;
 using Content.Shared._Triad.CCVar;
 using Content.Shared._Triad.Drydock;
@@ -21,6 +22,7 @@ public sealed partial class LobbyDrydockSystem : EntitySystem
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private DrydockStore _drydockStore = default!;
     [Dependency] private DrydockSystem _drydock = default!;
+    [Dependency] private IServerPreferencesManager _prefs = default!;
 
     private const string DeleteReason = "Deleted by player";
 
@@ -33,30 +35,49 @@ public sealed partial class LobbyDrydockSystem : EntitySystem
         _sawmill = LogManager.GetSawmill("lobby.drydock");
     }
 
-    [SubscribeNetworkEvent]
-    private async void OnLobbyDrydockBerthInfoRequest(LobbyDrydockBerthInfoRequest ev, EntitySessionEventArgs args)
+    /// <summary>Runs a handler's work so a throw is logged instead of escaping an async void.</summary>
+    private async void Run(ICommonSession player, string what, Func<Task> work)
     {
-        var session = args.SenderSession;
-        await ProcessBerthInfoRequest(session);
+        try
+        {
+            await work();
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Lobby drydock {what} for {player} threw: {e}");
+        }
     }
 
     [SubscribeNetworkEvent]
-    private async void OnLobbyDrydockDeleteShipMessage(LobbyDrydockDeleteShipMessage ev, EntitySessionEventArgs args)
+    private void OnLobbyDrydockBerthInfoRequest(LobbyDrydockBerthInfoRequest ev, EntitySessionEventArgs args)
     {
-        var (success, shipName) = await TryDeleteStoredShip(args.SenderSession, ev.ShipId, ev.ConfirmText);
+        Run(args.SenderSession, "berth info", () => ProcessBerthInfoRequest(args.SenderSession));
+    }
+
+    [SubscribeNetworkEvent]
+    private void OnLobbyDrydockDeleteShipMessage(LobbyDrydockDeleteShipMessage ev, EntitySessionEventArgs args)
+    {
+        Run(args.SenderSession, "delete", () => DeleteShip(ev, args.SenderSession));
+    }
+
+    private async Task DeleteShip(LobbyDrydockDeleteShipMessage ev, ICommonSession player)
+    {
+        var (success, shipName) = await TryDeleteStoredShip(player, ev.ShipId, ev.ConfirmText);
 
         if (!success)
-            _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Medium, $"{args.SenderSession} could not delete their ship {shipName} (ID: {ev.ShipId}) from the lobby interface");
+            _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Medium, $"{player} could not delete their ship {shipName} (ID: {ev.ShipId}) from the lobby interface");
         else
-            _adminLogger.Add(LogType.ShipYardUsage, LogImpact.High, $"{args.SenderSession} deleted their ship {shipName} (ID: {ev.ShipId}) permanently by using the lobby interface");
+            _adminLogger.Add(LogType.ShipYardUsage, LogImpact.High, $"{player} deleted their ship {shipName} (ID: {ev.ShipId}) permanently by using the lobby interface");
     }
 
     [SubscribeNetworkEvent]
-    private async void OnLobbyDrydockExportShipMessage(LobbyDrydockExportShipMessage ev, EntitySessionEventArgs args)
+    private void OnLobbyDrydockExportShipMessage(LobbyDrydockExportShipMessage ev, EntitySessionEventArgs args)
     {
-        var player = args.SenderSession;
-        var shipId = ev.ShipId;
+        Run(args.SenderSession, "export", () => ExportShip(ev.ShipId, args.SenderSession));
+    }
 
+    private async Task ExportShip(Guid shipId, ICommonSession player)
+    {
         var owner = player.UserId.UserId;
 
         var header = await _drydockStore.GetShipHeader(shipId);
@@ -83,10 +104,18 @@ public sealed partial class LobbyDrydockSystem : EntitySystem
     }
 
     [SubscribeNetworkEvent]
-    private async void OnLobbyDrydockTransferShipOwnerMessage(LobbyDrydockTransferShipOwnerMessage ev, EntitySessionEventArgs args)
+    private void OnLobbyDrydockTransferShipOwnerMessage(LobbyDrydockTransferShipOwnerMessage ev, EntitySessionEventArgs args)
     {
-        var player = args.SenderSession;
+        Run(args.SenderSession, "transfer", () => TransferShip(ev, args.SenderSession));
+    }
+
+    private async Task TransferShip(LobbyDrydockTransferShipOwnerMessage ev, ICommonSession player)
+    {
         var shipId = ev.ShipId;
+
+        // The slot comes from the client; a slot with no character would hide the ship.
+        if (!_prefs.TryGetCachedPreferences(player.UserId, out var prefs) || !prefs.HasProfileIndex(ev.Character))
+            return;
 
         var header = await _drydockStore.GetShipHeader(shipId);
         var owner = player.UserId.UserId;

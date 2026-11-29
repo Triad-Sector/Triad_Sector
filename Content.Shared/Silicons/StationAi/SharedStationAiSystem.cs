@@ -426,6 +426,16 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         return true;
     }
 
+    // Triad: a core restored from the drydock arrives without its unsaved eye
+    public void RestoreEye(Entity<StationAiCoreComponent> ent)
+    {
+        if (ent.Comp.RemoteEntity != null)
+            return;
+
+        if (SetupEye(ent))
+            AttachEye(ent);
+    }
+
     private void ClearEye(Entity<StationAiCoreComponent> ent)
     {
         if (_net.IsClient)

@@ -1064,6 +1064,7 @@ public sealed partial class DrydockSystem
 
         timer.Mark("mapinit");
 
+        RestoreStationAiEyes(grid);
         await ReviveGravitySliced(grid, slice);
         await ReviveNpcsSliced(grid, slice);
 

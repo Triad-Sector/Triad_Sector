@@ -539,6 +539,7 @@ public sealed partial class DrydockSystem : EntitySystem
 
             // A no-op when the grid died while the write was in flight, which is the point.
             QueueDel(gridUid);
+            DeleteStationAiEyes(ctx);
             ctx.Committed = true;
 
             if (ctx.StagingMap is { } stagingMap && Exists(stagingMap))

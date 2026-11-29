@@ -8,12 +8,14 @@ namespace Content.Server._Triad.Drydock;
 
 /// <summary>
 /// A station AI's eye is a save: false entity, so the core and the brain watching through it would
-/// be written pointing at nothing. The store blanks those references and an abort puts them back.
+/// be written pointing at nothing. The store blanks those references and an abort puts them back;
+/// a filed store deletes the eye, and a retrieve gives the core a new one.
 /// </summary>
 public sealed partial class DrydockSystem
 {
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedMoverController _mover = default!;
+    [Dependency] private SharedStationAiSystem _stationAi = default!;
 
     private void DetachStationAiEyes(DrydockStoreContext ctx)
     {
@@ -73,6 +75,27 @@ public sealed partial class DrydockSystem
         }
 
         ctx.DetachedAiEyes.Clear();
+    }
+
+    /// <summary>The core no longer points at its eye once stored, so the eye is not deleted with it.</summary>
+    private void DeleteStationAiEyes(DrydockStoreContext ctx)
+    {
+        foreach (var (_, eye, link) in ctx.DetachedAiEyes)
+        {
+            if (link == DrydockAiEyeLink.Core && !TerminatingOrDeleted(eye))
+                QueueDel(eye);
+        }
+
+        ctx.DetachedAiEyes.Clear();
+    }
+
+    private void RestoreStationAiEyes(EntityUid grid)
+    {
+        foreach (var uid in _fidelity.GridTreeList(grid))
+        {
+            if (TryComp<StationAiCoreComponent>(uid, out var core))
+                _stationAi.RestoreEye((uid, core));
+        }
     }
 }
 

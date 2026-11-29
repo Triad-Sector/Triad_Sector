@@ -21,6 +21,7 @@ using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
+using Robust.Shared.Log;
 using Robust.Shared.Network;
 
 namespace Content.Server._Triad.Drydock.Admin;
@@ -40,6 +41,9 @@ public sealed partial class DrydockAdminEui : BaseEui
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IServerPreferencesManager _prefs = default!;
     [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private ILogManager _logManager = default!;
+
+    private readonly ISawmill _sawmill;
 
     private const int PageSize = 50;
     private const int ViewTimelineLimit = 300;
@@ -54,16 +58,31 @@ public sealed partial class DrydockAdminEui : BaseEui
     private readonly Dictionary<Guid, int?> _openPlayers = new();
 
     private DrydockAdminEuiState _state = new();
+    private int _timelineGeneration;
 
     public DrydockAdminEui()
     {
         IoCManager.InjectDependencies(this);
+        _sawmill = _logManager.GetSawmill("drydock.admin");
     }
 
     public override void Opened()
     {
         base.Opened();
-        _ = RefreshTimelineAsync();
+        _ = Guarded(RefreshTimelineAsync);
+    }
+
+    private async Task Guarded(Func<Task> work)
+    {
+        try
+        {
+            await work();
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Drydock admin panel read failed: {e}");
+            Send(new DrydockAdminNoticeMessage { Notice = $"Failed: {e.Message}" });
+        }
     }
 
     public override EuiStateBase GetNewState()
@@ -106,17 +125,17 @@ public sealed partial class DrydockAdminEui : BaseEui
                     .Select(a => Enum.TryParse<DrydockAuditAction>(a, out var action) ? action : (DrydockAuditAction?) null)
                     .OfType<DrydockAuditAction>()
                     .ToHashSet();
-                _ = RefreshTimelineAsync();
+                _ = Guarded(RefreshTimelineAsync);
                 break;
 
             case DrydockAdminOpenShipMessage open:
                 _openShips.Add(open.ShipGuid);
-                _ = SendShipViewAsync(open.ShipGuid);
+                _ = Guarded(() => SendShipViewAsync(open.ShipGuid));
                 break;
 
             case DrydockAdminOpenPlayerMessage open:
                 _openPlayers[open.UserId] = open.Berth;
-                _ = SendPlayerViewAsync(open.UserId);
+                _ = Guarded(() => SendPlayerViewAsync(open.UserId));
                 break;
 
             case DrydockAdminCloseViewMessage close:
@@ -365,7 +384,7 @@ public sealed partial class DrydockAdminEui : BaseEui
             if (sale == null)
                 return "Refused: no sale price is on file for this ship. Untick taking the money back and give a reason.";
 
-            if (!await TryTakeBack(header.OwnerUserId, sale.Value.Price))
+            if (!await TryTakeBack(header.OwnerUserId, header.CharacterIndex, sale.Value.Price))
                 return $"Refused: the owner's balance cannot cover {sale.Value.Price}. Untick taking the money back and give a reason.";
 
             took = sale.Value.Price;
@@ -379,66 +398,93 @@ public sealed partial class DrydockAdminEui : BaseEui
         var outcome = await _entMan.System<DrydockSystem>().TryAdminRestore(undo.ShipGuid, undo.BerthId, AdminId, RoundForAudit(), reason, fromSale: true);
         if (outcome != DrydockBerthResult.Success)
         {
-            if (took > 0 && !await TryGiveBack(header.OwnerUserId, took))
+            if (took > 0 && !await TryGiveBack(header.OwnerUserId, header.CharacterIndex, took))
                 return $"{RestoreOutcomeText(outcome)} {took} was taken from the owner and could NOT be returned automatically; fix their balance by hand.";
 
             return RestoreOutcomeText(outcome);
         }
 
-        await _store.WriteAudit(new DrydockAudit
-        {
-            ShipGuid = undo.ShipGuid,
-            ShipName = header.ShipName,
-            BerthId = undo.BerthId,
-            Action = DrydockAuditAction.SaleReversed,
-            ActorUserId = AdminId,
-            SubjectUserId = header.OwnerUserId,
-            Revision = header.CurrentRevision,
-            RoundId = RoundForAudit(),
-            Reason = took > 0 ? $"took back {took}: {reason}" : $"money left with the owner: {reason}",
-            CreatedAt = DateTime.UtcNow,
-        });
-
         KickConsoles(header.OwnerUserId);
+
+        try
+        {
+            await _store.WriteAudit(new DrydockAudit
+            {
+                ShipGuid = undo.ShipGuid,
+                ShipName = header.ShipName,
+                BerthId = undo.BerthId,
+                Action = DrydockAuditAction.SaleReversed,
+                ActorUserId = AdminId,
+                SubjectUserId = header.OwnerUserId,
+                Revision = header.CurrentRevision,
+                RoundId = RoundForAudit(),
+                Reason = took > 0 ? $"took back {took}: {reason}" : $"money left with the owner: {reason}",
+                CreatedAt = DateTime.UtcNow,
+            });
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Drydock admin: sale reversal of {undo.ShipGuid} done, but its audit row failed: {e}");
+        }
+
         return took > 0 ? $"Sale reversed; {took} taken back from the owner." : "Sale reversed; the owner keeps the money.";
     }
 
     // ---------------------------------------------------------------- Money
 
     /// <summary>
-    /// The owner's balance as the bank sees it: the live component while they are in a body,
-    /// their selected character's saved balance otherwise. Null when neither can be read.
+    /// The bank the ship's character uses: the live body while that character is the one played,
+    /// else its saved profile. A shared ship (no slot) uses the selected character.
     /// </summary>
-    private async Task<int?> OwnerBalance(Guid owner)
+    private async Task<(EntityUid? Live, PlayerPreferences? Prefs, HumanoidCharacterProfile? Profile)> ShipBank(Guid owner, int? slot)
     {
-        if (TryOwnerEntity(owner, out var ent) && _entMan.TryGetComponent<BankAccountComponent>(ent, out var bank))
-            return bank.Balance;
-
         var prefs = await LoadPrefs(owner);
-        return (prefs?.SelectedCharacter as HumanoidCharacterProfile)?.BankBalance;
+        var index = slot ?? prefs?.SelectedCharacterIndex;
+
+        if ((prefs == null || index == prefs.SelectedCharacterIndex)
+            && TryOwnerEntity(owner, out var ent)
+            && _entMan.HasComponent<BankAccountComponent>(ent))
+        {
+            return (ent, prefs, null);
+        }
+
+        if (prefs == null || index is not { } i || !prefs.Characters.TryGetValue(i, out var character) || character is not HumanoidCharacterProfile profile)
+            return (null, prefs, null);
+
+        return (null, prefs, profile);
     }
 
-    private async Task<bool> TryTakeBack(Guid owner, int amount)
+    /// <summary>The balance of the ship's character as the bank sees it. Null when it cannot be read.</summary>
+    private async Task<int?> OwnerBalance(Guid owner, int? slot)
+    {
+        var (live, _, profile) = await ShipBank(owner, slot);
+        if (live is { } ent && _entMan.TryGetComponent<BankAccountComponent>(ent, out var bank))
+            return bank.Balance;
+
+        return profile?.BankBalance;
+    }
+
+    private async Task<bool> TryTakeBack(Guid owner, int? slot, int amount)
     {
         var bank = _entMan.System<BankSystem>();
-        if (TryOwnerEntity(owner, out var ent) && _entMan.HasComponent<BankAccountComponent>(ent))
+        var (live, prefs, profile) = await ShipBank(owner, slot);
+        if (live is { } ent)
             return bank.TryBankWithdraw(ent, amount, new MarketRecord { Kind = MarketTransactionKind.AdminAdjust });
 
-        var prefs = await LoadPrefs(owner);
-        if (prefs?.SelectedCharacter is not HumanoidCharacterProfile profile)
+        if (prefs == null || profile == null)
             return false;
 
         return await bank.TryBankWithdrawOffline(new NetUserId(owner), prefs, profile, amount);
     }
 
-    private async Task<bool> TryGiveBack(Guid owner, int amount)
+    private async Task<bool> TryGiveBack(Guid owner, int? slot, int amount)
     {
         var bank = _entMan.System<BankSystem>();
-        if (TryOwnerEntity(owner, out var ent) && _entMan.HasComponent<BankAccountComponent>(ent))
+        var (live, prefs, profile) = await ShipBank(owner, slot);
+        if (live is { } ent)
             return bank.TryBankDeposit(ent, amount, new MarketRecord { Kind = MarketTransactionKind.AdminAdjust });
 
-        var prefs = await LoadPrefs(owner);
-        if (prefs?.SelectedCharacter is not HumanoidCharacterProfile profile)
+        if (prefs == null || profile == null)
             return false;
 
         return await bank.TryBankDepositOffline(new NetUserId(owner), prefs, profile, amount);
@@ -495,16 +541,22 @@ public sealed partial class DrydockAdminEui : BaseEui
 
         Send(new DrydockAdminNoticeMessage { Notice = notice });
 
-        var refreshes = new List<Task> { RefreshTimelineAsync() };
-        refreshes.AddRange(_openShips.ToList().Select(SendShipViewAsync));
-        refreshes.AddRange(_openPlayers.Keys.ToList().Select(SendPlayerViewAsync));
+        var refreshes = new List<Task> { Guarded(RefreshTimelineAsync) };
+        refreshes.AddRange(_openShips.ToList().Select(ship => Guarded(() => SendShipViewAsync(ship))));
+        refreshes.AddRange(_openPlayers.Keys.ToList().Select(player => Guarded(() => SendPlayerViewAsync(player))));
         await Task.WhenAll(refreshes);
     }
 
     private async Task RefreshTimelineAsync()
     {
+        // A slower read started before a newer request must not overwrite its page.
+        var generation = ++_timelineGeneration;
+
         var (rows, total) = await _store.QueryTimeline(new DrydockTimelineFilter(_search, _actions, _round, _ascending), _page, PageSize);
         var entries = await ToAuditDtos(rows);
+
+        if (generation != _timelineGeneration || IsShutDown)
+            return;
 
         _state = new DrydockAdminEuiState
         {
@@ -533,7 +585,7 @@ public sealed partial class DrydockAdminEui : BaseEui
 
         var offerTask = ship.State == DrydockShipState.InEscrow ? _store.GetPendingOfferForShip(shipGuid) : Task.FromResult<DrydockTransfer?>(null);
         var saleTask = ship.State == DrydockShipState.Sold ? _store.GetLastSale(shipGuid) : Task.FromResult<(int Price, DateTime At)?>(null);
-        var balanceTask = ship.State == DrydockShipState.Sold ? OwnerBalance(owner) : Task.FromResult<int?>(null);
+        var balanceTask = ship.State == DrydockShipState.Sold ? OwnerBalance(owner, ship.CharacterIndex) : Task.FromResult<int?>(null);
         var berthsTask = _store.GetBerths(owner);
         var charactersTask = _store.GetOwnerCharacters(owner);
         var timelineTask = ToAuditDtos(detail.Timeline);
