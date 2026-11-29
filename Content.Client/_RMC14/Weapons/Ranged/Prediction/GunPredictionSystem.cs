@@ -231,12 +231,9 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
                 if (HasComp<PuddleComponent>(contact))
                     continue;
 
-                // Check if contact has physics - if not, skip it
                 if (!TryComp<PhysicsComponent>(contact, out var contactPhysics))
                     continue;
 
-
-                // Get contact fixtures to check which fixture is actually colliding
                 if (!TryComp<FixturesComponent>(contact, out var contactFixtures))
                     continue;
 
