@@ -1,0 +1,41 @@
+# Author Info
+# Sketchii
+# Discord etch_sketch
+# GitHub https://github.com/SketchiiArtist
+
+# Shuttle Notes:
+#
+
+- type: vessel
+  id: Davay
+  parent: BaseVessel
+  name: PDM Davay
+  description: A medium sized armored science shuttle. What once was a strong combat vessel has now been refitted for recovering lost technologies.
+  price: 55320
+  category: Medium
+  group: Shipyard
+  shuttlePath: /SharedMaps/_Triad/Shuttles/davay.yml
+  #guidebookPage: null
+  class:
+  - Science
+  engine:
+  - Uranium
+
+- type: gameMap
+  id: Davay
+  mapName: 'PDM Davay'
+  mapPath: /SharedMaps/_Triad/Shuttles/davay.yml
+  minPlayers: 0
+  stations:
+    Davay:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Davay CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+

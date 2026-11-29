@@ -14,7 +14,7 @@
   - type: Item
     sprite: _NF/Objects/Specific/Chemistry/dropper.rsi
   - type: Injector
-    transferAmount: 5
+    currentTransferAmount: 5
     toggleState: Draw
   - type: Tag
     tags:

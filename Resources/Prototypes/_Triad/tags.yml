@@ -10,6 +10,9 @@
   id: PowerCellAntique
 
 - type: Tag
+  id: PulseCannonBattery
+
+- type: Tag
   id: FitsInFuelStash
 
 # Melee Weapons

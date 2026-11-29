@@ -7,9 +7,12 @@
   components:
     - type: LanguageKnowledge
       speaks:
-        - TauCetiBasic
+      - TauCetiBasic
+      - Marish
       understands:
-        - TauCetiBasic
+      - TauCetiBasic
+      - Marish
+      naturalLanguage: Marish
     - type: Inventory
       speciesId: shadekin
     - type: Hunger

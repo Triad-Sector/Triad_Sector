@@ -6110,3 +6110,444 @@ Entries:
   id: 2722
   time: '2026-11-09T00:57:15.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/811
+- author: DDrakov
+  changes:
+    - type: Fix
+      message: Fixed Maprenderer command for mapper to print their map.
+  id: 2723
+  time: '2026-11-11T22:46:15.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/815
+- author: Skybailey-dev
+  changes:
+    - type: Tweak
+      message: >-
+        All Edison workers can now take a basic sidearm, ammo, med implanters,
+        and PDA cartridges in their loadout, just like a contractor.
+  id: 2724
+  time: '2026-11-11T22:46:36.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/814
+- author: Titi2Point0
+  changes:
+    - type: Tweak
+      message: >-
+        The artifact box now save just like the other type of box (ore,
+        construction etc) ! artifact not included ! 
+  id: 2725
+  time: '2026-11-11T22:47:27.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/802
+- author: TheRealMasterChief117
+  changes:
+    - type: Tweak
+      message: >-
+        Reworked the NT-WS heavy pulse cannon. It no longer self recharges and
+        instead uses X2 plasma cages, which can be found in NT crates. The
+        charge will allow you to fire 2 explosive shots or 8 direct shots total.
+    - type: Tweak
+      message: Increased the odds of getting a NT-WS heavy pulse cannon as loot.
+    - type: Add
+      message: >-
+        Added the X2 plasma cages to the NanoTrasen crate loot. They are heavy,
+        rare, and used to store a colossal amount of power. Used in fueling and
+        powering heavy weapons such as the NT-WS heavy pulse cannon. It can be
+        sold, appraised as TCC, or salvaged into its raw components of iridite,
+        plastitanium, and plutonium. Cannot be recharged.
+    - type: Tweak
+      message: >-
+        Added an extra muzzle flash effect to the heavy pulse cannon. It now
+        emits a bright blue light on fire.
+    - type: Tweak
+      message: Changed the sound of the heavy pulse cannon to be much beefier
+    - type: Tweak
+      message: Plasma & disabler energy bolts can no longer shoot through windows
+    - type: Fix
+      message: Fixed powercages fitting into small devices.
+    - type: Fix
+      message: >-
+        Fixed powercages fitting in small rechargers instead of the cage
+        recharger.
+    - type: Fix
+      message: Fixed ANY battery fitting into a mech, even laser rifles.
+  id: 2726
+  time: '2026-11-11T22:51:47.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/818
+- author: DDrakov
+  changes:
+    - type: Remove
+      message: Removed the angular multiplier so shuttle won't spin out of control.
+    - type: Fix
+      message: >-
+        Fixed the Z-Pinch reactor's description now lists the correct minimum
+        power output.
+    - type: Tweak
+      message: >-
+        Tweaked generator capacitor now 35% linear upgrade instead of scaling
+        exponentially.
+    - type: Tweak
+      message: Tweaked J.R.P.A.C.M.A.N; it now accepts capacitor upgrade.
+    - type: Tweak
+      message: Antique power cells is now rating 5 instead of 4 for machine upgrades.
+    - type: Remove
+      message: 'Revert PR #762 shuttle mode changes. '
+  id: 2727
+  time: '2026-11-12T00:09:47.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/810
+- author: Skybailey-dev
+  changes:
+    - type: Fix
+      message: >-
+        Feroxi can now breathe pluoxium- with it acting as a 8x density o2
+        replacement (like for all other species).
+  id: 2728
+  time: '2026-11-13T03:28:43.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/821
+- author: Nox38
+  changes:
+    - type: Add
+      message: Updated the TDF Knight to meet new design requirements.
+  id: 2729
+  time: '2026-11-14T01:28:19.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/813
+- author: Matrixmod
+  changes: []
+  id: 2730
+  time: '2026-11-14T02:43:07.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/597
+- author: nathan736
+  changes:
+    - type: Fix
+      message: >-
+        Botany plants can once again not emit Trit, Frezon, BZ, Healium,
+        Pluxoium , Nitrium
+  id: 2731
+  time: '2026-11-14T20:46:16.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/786
+- author: DDrakov
+  changes:
+    - type: Fix
+      message: Fixed the camera setup and map view buttons.
+  id: 2732
+  time: '2026-11-15T01:37:55.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/827
+- author: TheRealMasterChief117
+  changes:
+    - type: Add
+      message: >-
+        Added the plasma burning mechanic. Plasma energy weapons will deal
+        damage overtime that stacks every hit. Targets will need to stop, drop,
+        and roll in order to get the plasma off, similar to being on fire.
+        Humanoid mobs, xenos, turrets, rogue silicons, and more are affected by
+        these plasma burns.
+    - type: Tweak
+      message: Plasma energy bolts are no longer reflected by laser shields.
+    - type: Add
+      message: Added a stop, drop, and roll animation for being on fire.
+    - type: Fix
+      message: >-
+        Fixed energy turrets having the incorrect armor values. They now have
+        the same values as ballistic turrets.
+  id: 2733
+  time: '2026-11-15T03:54:02.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/829
+- author: Wizden
+  changes:
+    - type: Fix
+      message: >-
+        fix: Fixed backpack water tanks (spray nozzle) projectiles not properly
+        cleaning up puddles.
+    - type: Add
+      message: >-
+        Spray nozzle now can consume liquids from puddles and put it right into
+        backpacked tank.
+  id: 2734
+  time: '2026-11-16T21:05:36.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/831
+- author: aada
+  changes:
+    - type: Add
+      message: You can examine fuel tanks to see how much they're filled.
+    - type: Fix
+      message: You can now see exact values on filled beakers on examine.
+  id: 2735
+  time: '2026-11-16T21:45:45.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/832
+- author: Malfaltto
+  changes:
+    - type: Tweak
+      message: >-
+        Energy melee weapons have been adjusted to bring out unique traits, and
+        make them more relevant to use.
+  id: 2736
+  time: '2026-11-19T23:41:52.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/822
+- author: BoskiYourk
+  changes:
+    - type: Add
+      message: Added the Auric Trade Center and Auric Trade Depots
+    - type: Remove
+      message: Removed the old NF Trade Mall and Cargo Depots
+  id: 2737
+  time: '2026-11-19T23:46:30.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/819
+- author: Earthspiritio
+  changes:
+    - type: Tweak
+      message: Buffed the Bulwark modsuit to have Stamina resistance.
+  id: 2738
+  time: '2026-11-22T23:33:13.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/824
+- author: DDrakov
+  changes:
+    - type: Add
+      message: >-
+        Seed labels now carry through planting, harvesting and seed extraction.
+        Plants lose their label once they mutate or are modified.
+  id: 2739
+  time: '2026-11-23T00:21:38.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/839
+- author: TheRealMasterChief117
+  changes:
+    - type: Tweak
+      message: >-
+        TDF Auric Outpost remote turrets are now invulnerable when there are no
+        TDF enforcers online.
+    - type: Tweak
+      message: Auric Outpost ship guns are no longer unanchorable
+    - type: Fix
+      message: >-
+        Fixed prediction issues with tool-disabling structures like shipyard
+        consoles
+  id: 2740
+  time: '2026-11-24T02:00:06.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/842
+- author: DDrakov
+  changes:
+    - type: Fix
+      message: Fixed tesla chaotic jump, hopefully, maybe.
+  id: 2741
+  time: '2026-11-24T04:58:56.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/787
+- author: Frontier
+  changes:
+    - type: Fix
+      message: >-
+        The industrial reagent grinder and material reclaimer now respect stack
+        size and efficiency.
+  id: 2742
+  time: '2026-11-24T05:02:20.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/844
+- author: nathan736
+  changes:
+    - type: Fix
+      message: >-
+        Material silo cascade events no longer cripple the server from glass
+        shards.
+  id: 2743
+  time: '2026-11-24T05:18:48.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/744
+- author: AryaRaiin
+  changes:
+    - type: Add
+      message: >-
+        SSD detection on shuttles, which colors shuttles a cvar-determined color
+        on IFF when all player-controlled mobs inside are SSD for a
+        cvar-determined number of varying seconds.
+  id: 2744
+  time: '2026-11-24T05:25:53.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/747
+- author: BoiWab
+  changes:
+    - type: Add
+      message: >-
+        Added the Solarian Directive K-3000 "Dyson" Heavy Nanomesh Exoskeleton,
+        able to project particle barriers. Admi-only ATM.
+  id: 2745
+  time: '2026-11-24T05:49:41.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/708
+- author: TheRealMasterChief117
+  changes:
+    - type: Add
+      message: >-
+        Added warnings for cryosleep. Attempting to cryosleep with an active
+        ship deed, safety deposit box, credits, TDF uplink, TCC will warn you
+        before you can accept.
+  id: 2746
+  time: '2026-11-24T05:56:48.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/845
+- author: Wuffindy
+  changes:
+    - type: Tweak
+      message: >-
+        Most materials can now fit into fuel stash (ex: Uranium, Plasma,
+        Bananium, Jerrycans)
+    - type: Fix
+      message: Fixes Fuel Stash unable to be clicked to insert
+  id: 2747
+  time: '2026-11-24T06:01:56.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/764
+- author: nathan736
+  changes:
+    - type: Fix
+      message: 'Turbines No longer break grid power networks '
+  id: 2748
+  time: '2026-11-24T06:06:03.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/812
+- author: GhostC10
+  changes:
+    - type: Tweak
+      message: Pod bodies get paid more
+  id: 2749
+  time: '2026-11-24T18:36:43.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/837
+- author: Malfaltto
+  changes:
+    - type: Add
+      message: >-
+        Emagged energy sword and similar weapons can now have their blades
+        customized using a multiool!
+    - type: Fix
+      message: >-
+        Fixed energy swords losing their color when being saved in a deposit
+        box.
+  id: 2750
+  time: '2026-11-24T21:03:30.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/823
+- author: TheRealMasterChief117
+  changes:
+    - type: Add
+      message: >-
+        Added the 'No Natural Language' trait, which is a language that remove
+        your species' default language!
+  id: 2751
+  time: '2026-11-24T22:48:54.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/850
+- author: creaturecomforts-now
+  changes:
+    - type: Tweak
+      message: >-
+        Reworked the Sanitater modsuit to be a more interesting tool for
+        paramedics.
+  id: 2752
+  time: '2026-11-27T01:09:28.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/838
+- author: creaturecomforts-now
+  changes:
+    - type: Add
+      message: >-
+        Medical trackers now fallback to broadband channel after 10 minutes. TDF
+        implanters fallback to Medical.
+  id: 2753
+  time: '2026-11-28T01:34:11.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/862
+- author: Earthspiritio
+  changes:
+    - type: Tweak
+      message: Fentanyl now heals evenly and does not degrade your genetic structure.
+  id: 2754
+  time: '2026-11-28T01:36:46.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/857
+- author: Malfaltto
+  changes:
+    - type: Add
+      message: >-
+        Scratch, the native tongue of the Avali, is now available to all members
+        of the species! Translators have been added in the appropriate places to
+        create.
+    - type: Add
+      message: >-
+        Three new traits are available in the Language tab, allowing those who
+        wish it to be able to understand Hy'drav'tha, Rootspeak, and the new
+        Harpy language, Birdsong!
+    - type: Add
+      message: Protogens can now speak RobotTalk!
+    - type: Add
+      message: >-
+        Tau and Triadian now have Translators, available from research Tech
+        Disks!
+    - type: Remove
+      message: >-
+        Valyrian has been removed as a language, and replaced with Birdsong, a
+        music based language for Harpies. Defined by melody and tune, it is hard
+        to replicate organically, but learnable with time.
+    - type: Tweak
+      message: >-
+        In light of Valyrian being removed as the language of Harpies, and thus
+        Valyria-B as the homeworld, the Harpy Snowfall has had its description
+        slightly tweaked.
+  id: 2755
+  time: '2026-11-28T01:41:34.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/856
+- author: TheRealMasterChief117
+  changes:
+    - type: Tweak
+      message: >-
+        Shadekins now have Marish as their natural language. Disable this with
+        the 'No natural language' trait
+    - type: Tweak
+      message: >-
+        Humans now have Sol Common as their natural language. Disable this with
+        the 'No natural language' trait'
+  id: 2756
+  time: '2026-11-28T02:11:21.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/864
+- author: DDrakov
+  changes:
+    - type: Fix
+      message: Fixed ship preview upon migration failures on client side
+  id: 2757
+  time: '2026-11-28T03:36:32.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/861
+- author: Monarda-K
+  changes:
+    - type: Tweak
+      message: AME Jars now last thrice as long.
+    - type: Tweak
+      message: AMEs now generate twice as much power.
+  id: 2758
+  time: '2026-11-28T03:37:06.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/860
+- author: Malfaltto
+  changes:
+    - type: Tweak
+      message: >-
+        Crusher and Crusher Glaive now fire with leftclick, and wideswing with
+        rightclick.
+  id: 2759
+  time: '2026-11-28T20:58:55.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/865
+- author: nathan736
+  changes:
+    - type: Tweak
+      message: Added logging for safety deposit boxes that fail to get stored correctly
+  id: 2760
+  time: '2026-11-28T21:21:05.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/866
+- author: GhostC10
+  changes:
+    - type: Add
+      message: Tweaked Contraband handling SOP for TDF. Added payout SOP and some extra SOP clarifications.
+    - type: Remove
+      message: Removed drone core TCC payouts.
+  id: 2761
+  time: '2026-11-28T21:54:32.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/867
+- author: Nox38
+  changes:
+    - type: Add
+      message: TDF thrusters now start with super parts pre-installed!
+    - type: Tweak
+      message: TDF upgrade part bundles now are more affordable and come with a RPED
+  id: 2762
+  time: '2026-11-29T15:07:01.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/834
+- author: Nox38
+  changes:
+    - type: Add
+      message: >-
+        Added fireteam channels for TDF! Get them in the TDFTek in the event
+        your team is too large to use one channel, or if theres a comms breach.
+        PTL and above can buy a master fireteam key from their uplink.
+    - type: Remove
+      message: Removed colonial security comms keys.
+  id: 2763
+  time: '2026-11-29T15:08:00.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/830

@@ -10,10 +10,12 @@
     - chat-speech-verb-marish
   obfuscation:
     !type:SyllableObfuscation
-    minSyllables: 2
-    maxSyllables: 5
+    minSyllables: 1
+    maxSyllables: 1
     replacement:
     - mar
+    - maaar
+    - traarR
     - mwrrr
     - maaAr
     - aarrr
