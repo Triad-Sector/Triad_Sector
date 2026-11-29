@@ -6539,3 +6539,15 @@ Entries:
   id: 2762
   time: '2026-11-29T15:07:01.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/834
+- author: Nox38
+  changes:
+    - type: Add
+      message: >-
+        Added fireteam channels for TDF! Get them in the TDFTek in the event
+        your team is too large to use one channel, or if theres a comms breach.
+        PTL and above can buy a master fireteam key from their uplink.
+    - type: Remove
+      message: Removed colonial security comms keys.
+  id: 2763
+  time: '2026-11-29T15:08:00.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/830
