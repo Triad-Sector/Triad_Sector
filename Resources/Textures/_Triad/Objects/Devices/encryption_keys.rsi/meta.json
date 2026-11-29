@@ -11,6 +11,7 @@
     {"name": "tdf_alpha_label"},
     {"name": "tdf_bravo_label"},
     {"name": "tdf_charlie_label"},
-    {"name": "tdf_all_label"}
+    {"name": "tdf_all_label"},
+    {"name": "high_comm_label"}
   ]
 }
