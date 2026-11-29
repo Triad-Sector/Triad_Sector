@@ -59,12 +59,11 @@
 
 - type: entity
   parent: [WeaponRifleLecter, BaseFactionGearTDFT0, BaseShipContrabandPermittableTdf]
-  id: WeaponRifleVigil
+  id: WeaponRifleVigil # Todo: Unparent from Lecter and change Lecter back to being a 5.56 assault rifle.
   name: TDF MT-7 Vigil (6.8x52mm Caseless)
   description: The modern Triad Armaments battle rifle, made from modernizing older CDF schematics. Used as the standard rifle in the Triad Defense Force. Accurate, easy to use, and firing the 6.8x52mm STANAG round.
   components:
   - type: Item
-    size: Huge
     sprite: _Triad/Objects/Weapons/Guns/Rifles/vigil_inhands_32x.rsi
   - type: Sprite
     sprite: _Triad/Objects/Weapons/Guns/Rifles/vigil.rsi

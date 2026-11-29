@@ -1,7 +1,7 @@
 - type: entity
   id: WeaponRifleAK410
   name: RMT AK-410 (7.62x54mmR)
-  parent: BaseWeaponRifle
+  parent: [ BaseItem4x2, BaseWeaponRifle ] # Triad: Resized to be a 4x2 item.
   description: "Bullpup DMR feeding from 762x54mmR magazines, developed to modernize RMT long-range weapons."
   components:
   - type: Sprite
@@ -76,7 +76,7 @@
 - type: entity
   id: WeaponRifleLeeEnfield
   name: MI Lee Enfield Mk 98 (7.62x51mm)
-  parent: BaseWeaponRifle
+  parent: [ BaseItem6x2, BaseWeaponRifle ] # Triad: Resized to be a 6x2 weapon.
   description: "Reliable 762x51mm sniper rifle, designed and produced by Militia Ironworks to fit modern standards sniper rifle."
   components:
   - type: Sprite

@@ -403,7 +403,7 @@
 
 - type: entity
   name: NT pulse rifle
-  parent: [BaseWeaponBattery, BaseGunWieldable, BaseTriadC2Contraband, BaseContrabandPermittable] # Triad
+  parent: [BaseItem5x2, BaseWeaponBattery, BaseGunWieldable, BaseTriadC2Contraband, BaseContrabandPermittable] # Triad
   id: WeaponPulseRifle
   description: A weapon that used to be used by the special operations units of NanoTrasen. # Triad
   components:
