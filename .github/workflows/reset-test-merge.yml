@@ -1,0 +1,28 @@
+name: Reset test-merge to main
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reset-test-merge-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout test-merge branch
+        uses: actions/checkout@v4
+        with:
+          ref: test-merge
+          fetch-depth: 0
+
+      - name: Configure git user
+        run: |
+          git config user.name "Triad AI Core"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Reset test merge branch
+        run: |
+          git fetch origin
+          git reset --hard origin/main
+          git push origin test-merge --force
