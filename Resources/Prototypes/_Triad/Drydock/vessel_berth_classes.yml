@@ -94,10 +94,6 @@
   class: Frigate
 
 - type: drydockVesselClass
-  id: Fling
-  class: Frigate
-
-- type: drydockVesselClass
   id: Framework
   class: Cutter
 

@@ -379,6 +379,7 @@ public sealed partial class DrydockSystem : EntitySystem
 
             ctx.DeedDetached = true;
             ctx.DeedHolder = _shipyard.DetachGridDeedHolder(gridUid);
+            DetachStationAiEyes(ctx);
 
             await DetachStoreMapsSliced(ctx, slice);
             GuardStoreResume(ctx);
@@ -682,6 +683,8 @@ public sealed partial class DrydockSystem : EntitySystem
 
             if (ctx.DeedDetached)
                 _shipyard.ReattachGridDeedHolder(gridUid, ctx.DeedHolder);
+
+            ReattachStationAiEyes(ctx);
 
             ReattachStoreMaps(ctx.StoreMaps);
 
@@ -1184,8 +1187,13 @@ public sealed partial class DrydockSystem : EntitySystem
 
         EntityUid? permitHolderMind = null;
 
-        if (ctx.OwnerUid != null && _mind.TryGetMind(ctx.OwnerUid.Value, out var operatorMind, out _))
-            permitHolderMind = operatorMind;
+        if (ctx.OwnerUid is { } ownerUid)
+        {
+            if (HasComp<MindComponent>(ownerUid))
+                permitHolderMind = ownerUid;
+            else if (_mind.TryGetMind(ownerUid, out var operatorMind, out _))
+                permitHolderMind = operatorMind;
+        }
 
         // One walk for both rules. A permitted item is judged by its permit alone, whichever way
         // that goes; anything else that is marked goes.

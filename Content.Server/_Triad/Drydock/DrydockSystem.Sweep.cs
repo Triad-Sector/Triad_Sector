@@ -4,6 +4,7 @@ using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server._Triad.RoundEnd;
 using Content.Server.Shuttles.Components;
+using Content.Shared._DV.CCVars;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._Triad.CCVar;
 using Content.Shared._Triad.Drydock;
@@ -167,6 +168,12 @@ public sealed partial class DrydockSystem
         }
     }
 
+    internal string SweepImpoundReason()
+    {
+        var date = DateTime.UtcNow.Date.AddYears(_cfg.GetCVar(DCCVars.YearOffset)).ToString("dd MMMM yyyy");
+        return Loc.GetString("drydock-sweep-impound-reason", ("date", date));
+    }
+
     /// <summary>
     /// The sweep itself: every row checked out in the round, judged in turn. Each row is re-read
     /// before it is judged, because a store or an admin may have moved it since the query, and the
@@ -187,7 +194,7 @@ public sealed partial class DrydockSystem
         var (gridsWithHelm, gridsWithDock) = GridsWithHelmsAndDocks();
 
         var percent = RoundEndFeePercent;
-        var reason = Loc.GetString("drydock-sweep-impound-reason", ("round", round));
+        var reason = SweepImpoundReason();
         int impounded = 0, destroyed = 0, stranded = 0, moved = 0;
 
         foreach (var row in rows)

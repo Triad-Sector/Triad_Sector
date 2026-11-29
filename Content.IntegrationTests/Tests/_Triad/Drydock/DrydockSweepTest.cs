@@ -108,12 +108,15 @@ namespace Content.IntegrationTests.Tests._Triad.Drydock
 
             await RunSweep(pair, drydock, round);
 
+            var expectedReason = string.Empty;
+            await server.WaitPost(() => expectedReason = drydock.SweepImpoundReason());
+
             var rows = (await store.GetShipsByOwner(owner)).ToDictionary(r => r.ShipGuid);
             Assert.Multiple(() =>
             {
                 Assert.That(rows[homeward].State, Is.EqualTo(DrydockShipState.Impounded), "A hull that could have come home is taken into the lot.");
                 Assert.That(rows[homeward].ImpoundRedeemable, Is.True, "The owner may reclaim it.");
-                Assert.That(rows[homeward].ImpoundReason, Is.EqualTo($"Still in the world at the end of round {round}."));
+                Assert.That(rows[homeward].ImpoundReason, Is.EqualTo(expectedReason));
                 Assert.That(rows[homeward].BerthId, Is.Null, "The lot is not a berth.");
                 Assert.That(rows[homeward].CheckedOutRoundId, Is.Null, "Nothing is out.");
                 Assert.That(rows[helpless].State, Is.EqualTo(DrydockShipState.Destroyed), "No helm, no dock: written off.");

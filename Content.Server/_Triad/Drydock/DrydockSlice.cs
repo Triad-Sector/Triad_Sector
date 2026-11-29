@@ -508,6 +508,8 @@ public sealed class DrydockStoreContext
     public EntityUid? DeedHolder;
     public bool DeedDetached;
 
+    public List<DrydockDetachedAiEye> DetachedAiEyes = new();
+
     /// <summary>
     /// Null on an ordinary store. Set means the hull is being taken rather than put away, which
     /// bends exactly three gates: the berth checks do not apply because the lot is not a
