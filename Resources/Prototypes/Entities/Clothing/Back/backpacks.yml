@@ -232,6 +232,10 @@
   - type: Tag
     tags:
     - AdvancedTacticalBackpack
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  - type: HeldSpeedModifier
   # Triad End
 
 - type: entity
@@ -301,9 +305,11 @@
     sprite: Clothing/Back/Backpacks/syndicate.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.25 # 0.1->0.25 - Mono
-  - type: Storage # Extra space - Mono
-    grid:
-    - 0,0,7,3
+  # Triad: Removing extra space since it already has extra explosion resist
+  #- type: Storage # Extra space - Mono
+  #  grid:
+  #  - 0,0,7,3
+  # End Triad
 
 #Special
 - type: entity
