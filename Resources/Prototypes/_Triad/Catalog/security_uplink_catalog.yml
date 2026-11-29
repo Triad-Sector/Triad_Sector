@@ -1150,7 +1150,7 @@
   name: uplink-security-components-name
   description: uplink-security-components-desc
   productEntity: RPEDFilledSuperParts
-  icon: { sprite: _Triad/Objects/Devices/tdf_uplink.rsi, state: super_component_bundle }
+  icon: { sprite: _Triad/Interface/Uplink/super_component_bundle.rsi, state: icon }
   cost:
     TriadCommerceCredit: 30
   categories:
