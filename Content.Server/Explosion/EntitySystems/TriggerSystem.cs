@@ -315,6 +315,7 @@ namespace Content.Server.Explosion.EntitySystems
                             // Channel is medical if below the backup trigger threshold
                             // Otherwise, it sends it to broadband
                             var selectedChannel = _timing.CurTime >= component.BackupTriggerThreshold
+                                && component.BackupTrigger
                                 ? backupRadioChannel : radioChannel;
 
                             _radioSystem.SendRadioMessage(uid, message, selectedChannel, uid, null, language);
