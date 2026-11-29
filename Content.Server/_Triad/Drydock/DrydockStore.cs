@@ -2226,18 +2226,235 @@ public sealed partial class DrydockStore
             .ToDictionaryAsync(p => p.UserId, p => p.LastSeenUserName, token), ct);
     }
 
-    /// <summary>Admin scratch notes on a hull. Not on the timeline: the timeline is for decisions.</summary>
-    public Task<bool> SetAdminNotes(Guid shipGuid, string? notes, CancellationToken ct = default)
+    /// <summary>
+    /// A page of the timeline across every ship and berth. The search matches a ship name the row
+    /// was written with or the ship has now, the reason, and the actor, subject or owner by account
+    /// or character name; a parsed id matches the ship or any of those accounts.
+    /// </summary>
+    public Task<(List<DrydockAudit> Rows, int Total)> QueryTimeline(DrydockTimelineFilter filter, int page, int pageSize, CancellationToken ct = default)
+    {
+        var actions = filter.Actions?.ToList();
+
+        return _db.RunTriadDbCommand(async (db, token) =>
+        {
+            var query = db.DrydockAudit.AsNoTracking();
+
+            if (actions != null)
+                query = query.Where(a => actions.Contains(a.Action));
+
+            if (filter.RoundId is { } round)
+                query = query.Where(a => a.RoundId == round);
+
+            if (!string.IsNullOrWhiteSpace(filter.Search))
+            {
+                var search = filter.Search.Trim();
+                if (Guid.TryParse(search, out var id))
+                {
+                    query = query.Where(a => a.ShipGuid == id || a.ActorUserId == id || a.SubjectUserId == id
+                        || db.DrydockShip.Any(s => s.ShipGuid == a.ShipGuid && s.OwnerUserId == id));
+                }
+                else
+                {
+                    var needle = search.ToLowerInvariant();
+                    var users = db.Player.Where(p => p.LastSeenUserName.ToLower().Contains(needle)).Select(p => p.UserId)
+                        .Union(db.Profile.Where(p => p.CharacterName.ToLower().Contains(needle)).Select(p => p.Preference.UserId));
+
+                    query = query.Where(a => (a.ShipName != null && a.ShipName.ToLower().Contains(needle))
+                        || (a.Reason != null && a.Reason.ToLower().Contains(needle))
+                        || (a.ActorUserId != null && users.Contains(a.ActorUserId.Value))
+                        || (a.SubjectUserId != null && users.Contains(a.SubjectUserId.Value))
+                        || db.DrydockShip.Any(s => s.ShipGuid == a.ShipGuid
+                            && (s.ShipName.ToLower().Contains(needle) || users.Contains(s.OwnerUserId))));
+                }
+            }
+
+            var total = await query.CountAsync(token);
+            var ordered = filter.Ascending
+                ? query.OrderBy(a => a.CreatedAt).ThenBy(a => a.Id)
+                : query.OrderByDescending(a => a.CreatedAt).ThenByDescending(a => a.Id);
+
+            var rows = await ordered
+                .Skip(Math.Max(0, page) * pageSize)
+                .Take(pageSize)
+                .ToListAsync(token);
+
+            return (rows, total);
+        }, ct);
+    }
+
+    /// <summary>
+    /// The current owner and character of each ship that still has a record. The character is the
+    /// ship's now, not when a timeline row was written; the timeline does not record that.
+    /// </summary>
+    public Task<Dictionary<Guid, DrydockShipHolder>> GetShipHolders(IEnumerable<Guid> shipGuids, CancellationToken ct = default)
+    {
+        var ids = shipGuids.Distinct().ToList();
+        if (ids.Count == 0)
+            return Task.FromResult(new Dictionary<Guid, DrydockShipHolder>());
+
+        return _db.RunTriadDbCommand(async (db, token) =>
+        {
+            var ships = await db.DrydockShip.AsNoTracking()
+                .Where(s => ids.Contains(s.ShipGuid))
+                .Select(s => new { s.ShipGuid, s.OwnerUserId, s.CharacterIndex })
+                .ToListAsync(token);
+
+            var owners = ships.Select(s => s.OwnerUserId).Distinct().ToList();
+            var profiles = await db.Profile.AsNoTracking()
+                .Where(p => owners.Contains(p.Preference.UserId))
+                .Select(p => new { p.Preference.UserId, p.Slot, p.CharacterName })
+                .ToListAsync(token);
+
+            return ships.ToDictionary(s => s.ShipGuid, s => new DrydockShipHolder(
+                s.OwnerUserId,
+                s.CharacterIndex,
+                s.CharacterIndex is { } slot
+                    ? profiles.FirstOrDefault(p => p.UserId == s.OwnerUserId && p.Slot == slot)?.CharacterName
+                    : null));
+        }, ct);
+    }
+
+    /// <summary>The owner of each berth that still exists.</summary>
+    public Task<Dictionary<int, Guid>> GetBerthOwners(IEnumerable<int> berthIds, CancellationToken ct = default)
+    {
+        var ids = berthIds.Distinct().ToList();
+        if (ids.Count == 0)
+            return Task.FromResult(new Dictionary<int, Guid>());
+
+        return _db.RunTriadDbCommand(async (db, token) => await db.DrydockBerth.AsNoTracking()
+            .Where(b => ids.Contains(b.BerthId))
+            .Select(b => new { b.BerthId, b.OwnerUserId })
+            .ToDictionaryAsync(b => b.BerthId, b => b.OwnerUserId, token), ct);
+    }
+
+    public Task<List<DrydockCharacterRow>> GetOwnerCharacters(Guid ownerUserId, CancellationToken ct = default)
     {
         return _db.RunTriadDbCommand(async (db, token) =>
         {
-            var moved = await db.DrydockShip
+            var profiles = await db.Profile.AsNoTracking()
+                .Where(p => p.Preference.UserId == ownerUserId)
+                .OrderBy(p => p.Slot)
+                .Select(p => new { p.Slot, p.CharacterName })
+                .ToListAsync(token);
+
+            var counts = await db.DrydockShip.AsNoTracking()
+                .Where(s => s.OwnerUserId == ownerUserId
+                    && (s.State == DrydockShipState.Stored || s.State == DrydockShipState.CheckedOut
+                        || s.State == DrydockShipState.InEscrow || s.State == DrydockShipState.Impounded))
+                .GroupBy(s => s.CharacterIndex)
+                .Select(g => new { Slot = g.Key, Count = g.Count() })
+                .ToListAsync(token);
+
+            var rows = profiles
+                .Select(p => new DrydockCharacterRow(p.Slot, p.CharacterName, counts.FirstOrDefault(c => c.Slot == p.Slot)?.Count ?? 0, false))
+                .ToList();
+
+            if (counts.FirstOrDefault(c => c.Slot == null) is { } shared)
+                rows.Add(new DrydockCharacterRow(null, null, shared.Count, false));
+
+            foreach (var c in counts)
+            {
+                if (c.Slot is { } slot && profiles.All(p => p.Slot != slot))
+                    rows.Add(new DrydockCharacterRow(slot, null, c.Count, true));
+            }
+
+            return rows;
+        }, ct);
+    }
+
+    public Task<List<DrydockAudit>> GetOwnerTimeline(Guid ownerUserId, int limit, CancellationToken ct = default)
+    {
+        return _db.RunTriadDbCommand(async (db, token) =>
+        {
+            var shipIds = db.DrydockShip.Where(s => s.OwnerUserId == ownerUserId).Select(s => s.ShipGuid);
+            return await db.DrydockAudit.AsNoTracking()
+                .Where(a => (a.ShipGuid != null && shipIds.Contains(a.ShipGuid.Value))
+                    || a.ActorUserId == ownerUserId
+                    || a.SubjectUserId == ownerUserId)
+                .OrderByDescending(a => a.CreatedAt)
+                .Take(Math.Max(1, limit))
+                .ToListAsync(token);
+        }, ct);
+    }
+
+    public Task<DrydockBerthResult> TryAdminSetShipCharacter(
+        Guid shipGuid,
+        int? newCharacter,
+        Guid adminUserId,
+        int? roundId,
+        string? reason,
+        CancellationToken ct = default)
+    {
+        return _db.RunTriadDbCommand(async (db, token) =>
+        {
+            var ship = await db.DrydockShip.AsNoTracking()
+                .Where(s => s.ShipGuid == shipGuid)
+                .Select(s => new { s.OwnerUserId, s.State, s.CharacterIndex, s.BerthId, s.CurrentRevision, s.ShipName })
+                .SingleOrDefaultAsync(token);
+
+            if (ship == null)
+                return DrydockBerthResult.NotFound;
+
+            if (ship.State is DrydockShipState.Sold or DrydockShipState.Destroyed or DrydockShipState.Abandoned)
+                return DrydockBerthResult.WrongState;
+
+            if (ship.CharacterIndex == newCharacter)
+                return DrydockBerthResult.Success;
+
+            await using var tx = await db.Database.BeginTransactionAsync(token);
+
+            var now = DateTime.UtcNow;
+            await db.DrydockShip
                 .Where(s => s.ShipGuid == shipGuid)
                 .ExecuteUpdateAsync(set => set
-                    .SetProperty(s => s.AdminNotes, notes)
-                    .SetProperty(s => s.UpdatedAt, DateTime.UtcNow), token);
+                    .SetProperty(s => s.CharacterIndex, newCharacter)
+                    .SetProperty(s => s.UpdatedAt, now), token);
 
-            return moved > 0;
+            var from = ship.CharacterIndex?.ToString() ?? "shared";
+            var to = newCharacter?.ToString() ?? "shared";
+            AddAudit(db, DrydockAuditAction.Transfer, now,
+                shipGuid: shipGuid,
+                berthId: ship.BerthId,
+                shipName: ship.ShipName,
+                actorUserId: adminUserId,
+                subjectUserId: ship.OwnerUserId,
+                revision: ship.CurrentRevision,
+                roundId: roundId,
+                reason: string.IsNullOrWhiteSpace(reason)
+                    ? $"Admin moved character from {from} to {to}"
+                    : $"Admin moved character from {from} to {to}: {reason}");
+
+            await db.SaveChangesAsync(token);
+            await tx.CommitAsync(token);
+            return DrydockBerthResult.Success;
+        }, ct);
+    }
+
+    /// <summary>Adds an admin note to a ship as a timeline row, so notes keep their author and are never overwritten.</summary>
+    public Task<bool> AddNote(Guid shipGuid, Guid actorUserId, int? roundId, string text, CancellationToken ct = default)
+    {
+        return _db.RunTriadDbCommand(async (db, token) =>
+        {
+            var ship = await db.DrydockShip.AsNoTracking()
+                .Where(s => s.ShipGuid == shipGuid)
+                .Select(s => new { s.OwnerUserId, s.BerthId, s.CurrentRevision, s.ShipName })
+                .SingleOrDefaultAsync(token);
+
+            if (ship == null)
+                return false;
+
+            AddAudit(db, DrydockAuditAction.Note, DateTime.UtcNow,
+                shipGuid: shipGuid,
+                berthId: ship.BerthId,
+                shipName: ship.ShipName,
+                actorUserId: actorUserId,
+                subjectUserId: ship.OwnerUserId,
+                revision: ship.CurrentRevision,
+                roundId: roundId,
+                reason: text);
+
+            await db.SaveChangesAsync(token);
+            return true;
         }, ct);
     }
 
@@ -2886,6 +3103,13 @@ internal static class DrydockShipUpdateExtensions
         return set.SetProperty(s => s.CheckedOutRoundId, (int?)null);
     }
 }
+
+public sealed record DrydockCharacterRow(int? Slot, string? Name, int ShipCount, bool Deleted);
+
+public sealed record DrydockShipHolder(Guid OwnerUserId, int? CharacterIndex, string? CharacterName);
+
+/// <summary>The admin timeline's filter. Null means "any".</summary>
+public sealed record DrydockTimelineFilter(string? Search, IReadOnlyCollection<DrydockAuditAction>? Actions, int? RoundId, bool Ascending);
 
 /// <summary>The admin panel's list filter. Every field null or false means "any".</summary>
 public sealed record DrydockShipFilter(

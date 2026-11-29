@@ -730,4 +730,7 @@ public enum DrydockAuditAction
     /// or <c>appearance:</c> and lists up to twenty keys with why each was skipped.
     /// </summary>
     StateSkipped = 36,
+
+    /// <summary>An admin note on a ship. The text is the reason; notes are only ever added.</summary>
+    Note = 37,
 }

@@ -26,14 +26,11 @@ using Robust.Shared.Network;
 namespace Content.Server._Triad.Drydock.Admin;
 
 /// <summary>
-/// The drydock admin panel. Same shape as the tamper audit panel: the EUI owns the filter and the
-/// selection, every action goes through the store with the acting admin and the current round on
-/// the audit row, and the whole state is rebuilt and pushed after each one so the panel never shows
-/// a decision that did not happen.
-///
-/// <para>Whether a ship is lost is the admin's call and nothing here decides it. The one guard is
-/// the system's: a hull whose grid is still in the world cannot be restored, because that would
-/// be a duplicate rather than a recovery.</para>
+/// The drydock admin panel. The EUI state is one page of the timeline across every player; ship and
+/// player windows are opened from its links, and each gets its own view message. After every action
+/// the timeline and every open window are read again, so no window shows a decision that did not
+/// happen. Whether a ship is lost is the admin's call; the one guard is that a hull still in the
+/// world cannot be restored.
 /// </summary>
 public sealed partial class DrydockAdminEui : BaseEui
 {
@@ -44,16 +41,17 @@ public sealed partial class DrydockAdminEui : BaseEui
     [Dependency] private IServerPreferencesManager _prefs = default!;
     [Dependency] private IServerDbManager _db = default!;
 
-    private const int DefaultPageSize = 50;
+    private const int PageSize = 50;
+    private const int ViewTimelineLimit = 300;
 
     private int _page;
-    private int _pageSize = DefaultPageSize;
     private string? _search;
-    private DrydockShipState? _stateFilter;
-    private bool _strandedOnly;
+    private HashSet<DrydockAuditAction>? _actions;
+    private int? _round;
+    private bool _ascending;
 
-    private Guid? _selected;
-    private string? _notice;
+    private readonly HashSet<Guid> _openShips = new();
+    private readonly Dictionary<Guid, int?> _openPlayers = new();
 
     private DrydockAdminEuiState _state = new();
 
@@ -65,7 +63,7 @@ public sealed partial class DrydockAdminEui : BaseEui
     public override void Opened()
     {
         base.Opened();
-        _ = RefreshAsync();
+        _ = RefreshTimelineAsync();
     }
 
     public override EuiStateBase GetNewState()
@@ -85,33 +83,71 @@ public sealed partial class DrydockAdminEui : BaseEui
 
     private Guid AdminId => Player.UserId.UserId;
 
+    // Taken from AdminLogsEui: messages to the client beside the state
+
+    private void Send(EuiMessageBase message)
+    {
+        if (!IsShutDown)
+            SendMessage(message);
+    }
+
     public override void HandleMessage(EuiMessageBase msg)
     {
         base.HandleMessage(msg);
 
         switch (msg)
         {
-            case DrydockAdminRequestPageMessage req:
+            case DrydockAdminTimelineRequestMessage req:
                 _page = Math.Max(0, req.Page);
-                _pageSize = Math.Clamp(req.PageSize, 1, 500);
                 _search = Clean(req.Search);
-                _stateFilter = null;
-                _strandedOnly = false;
-                switch (req.Chip)
-                {
-                    case "Stranded":
-                        _strandedOnly = true;
-                        break;
-                    default:
-                        _stateFilter = Enum.TryParse<DrydockShipState>(req.Chip, out var state) ? state : null;
-                        break;
-                }
-                _ = RefreshAsync();
+                _round = req.Round;
+                _ascending = req.Ascending;
+                _actions = req.Actions?
+                    .Select(a => Enum.TryParse<DrydockAuditAction>(a, out var action) ? action : (DrydockAuditAction?) null)
+                    .OfType<DrydockAuditAction>()
+                    .ToHashSet();
+                _ = RefreshTimelineAsync();
                 break;
 
-            case DrydockAdminSelectShipMessage select:
-                _selected = select.ShipGuid;
-                _ = RefreshAsync();
+            case DrydockAdminOpenShipMessage open:
+                _openShips.Add(open.ShipGuid);
+                _ = SendShipViewAsync(open.ShipGuid);
+                break;
+
+            case DrydockAdminOpenPlayerMessage open:
+                _openPlayers[open.UserId] = open.Berth;
+                _ = SendPlayerViewAsync(open.UserId);
+                break;
+
+            case DrydockAdminCloseViewMessage close:
+                if (close.ShipGuid is { } closedShip)
+                    _openShips.Remove(closedShip);
+                if (close.UserId is { } closedPlayer)
+                    _openPlayers.Remove(closedPlayer);
+                break;
+
+            case DrydockAdminSetCharacterMessage setChar:
+                _ = Act(async () =>
+                {
+                    var result = await _store.TryAdminSetShipCharacter(setChar.ShipGuid, setChar.Slot, AdminId, RoundForAudit(), Clean(setChar.Reason));
+                    if (result != DrydockBerthResult.Success)
+                        return $"Refused: {result}.";
+
+                    await KickConsolesOf(setChar.ShipGuid);
+                    return "Moved to the other character.";
+                });
+                break;
+
+            case DrydockAdminAddNoteMessage note:
+                _ = Act(async () =>
+                {
+                    if (Clean(note.Text) is not { } text)
+                        return "Refused: the note is empty.";
+
+                    return await _store.AddNote(note.ShipGuid, AdminId, RoundForAudit(), text)
+                        ? "Note added."
+                        : "Refused: unknown ship.";
+                });
                 break;
 
             case DrydockAdminImpoundMessage impound:
@@ -120,9 +156,8 @@ public sealed partial class DrydockAdminEui : BaseEui
                     var terms = new DrydockImpound(impound.FeePercent, Clean(impound.Reason), impound.Redeemable, AdminId);
                     var drydock = _entMan.System<DrydockSystem>();
 
-                    // A hull still in the world has to be taken out of it first. Impounding the
-                    // row alone would leave the grid flying with a row that says otherwise,
-                    // which is the duplicate the old freeze could produce and this cannot.
+                    // A hull still in the world has to be taken out of it first, or the grid flies
+                    // on with a row that says it is impounded.
                     if (drydock.TryGetLiveShipGrid(impound.ShipGuid, out var grid))
                     {
                         var header = await _store.GetShipHeader(impound.ShipGuid);
@@ -137,7 +172,6 @@ public sealed partial class DrydockAdminEui : BaseEui
                         return "Impounded; the hull is in the lot.";
                     }
 
-                    // Sitting in a berth: no hull to take, one transaction, and only from Stored.
                     var (outcome, fee) = await _store.TryImpoundStored(impound.ShipGuid, terms, RoundForAudit());
                     if (outcome != DrydockBerthResult.Success)
                     {
@@ -149,7 +183,7 @@ public sealed partial class DrydockAdminEui : BaseEui
                         };
                     }
 
-                    KickConsolesOf(impound.ShipGuid);
+                    await KickConsolesOf(impound.ShipGuid);
                     return $"Impounded. Fee {BankSystemExtensions.ToSpesoString(fee)}.";
                 });
                 break;
@@ -161,7 +195,7 @@ public sealed partial class DrydockAdminEui : BaseEui
                     var (outcome, berth) = await _store.TryReleaseImpound(release.ShipGuid, null, AdminId, RoundForAudit(), reason);
                     if (outcome == DrydockBerthResult.Success)
                     {
-                        KickConsolesOf(release.ShipGuid);
+                        await KickConsolesOf(release.ShipGuid);
                         return $"Released into berth #{berth}.";
                     }
 
@@ -191,21 +225,13 @@ public sealed partial class DrydockAdminEui : BaseEui
                 });
                 break;
 
-            case DrydockAdminNotesMessage notes:
-                _ = Act(async () =>
-                {
-                    await _store.SetAdminNotes(notes.ShipGuid, Clean(notes.Notes));
-                    return "Notes saved.";
-                });
-                break;
-
             case DrydockAdminRestoreMessage restore:
                 _ = Act(async () =>
                 {
                     var reason = Clean(restore.Reason) ?? "restored by admin";
                     var outcome = await _entMan.System<DrydockSystem>().TryAdminRestore(restore.ShipGuid, restore.BerthId, AdminId, RoundForAudit(), reason);
                     if (outcome == DrydockBerthResult.Success)
-                        KickConsolesOf(restore.ShipGuid);
+                        await KickConsolesOf(restore.ShipGuid);
                     return RestoreOutcomeText(outcome);
                 });
                 break;
@@ -219,7 +245,7 @@ public sealed partial class DrydockAdminEui : BaseEui
                 {
                     var outcome = await _store.TryMoveShip(move.ShipGuid, move.BerthId, AdminId, RoundForAudit(), Clean(move.Reason));
                     if (outcome == DrydockBerthResult.Success)
-                        KickConsolesOf(move.ShipGuid);
+                        await KickConsolesOf(move.ShipGuid);
                     return outcome switch
                     {
                         DrydockBerthResult.Success => move.BerthId is null ? "Berth vacated." : "Ship moved.",
@@ -276,9 +302,10 @@ public sealed partial class DrydockAdminEui : BaseEui
                     if (_entMan.System<DrydockSystem>().IsShipLive(delShip.ShipGuid))
                         return "Refused: a live grid still carries this hull this round.";
 
+                    var header = await _store.GetShipHeader(delShip.ShipGuid);
                     var outcome = await _store.TryDeleteShip(delShip.ShipGuid, AdminId, RoundForAudit(), Clean(delShip.Reason));
-                    if (outcome == DrydockBerthResult.Success && _selected == delShip.ShipGuid)
-                        _selected = null;
+                    if (outcome == DrydockBerthResult.Success && header != null)
+                        KickConsoles(header.OwnerUserId);
 
                     return outcome == DrydockBerthResult.Success
                         ? "Ship record deleted. Its timeline is kept."
@@ -291,10 +318,8 @@ public sealed partial class DrydockAdminEui : BaseEui
     private static string? Clean(string? text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
     /// <summary>
-    /// What the footer says when the pipeline would not take a live hull. An impound never refuses
-    /// for a berth, a hazard or an occupant, so what is left is the drydock being off, the hull
-    /// already inside a pipeline, or a document that would not write or read back. The last two
-    /// hand the hull back emptied: the occupants an impound moves off are not put back.
+    /// What the notice says when the pipeline would not take a live hull. The last two hand the
+    /// hull back emptied: the occupants an impound moves off are not put back.
     /// </summary>
     private static string ImpoundRefusalText(DrydockStoreResult result)
     {
@@ -325,7 +350,6 @@ public sealed partial class DrydockAdminEui : BaseEui
     /// <summary>
     /// Undoes a sale. Money first, because a refusal there must leave the ship sold; then the
     /// restore, which the live-grid guard can still refuse, in which case the money goes back.
-    /// Either way the timeline says what happened to the credits.
     /// </summary>
     private async Task<string> RestoreFromSale(DrydockAdminRestoreFromSaleMessage undo)
     {
@@ -440,161 +464,241 @@ public sealed partial class DrydockAdminEui : BaseEui
         return await _db.GetPlayerPreferencesAsync(id, CancellationToken.None);
     }
 
-    /// <summary>
-    /// The account's open drydock tabs re-read after an admin action, so the player sees it without
-    /// reopening. Aimed at one account rather than every tab, because a refresh is five database
-    /// reads per tab and nobody else's list changed.
-    /// </summary>
+    /// <summary>The account's open drydock tabs re-read after an admin action.</summary>
     private void KickConsoles(Guid owner)
     {
         _entMan.System<ShipyardSystem>().KickDrydockRefreshForAccount(owner);
     }
 
-    /// <summary>
-    /// The same, for an action that named a ship rather than an account: the owner is read off the
-    /// selected hull, else off the hull's row on the current page, as the panel last drew them. Only
-    /// a hull on neither kicks every tab.
-    /// </summary>
-    private void KickConsolesOf(Guid shipGuid)
+    private async Task KickConsolesOf(Guid shipGuid)
     {
-        if (_state.Selected is { } detail && detail.Ship.ShipGuid == shipGuid)
-            KickConsoles(detail.Ship.OwnerUserId);
-        else if (_state.Ships.FirstOrDefault(s => s.ShipGuid == shipGuid) is { } row)
-            KickConsoles(row.OwnerUserId);
+        if (await _store.GetShipHeader(shipGuid) is { } header)
+            KickConsoles(header.OwnerUserId);
         else
             _entMan.System<ShipyardSystem>().KickDrydockRefreshAll();
     }
 
-    // ---------------------------------------------------------------- State
+    // ---------------------------------------------------------------- Views
 
-    /// <summary>Runs one admin action, records its outcome for the footer, and rebuilds the panel.</summary>
+    /// <summary>Runs one admin action, tells the window that sent it the outcome, and reads everything open again.</summary>
     private async Task Act(Func<Task<string>> action)
     {
+        string notice;
         try
         {
-            _notice = await action();
+            notice = await action();
         }
         catch (Exception e)
         {
-            _notice = $"Failed: {e.Message}";
+            notice = $"Failed: {e.Message}";
         }
 
-        await RefreshAsync();
+        Send(new DrydockAdminNoticeMessage { Notice = notice });
+
+        var refreshes = new List<Task> { RefreshTimelineAsync() };
+        refreshes.AddRange(_openShips.ToList().Select(SendShipViewAsync));
+        refreshes.AddRange(_openPlayers.Keys.ToList().Select(SendPlayerViewAsync));
+        await Task.WhenAll(refreshes);
     }
 
-    private async Task RefreshAsync()
+    private async Task RefreshTimelineAsync()
     {
-        var round = CurrentRoundId();
+        var (rows, total) = await _store.QueryTimeline(new DrydockTimelineFilter(_search, _actions, _round, _ascending), _page, PageSize);
+        var entries = await ToAuditDtos(rows);
 
-        var filter = new DrydockShipFilter(null, null, null, _stateFilter, _strandedOnly, round, _search);
-
-        // The list page and the selected hull's detail don't depend on each other, and each store
-        // call opens its own database context (see IServerDbManager.RunTriadDbCommand), so there
-        // is nothing to serialize them on. Fired together rather than awaited one at a time.
-        var shipsTask = _store.QueryShips(filter, _page, _pageSize);
-        var detailTask = _selected is { } selected ? _store.GetShipDetail(selected) : Task.FromResult<DrydockShipDetail?>(null);
-        await Task.WhenAll(shipsTask, detailTask);
-
-        var (rows, total) = await shipsTask;
-        var detail = await detailTask;
-        if (_selected != null && detail == null)
-            _selected = null;
-
-        // More reads that don't depend on each other: the offers and last sales for the page with
-        // the selected hull folded into the same sets, the selected hull's berths, and a sold hull's
-        // owner's live balance.
-        var offerIds = rows.Select(r => r.ShipGuid).ToHashSet();
-        var soldIds = rows.Where(r => r.State == DrydockShipState.Sold).Select(r => r.ShipGuid).ToHashSet();
-        if (detail != null)
+        _state = new DrydockAdminEuiState
         {
-            offerIds.Add(detail.Ship.ShipGuid);
-            if (detail.Ship.State == DrydockShipState.Sold)
-                soldIds.Add(detail.Ship.ShipGuid);
+            Entries = entries,
+            Total = total,
+            Page = _page,
+            PageSize = PageSize,
+            Ascending = _ascending,
+            Round = _round,
+            CurrentRoundId = CurrentRoundId(),
+        };
+        StateDirty();
+    }
+
+    private async Task SendShipViewAsync(Guid shipGuid)
+    {
+        var detail = await _store.GetShipDetail(shipGuid);
+        if (detail == null)
+        {
+            Send(new DrydockAdminShipViewMessage { ShipGuid = shipGuid });
+            return;
         }
 
-        var offersTask = _store.GetPendingOffersForShips(offerIds);
-        var salesTask = _store.GetLastSales(soldIds);
-        var berthsTask = detail != null ? _store.GetBerths(detail.Ship.OwnerUserId) : Task.FromResult(new List<DrydockBerthSlot>());
-        var balanceTask = detail is { Ship.State: DrydockShipState.Sold } ? OwnerBalance(detail.Ship.OwnerUserId) : Task.FromResult<int?>(null);
-        await Task.WhenAll(offersTask, salesTask, berthsTask, balanceTask);
+        var ship = detail.Ship;
+        var owner = ship.OwnerUserId;
 
-        var offers = await offersTask;
-        var sales = await salesTask;
-        var berths = await berthsTask;
-        var ownerBalance = await balanceTask;
+        var offerTask = ship.State == DrydockShipState.InEscrow ? _store.GetPendingOfferForShip(shipGuid) : Task.FromResult<DrydockTransfer?>(null);
+        var saleTask = ship.State == DrydockShipState.Sold ? _store.GetLastSale(shipGuid) : Task.FromResult<(int Price, DateTime At)?>(null);
+        var balanceTask = ship.State == DrydockShipState.Sold ? OwnerBalance(owner) : Task.FromResult<int?>(null);
+        var berthsTask = _store.GetBerths(owner);
+        var charactersTask = _store.GetOwnerCharacters(owner);
+        var timelineTask = ToAuditDtos(detail.Timeline);
+        await Task.WhenAll(offerTask, saleTask, balanceTask, berthsTask, charactersTask, timelineTask);
 
-        DrydockTransfer? escrow = null;
-        List<DrydockBerthSlot> recipientBerths = new();
-        (int Price, DateTime At)? lastSale = null;
-        if (detail != null)
+        var escrow = await offerTask;
+        var sale = await saleTask;
+        var characters = await charactersTask;
+        var timeline = await timelineTask;
+
+        var ids = new HashSet<Guid> { owner };
+        foreach (var r in detail.Revisions)
         {
-            if (detail.Ship.State == DrydockShipState.InEscrow)
-            {
-                escrow = offers.GetValueOrDefault(detail.Ship.ShipGuid);
-                if (escrow != null)
-                    recipientBerths = await _store.GetBerths(escrow.ToUserId);
-            }
-
-            if (detail.Ship.State == DrydockShipState.Sold && sales.TryGetValue(detail.Ship.ShipGuid, out var sale))
-                lastSale = sale;
-        }
-
-        // Names, resolved once for everything on screen. Online sessions win; the player table
-        // answers for everyone else.
-        var ids = new HashSet<Guid>();
-        foreach (var row in rows)
-            ids.Add(row.OwnerUserId);
-        if (detail != null)
-        {
-            ids.Add(detail.Ship.OwnerUserId);
-            foreach (var r in detail.Revisions)
-                if (r.ActorUserId is { } a) ids.Add(a);
-            foreach (var a in detail.Timeline)
-            {
-                if (a.ActorUserId is { } actor) ids.Add(actor);
-                if (a.SubjectUserId is { } subject) ids.Add(subject);
-            }
+            if (r.ActorUserId is { } a)
+                ids.Add(a);
         }
         if (escrow != null)
         {
             ids.Add(escrow.FromUserId);
             ids.Add(escrow.ToUserId);
         }
+        var names = await ResolveNames(ids);
+
+        DrydockAdminEscrowDto? escrowDto = null;
+        if (escrow != null)
+        {
+            // The same preference the accept applies: smallest free berth of the recipient's that fits.
+            var recipientBerths = await _store.GetBerths(escrow.ToUserId);
+            int? lands = ShipSizeRules.OrderByFitPreference(
+                    recipientBerths.Where(s => s.Occupant == null && ShipSizeRules.Fits(ship.SizeClass, s.Berth.MaxSizeClass)),
+                    s => s.Berth.MaxSizeClass,
+                    s => s.Berth.BerthId)
+                .Select(s => (int?) s.Berth.BerthId)
+                .FirstOrDefault();
+
+            escrowDto = new DrydockAdminEscrowDto(
+                escrow.Id,
+                escrow.FromUserId,
+                names.GetValueOrDefault(escrow.FromUserId),
+                escrow.ToUserId,
+                names.GetValueOrDefault(escrow.ToUserId),
+                escrow.CreatedAt,
+                escrow.ExpiresAt,
+                lands);
+        }
+
+        var revisions = detail.Revisions.Select(r => new DrydockAdminRevisionDto(
+            r.Revision,
+            r.Kind.ToString(),
+            r.CreatedAt,
+            r.CreatedRoundId,
+            r.ActorUserId,
+            r.ActorUserId is { } a ? names.GetValueOrDefault(a) : null,
+            r.SizeBytes,
+            detail.RevisionsWithBlob.Contains(r.Revision),
+            r.DerivedFromRevision,
+            r.AppraisedValue)).ToList();
+
+        var notes = timeline
+            .Where(t => t.Action == nameof(DrydockAuditAction.Note))
+            .Select(t => new DrydockAdminNoteDto(t.At, t.ActorUserId, t.ActorName, t.RoundId, t.Reason ?? string.Empty))
+            .ToList();
+
+        // Notes written before they became timeline rows.
+        if (Clean(ship.AdminNotes) is { } legacy)
+            notes.Add(new DrydockAdminNoteDto(ship.CreatedAt, null, null, null, legacy));
+
+        var saleDto = sale is { } s ? new DrydockAdminSaleDto(s.Price, s.At, await balanceTask) : null;
+        var live = _entMan.System<DrydockSystem>().LiveShipIds();
+
+        var view = new DrydockAdminShipViewDto(
+            ToDto(ship, names, live, escrow, sale?.Price),
+            ship.CharacterIndex is { } slot ? characters.FirstOrDefault(c => c.Slot == slot)?.Name : null,
+            characters.Select(ToCharacterDto).ToList(),
+            revisions,
+            timeline,
+            notes,
+            escrowDto,
+            saleDto,
+            ToBerthDtos(await berthsTask),
+            _entMan.System<DrydockSystem>().RoundEndFeePercent);
+
+        Send(new DrydockAdminShipViewMessage { ShipGuid = shipGuid, View = view });
+    }
+
+    private async Task SendPlayerViewAsync(Guid userId)
+    {
+        var highlight = _openPlayers.GetValueOrDefault(userId);
+
+        var shipsTask = _store.GetShipsByOwner(userId);
+        var berthsTask = _store.GetBerths(userId);
+        var charactersTask = _store.GetOwnerCharacters(userId);
+        var auditTask = _store.GetOwnerTimeline(userId, ViewTimelineLimit);
+        await Task.WhenAll(shipsTask, berthsTask, charactersTask, auditTask);
+
+        var ships = await shipsTask;
+        var offersTask = _store.GetPendingOffersForShips(ships.Where(s => s.State == DrydockShipState.InEscrow).Select(s => s.ShipGuid));
+        var salesTask = _store.GetLastSales(ships.Where(s => s.State == DrydockShipState.Sold).Select(s => s.ShipGuid));
+        var timelineTask = ToAuditDtos(await auditTask);
+        var namesTask = ResolveNames(new HashSet<Guid> { userId });
+        await Task.WhenAll(offersTask, salesTask, timelineTask, namesTask);
+
+        var offers = await offersTask;
+        var sales = await salesTask;
+        var names = await namesTask;
+        var live = _entMan.System<DrydockSystem>().LiveShipIds();
+
+        var online = _players.TryGetSessionById(new NetUserId(userId), out _);
+        var name = names.GetValueOrDefault(userId) ?? userId.ToString();
+
+        var view = new DrydockAdminPlayerViewDto(
+            userId,
+            name,
+            online,
+            (await charactersTask).Select(ToCharacterDto).ToList(),
+            ships.Select(s => ToDto(s, names, live, offers.GetValueOrDefault(s.ShipGuid),
+                sales.TryGetValue(s.ShipGuid, out var sale) ? sale.Price : null)).ToList(),
+            ToBerthDtos(await berthsTask),
+            await timelineTask,
+            highlight);
+
+        Send(new DrydockAdminPlayerViewMessage { View = view });
+    }
+
+    /// <summary>
+    /// Timeline rows with names resolved, the owner each row links to (the ship's owner now, else
+    /// the berth's, else whoever the row was about) and the ship's character now.
+    /// </summary>
+    private async Task<List<DrydockAdminAuditDto>> ToAuditDtos(List<DrydockAudit> rows)
+    {
+        var shipOwnersTask = _store.GetShipHolders(rows.Where(r => r.ShipGuid != null).Select(r => r.ShipGuid!.Value));
+        var berthOwnersTask = _store.GetBerthOwners(rows.Where(r => r.ShipGuid == null && r.BerthId != null).Select(r => r.BerthId!.Value));
+        await Task.WhenAll(shipOwnersTask, berthOwnersTask);
+
+        var shipOwners = await shipOwnersTask;
+        var berthOwners = await berthOwnersTask;
+
+        var owners = new Dictionary<long, Guid?>();
+        var ids = new HashSet<Guid>();
+        foreach (var row in rows)
+        {
+            Guid? owner = null;
+            if (row.ShipGuid is { } ship && shipOwners.TryGetValue(ship, out var holder))
+                owner = holder.OwnerUserId;
+            else if (row.ShipGuid == null && row.BerthId is { } berth && berthOwners.TryGetValue(berth, out var berthOwner))
+                owner = berthOwner;
+
+            owner ??= row.SubjectUserId ?? row.ActorUserId;
+            owners[row.Id] = owner;
+
+            if (owner is { } o)
+                ids.Add(o);
+            if (row.ActorUserId is { } actor)
+                ids.Add(actor);
+            if (row.SubjectUserId is { } subject)
+                ids.Add(subject);
+        }
 
         var names = await ResolveNames(ids);
 
-        // The live check reads the entity world and runs on the game thread, which is where every
-        // continuation above lands.
-        var live = _entMan.System<DrydockSystem>().LiveShipIds();
-
-        var state = new DrydockAdminEuiState
+        return rows.Select(a =>
         {
-            Page = _page,
-            PageSize = _pageSize,
-            TotalShips = total,
-            CurrentRoundId = round,
-            Notice = _notice,
-            ImpoundDefaultPercent = _entMan.System<DrydockSystem>().RoundEndFeePercent,
-        };
-
-        foreach (var row in rows)
-            state.Ships.Add(ToDto(row, names, live, offers.GetValueOrDefault(row.ShipGuid), sales.TryGetValue(row.ShipGuid, out var rowSale) ? rowSale.Price : null));
-
-        if (detail != null)
-        {
-            var revisions = detail.Revisions.Select(r => new DrydockAdminRevisionDto(
-                r.Revision,
-                r.Kind.ToString(),
-                r.CreatedAt,
-                r.CreatedRoundId,
-                r.ActorUserId,
-                r.ActorUserId is { } a ? names.GetValueOrDefault(a) : null,
-                r.SizeBytes,
-                detail.RevisionsWithBlob.Contains(r.Revision),
-                r.DerivedFromRevision,
-                r.AppraisedValue)).ToList();
-
-            var timeline = detail.Timeline.Select(a => new DrydockAdminAuditDto(
+            var owner = owners.GetValueOrDefault(a.Id);
+            var holder = a.ShipGuid is { } ship ? shipOwners.GetValueOrDefault(ship) : null;
+            return new DrydockAdminAuditDto(
                 a.Id,
                 a.CreatedAt,
                 a.Action.ToString(),
@@ -606,57 +710,33 @@ public sealed partial class DrydockAdminEui : BaseEui
                 a.BerthId,
                 a.RoundId,
                 a.Reason,
-                a.ShipName)).ToList();
+                a.ShipName,
+                a.ShipGuid,
+                owner,
+                owner is { } o ? names.GetValueOrDefault(o) : null,
+                holder != null,
+                holder?.CharacterIndex,
+                holder?.CharacterName);
+        }).ToList();
+    }
 
-            DrydockAdminEscrowDto? escrowDto = null;
-            if (escrow != null)
-            {
-                // The same preference the accept applies: smallest free berth of the recipient's
-                // that fits. A preview, since the berth is picked again when they accept.
-                int? lands = ShipSizeRules.OrderByFitPreference(
-                        recipientBerths.Where(s => s.Occupant == null && ShipSizeRules.Fits(detail.Ship.SizeClass, s.Berth.MaxSizeClass)),
-                        s => s.Berth.MaxSizeClass,
-                        s => s.Berth.BerthId)
-                    .Select(s => (int?)s.Berth.BerthId)
-                    .FirstOrDefault();
+    private static DrydockAdminCharacterDto ToCharacterDto(DrydockCharacterRow c)
+    {
+        return new DrydockAdminCharacterDto(c.Slot, c.Name, c.ShipCount, c.Deleted);
+    }
 
-                escrowDto = new DrydockAdminEscrowDto(
-                    escrow.Id,
-                    escrow.FromUserId,
-                    names.GetValueOrDefault(escrow.FromUserId),
-                    escrow.ToUserId,
-                    names.GetValueOrDefault(escrow.ToUserId),
-                    escrow.CreatedAt,
-                    escrow.ExpiresAt,
-                    lands);
-            }
-
-            var saleDto = lastSale is { } s ? new DrydockAdminSaleDto(s.Price, s.At, ownerBalance) : null;
-
-            state.Selected = new DrydockAdminShipDetailDto(
-                ToDto(detail.Ship, names, live, escrow, lastSale?.Price),
-                detail.Ship.AdminNotes,
-                revisions,
-                timeline,
-                escrowDto,
-                saleDto);
-
-            foreach (var slot in berths)
-            {
-                state.OwnerBerths.Add(new DrydockAdminBerthDto(
-                    slot.Berth.BerthId,
-                    slot.Berth.MaxSizeClass,
-                    slot.Berth.Kind.ToString(),
-                    slot.Berth.PricePaid,
-                    slot.Occupant?.ShipGuid,
-                    slot.Occupant?.ShipName,
-                    slot.Occupant?.SizeClass,
-                    slot.Occupant?.State.ToString()));
-            }
-        }
-
-        _state = state;
-        StateDirty();
+    private static List<DrydockAdminBerthDto> ToBerthDtos(List<DrydockBerthSlot> berths)
+    {
+        return berths.Select(slot => new DrydockAdminBerthDto(
+            slot.Berth.BerthId,
+            slot.Berth.MaxSizeClass,
+            slot.Berth.Kind.ToString(),
+            slot.Berth.PricePaid,
+            slot.Occupant?.ShipGuid,
+            slot.Occupant?.ShipName,
+            slot.Occupant?.SizeClass,
+            slot.Occupant?.State.ToString(),
+            slot.Occupant?.CharacterIndex)).ToList();
     }
 
     private static DrydockAdminShipDto ToDto(DrydockShip ship, Dictionary<Guid, string> names, HashSet<Guid> live, DrydockTransfer? escrow, int? lastSalePrice)
@@ -679,7 +759,8 @@ public sealed partial class DrydockAdminEui : BaseEui
             ship.ImpoundFee,
             ship.ImpoundReason,
             ship.ImpoundRedeemable,
-            lastSalePrice);
+            lastSalePrice,
+            ship.CharacterIndex);
     }
 
     private async Task<Dictionary<Guid, string>> ResolveNames(HashSet<Guid> ids)

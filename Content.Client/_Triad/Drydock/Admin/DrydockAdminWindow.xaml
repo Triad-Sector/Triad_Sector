@@ -1,141 +1,68 @@
-<!-- Triad: the drydock admin panel, built to the "Drydock Surfaces" canvas as redrawn at game scale
-     (artboards "Admin: an impounded ship" and "Admin: nothing selected", 2026-09-12). The canvas
-     draws in game pixels: body text is size 12 (16px), headings 13, timestamps 11.
-
-     The left column is the whole finding side: the search box, the state chips in a 3x3 grid, the
-     cards, then the match count and the page. The right side is the selected hull: the verb row
-     with the reason box, the escrow card while an offer stands, and the owner's berths beside the
-     timeline. With nothing selected the right side is one empty panel that says so.
-
-     Chips, cards, verbs and rows are built in code into the named holders; this file is the frame. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:ui="clr-namespace:Content.Client._Triad.Shipyard.UI"
-                      SetSize="1400 800"
-                      MinSize="1240 640">
-    <PanelContainer VerticalExpand="True" HorizontalExpand="True">
+                      SetSize="1200 720"
+                      MinSize="860 480">
+    <PanelContainer Name="ContentRoot" VerticalExpand="True" HorizontalExpand="True">
         <PanelContainer.PanelOverride>
             <gfx:StyleBoxFlat BackgroundColor="#1b1b1e"/>
         </PanelContainer.PanelOverride>
         <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
+            <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True" Margin="6">
 
-            <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-
-                <!-- ===================== Finding a hull ===================== -->
-                <BoxContainer Name="ListColumn" Orientation="Vertical" SetWidth="400" VerticalExpand="True">
-                    <LineEdit Name="SearchInput"
-                              PlaceHolder="{Loc 'drydock-admin-search-placeholder'}"
-                              ToolTip="{Loc 'drydock-admin-search-tooltip'}" />
-                    <GridContainer Name="ChipGrid" Columns="3" HSeparationOverride="4" VSeparationOverride="4" Margin="0 4 0 0" />
-                    <ScrollContainer Name="ShipScroll" VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False" Margin="0 6 0 0">
-                        <BoxContainer Name="ShipContainer" Orientation="Vertical" HorizontalExpand="True" />
+                <!-- Reference from AdminLogsControl.xaml: filters on the left, the feed on the right -->
+                <BoxContainer Orientation="Vertical" MinWidth="220" VerticalExpand="True" Margin="0 0 8 0">
+                    <Label Text="{Loc 'drydock-admin-filter-round'}" Modulate="#999999" />
+                    <!-- Reference from TriadTamperAdminWindow.xaml: the round stepper -->
+                    <BoxContainer Orientation="Horizontal" Margin="0 2 0 0">
+                        <Button Name="RoundPrevButton" Text="◄" StyleClasses="OpenRight" />
+                        <Label Name="RoundLabel" HorizontalExpand="True" Align="Center" />
+                        <Button Name="RoundNextButton" Text="►" StyleClasses="OpenBoth" />
+                        <Button Name="RoundAllButton" Text="{Loc 'drydock-admin-filter-round-all'}" StyleClasses="OpenLeft" />
+                    </BoxContainer>
+                    <Label Text="{Loc 'drydock-admin-filter-action'}" Modulate="#999999" Margin="0 8 0 2" />
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="ActionContainer" Orientation="Vertical" />
                     </ScrollContainer>
-                    <BoxContainer Orientation="Horizontal" Margin="0 4 0 0" MinHeight="28" VerticalAlignment="Center">
-                        <Label Name="CountLabel" Modulate="#8d8d8d" HorizontalExpand="True" VerticalAlignment="Center" />
+                    <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+                        <Button Name="SelectAllButton" Text="{Loc 'drydock-admin-filter-all'}" StyleClasses="ButtonSquare" HorizontalExpand="True" />
+                        <Button Name="SelectNoneButton" Text="{Loc 'drydock-admin-filter-none'}" StyleClasses="ButtonSquare" HorizontalExpand="True" Margin="3 0 0 0" />
+                    </BoxContainer>
+                </BoxContainer>
+
+                <!-- Taken from AdminLogsControl.xaml: order buttons, search, refresh and the log list -->
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                    <BoxContainer Orientation="Horizontal">
+                        <Button Name="NewestButton" Text="{Loc 'drydock-admin-order-newest'}" StyleClasses="OpenRight" ToggleMode="True" />
+                        <Button Name="OldestButton" Text="{Loc 'drydock-admin-order-oldest'}" StyleClasses="OpenLeft" ToggleMode="True" />
+                        <Label Name="CountLabel" HorizontalExpand="True" Align="Center" Modulate="#8d8d8d" />
+                        <Button Name="PopOutButton" Text="{Loc 'drydock-admin-pop-out'}" StyleClasses="ButtonSquare" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+                        <LineEdit Name="SearchInput"
+                                  HorizontalExpand="True"
+                                  PlaceHolder="{Loc 'drydock-admin-timeline-search-placeholder'}"
+                                  ToolTip="{Loc 'drydock-admin-timeline-search-tooltip'}" />
+                        <Button Name="RefreshButton" Text="{Loc 'drydock-admin-refresh'}" StyleClasses="ButtonSquare" Margin="4 0 0 0" />
+                    </BoxContainer>
+                    <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="0 4 0 0">
+                        <PanelContainer.PanelOverride>
+                            <gfx:StyleBoxFlat BackgroundColor="#141414" BorderColor="#333333" BorderThickness="1"/>
+                        </PanelContainer.PanelOverride>
+                        <ScrollContainer Name="TimelineScroll" VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+                            <BoxContainer Name="TimelineContainer" Orientation="Vertical" HorizontalExpand="True" Margin="6 2" />
+                        </ScrollContainer>
+                    </PanelContainer>
+                    <Label Name="TimelineEmptyLabel" Text="{Loc 'drydock-admin-timeline-empty'}" Modulate="#777777" Visible="False" Margin="2 4 0 0" />
+                    <BoxContainer Orientation="Horizontal" Margin="0 4 0 0" MinHeight="28">
+                        <Label Name="NoticeLabel" HorizontalExpand="True" ClipText="True" Modulate="#d9a441" VerticalAlignment="Center" />
                         <Button Name="PrevPageButton" Text="{Loc 'drydock-admin-prev'}" StyleClasses="ButtonSquare" VerticalAlignment="Center" />
                         <Label Name="PageLabel" Margin="6 0" VerticalAlignment="Center" />
                         <Button Name="NextPageButton" Text="{Loc 'drydock-admin-next'}" StyleClasses="ButtonSquare" VerticalAlignment="Center" />
                     </BoxContainer>
                 </BoxContainer>
-
-                <!-- ===================== The selected hull ===================== -->
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="4 0 0 0">
-
-                    <!-- Nothing selected: one empty panel and one line. -->
-                    <PanelContainer Name="EmptyPanel" HorizontalExpand="True" VerticalExpand="True">
-                        <PanelContainer.PanelOverride>
-                            <gfx:StyleBoxFlat BackgroundColor="#1b1b1e" BorderColor="#3a3a3e" BorderThickness="1"/>
-                        </PanelContainer.PanelOverride>
-                        <Label Text="{Loc 'drydock-admin-no-selection'}" Modulate="#8d8d8d"
-                               HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </PanelContainer>
-
-                    <BoxContainer Name="DetailPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Visible="False">
-
-                        <PanelContainer HorizontalExpand="True">
-                            <PanelContainer.PanelOverride>
-                                <gfx:StyleBoxFlat BackgroundColor="#1b1b1e" BorderColor="#3a3a3e" BorderThickness="1"/>
-                            </PanelContainer.PanelOverride>
-                            <BoxContainer Orientation="Horizontal" Margin="8" VerticalAlignment="Center">
-                                <BoxContainer Name="VerbRow" Orientation="Horizontal" VerticalAlignment="Center" />
-                                <LineEdit Name="ReasonInput"
-                                          HorizontalExpand="True"
-                                          MinWidth="150"
-                                          Margin="4 0 0 0"
-                                          PlaceHolder="{Loc 'drydock-admin-reason-placeholder'}"
-                                          ToolTip="{Loc 'drydock-admin-reason-tooltip'}" />
-                            </BoxContainer>
-                        </PanelContainer>
-
-                        <!-- The standing offer: only where the ship would land. Drawn while in escrow. -->
-                        <PanelContainer Name="EscrowPanel" Visible="False" HorizontalExpand="True" Margin="0 4 0 0">
-                            <PanelContainer.PanelOverride>
-                                <gfx:StyleBoxFlat BackgroundColor="#26221a" BorderColor="#8a6a3a" BorderThickness="1"/>
-                            </PanelContainer.PanelOverride>
-                            <BoxContainer Orientation="Horizontal" Margin="8">
-                                <Label Text="{Loc 'drydock-admin-escrow-lands'}" Modulate="#999999" />
-                                <Label Name="EscrowLandsLabel" Margin="4 0 0 0" />
-                            </BoxContainer>
-                        </PanelContainer>
-
-                        <BoxContainer Orientation="Horizontal" VerticalExpand="True" Margin="0 4 0 0">
-
-                            <!-- Berths, then notes under them. -->
-                            <PanelContainer SetWidth="420" VerticalExpand="True">
-                                <PanelContainer.PanelOverride>
-                                    <gfx:StyleBoxFlat BackgroundColor="#1b1b1e" BorderColor="#3a3a3e" BorderThickness="1"/>
-                                </PanelContainer.PanelOverride>
-                                <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True">
-                                    <BoxContainer Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Label Name="BerthsTitle" VerticalAlignment="Center" />
-                                        <Label Name="BerthsCount" Modulate="#8d8d8d" Margin="4 0 0 0" HorizontalExpand="True" VerticalAlignment="Center" />
-                                        <ui:DrydockMenuButton Name="GrantBerthButton"
-                                                              StyleClasses="ButtonSquare"
-                                                              MinWidth="110"
-                                                              AlignRight="True"
-                                                              VerticalAlignment="Center"
-                                                              ToolTip="{Loc 'drydock-admin-grant-berth-tooltip'}" />
-                                    </BoxContainer>
-                                    <!-- The scroll box takes the vertical slack itself: a scroll container with no
-                                         expand measures to nothing and draws its rows into zero height. -->
-                                    <ScrollContainer Name="BerthScroll" HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True" Margin="0 6 0 0">
-                                        <BoxContainer Name="BerthContainer" Orientation="Vertical" HorizontalExpand="True" />
-                                    </ScrollContainer>
-                                    <Label Name="NotesTitle" Text="{Loc 'drydock-admin-notes-title'}" Margin="0 6 0 6" />
-                                    <!-- TextEdit paints no frame of its own, so the panel gives it the input
-                                         look. It always carries a scrollbar, which the canvas draws. -->
-                                    <PanelContainer HorizontalExpand="True" MinHeight="52">
-                                        <PanelContainer.PanelOverride>
-                                            <gfx:StyleBoxFlat BackgroundColor="#111214" BorderColor="#3a3a3e" BorderThickness="1"/>
-                                        </PanelContainer.PanelOverride>
-                                        <TextEdit Name="NotesInput" HorizontalExpand="True" VerticalExpand="True" Margin="4 2" />
-                                    </PanelContainer>
-                                </BoxContainer>
-                            </PanelContainer>
-
-                            <!-- The hull's whole life. A revision is a row here, not a list of its own. -->
-                            <PanelContainer HorizontalExpand="True" VerticalExpand="True" Margin="4 0 0 0">
-                                <PanelContainer.PanelOverride>
-                                    <gfx:StyleBoxFlat BackgroundColor="#1b1b1e" BorderColor="#3a3a3e" BorderThickness="1"/>
-                                </PanelContainer.PanelOverride>
-                                <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True">
-                                    <Label Name="TimelineTitle" Text="{Loc 'drydock-admin-timeline-title'}" />
-                                    <ScrollContainer Name="TimelineScroll" HScrollEnabled="False" VerticalExpand="True" HorizontalExpand="True" Margin="0 6 0 0">
-                                        <BoxContainer Name="TimelineContainer" Orientation="Vertical" HorizontalExpand="True" />
-                                    </ScrollContainer>
-                                </BoxContainer>
-                            </PanelContainer>
-                        </BoxContainer>
-                    </BoxContainer>
-
-                    <!-- What the last action did. Not on the canvas, but every verb returns a refusal
-                         string and swallowing it would hide the answer. -->
-                    <Label Name="NoticeLabel" Visible="False" Margin="2 4 0 0" Modulate="#d9a441" />
-                </BoxContainer>
             </BoxContainer>
 
-            <!-- The shipyard console's own footer, because this is the same machine. -->
             <BoxContainer Orientation="Vertical">
                 <PanelContainer StyleClasses="LowDivider" />
                 <BoxContainer Orientation="Horizontal" Margin="10 5 5 4" VerticalAlignment="Bottom">

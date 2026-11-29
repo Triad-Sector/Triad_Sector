@@ -1,0 +1,69 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:ui="clr-namespace:Content.Client._Triad.Shipyard.UI"
+                      SetSize="1000 640"
+                      MinSize="760 460">
+    <PanelContainer Name="ContentRoot" VerticalExpand="True" HorizontalExpand="True">
+        <PanelContainer.PanelOverride>
+            <gfx:StyleBoxFlat BackgroundColor="#1b1b1e"/>
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="6">
+            <Label Name="LoadingLabel" Text="{Loc 'drydock-admin-loading'}" Modulate="#777777" />
+
+            <BoxContainer Name="Body" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Visible="False">
+                <BoxContainer Orientation="Horizontal">
+                    <RichTextLabel Name="NameLabel" HorizontalExpand="True" />
+                    <Button Name="PopOutButton" Text="{Loc 'drydock-admin-pop-out'}" StyleClasses="ButtonSquare" VerticalAlignment="Top" />
+                </BoxContainer>
+                <RichTextLabel Name="StatusLabel" HorizontalExpand="True" Margin="0 0 0 6" />
+
+                <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True">
+
+                    <!-- Characters with their ships, then berths -->
+                    <BoxContainer Orientation="Vertical" MinWidth="340" VerticalExpand="True" Margin="0 0 8 0">
+                        <LineEdit Name="SearchInput" HorizontalExpand="True" PlaceHolder="{Loc 'drydock-admin-player-search-placeholder'}" />
+                        <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="0 4 0 0">
+                            <PanelContainer.PanelOverride>
+                                <gfx:StyleBoxFlat BackgroundColor="#141414" BorderColor="#333333" BorderThickness="1"/>
+                            </PanelContainer.PanelOverride>
+                            <ScrollContainer Name="ListScroll" VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+                                <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4">
+                                    <BoxContainer Name="CharacterContainer" Orientation="Vertical" HorizontalExpand="True" />
+                                    <BoxContainer Orientation="Horizontal" Margin="0 8 0 4">
+                                        <Label Name="BerthsTitle" HorizontalExpand="True" VerticalAlignment="Center" />
+                                        <ui:DrydockMenuButton Name="GrantBerthButton"
+                                                              StyleClasses="ButtonSquare"
+                                                              MinWidth="110"
+                                                              AlignRight="True"
+                                                              ToolTip="{Loc 'drydock-admin-grant-berth-tooltip'}" />
+                                    </BoxContainer>
+                                    <BoxContainer Name="BerthContainer" Orientation="Vertical" HorizontalExpand="True" />
+                                </BoxContainer>
+                            </ScrollContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+
+                    <!-- The player's timeline -->
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                        <BoxContainer Orientation="Horizontal">
+                            <LineEdit Name="TimelineSearch" HorizontalExpand="True" PlaceHolder="{Loc 'drydock-admin-view-search-placeholder'}" />
+                            <OptionButton Name="CharacterFilter" MinWidth="160" Margin="4 0 0 0" />
+                        </BoxContainer>
+                        <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="0 4 0 0">
+                            <PanelContainer.PanelOverride>
+                                <gfx:StyleBoxFlat BackgroundColor="#141414" BorderColor="#333333" BorderThickness="1"/>
+                            </PanelContainer.PanelOverride>
+                            <ScrollContainer Name="TimelineScroll" HScrollEnabled="False" VerticalExpand="True" HorizontalExpand="True">
+                                <BoxContainer Name="TimelineContainer" Orientation="Vertical" HorizontalExpand="True" Margin="6 2" />
+                            </ScrollContainer>
+                        </PanelContainer>
+                        <Label Name="TimelineEmptyLabel" Text="{Loc 'drydock-admin-timeline-empty'}" Modulate="#777777" Visible="False" />
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+
+            <Label Name="NoticeLabel" ClipText="True" Modulate="#d9a441" Margin="0 4 0 0" />
+        </BoxContainer>
+    </PanelContainer>
+</controls:FancyWindow>
