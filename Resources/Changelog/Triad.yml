@@ -6530,3 +6530,12 @@ Entries:
   id: 2761
   time: '2026-11-28T21:54:32.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/867
+- author: Nox38
+  changes:
+    - type: Add
+      message: TDF thrusters now start with super parts pre-installed!
+    - type: Tweak
+      message: TDF upgrade part bundles now are more affordable and come with a RPED
+  id: 2762
+  time: '2026-11-29T15:07:01.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/834
