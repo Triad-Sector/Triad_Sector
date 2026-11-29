@@ -535,10 +535,10 @@
         - SyndicateNavalCommanderGearA
     - type: Stamina
       critThreshold: 500 # Extra hard to incapacitate and loot
-    - type: AutoImplant
-      implants:
-      - DeathRattleImplant
-      #- DeathAcidifierImplantNF
+    #- type: AutoImplant
+    #  implants:
+    #  - DeathRattleImplant
+    #  #- DeathAcidifierImplantNF
     - type: RechargeBasicEntityAmmo
       rechargeCooldown: 1.5
       rechargeSound:
