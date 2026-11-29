@@ -26,6 +26,8 @@
         - MachineMask
         layer:
         - MidImpassable, LowImpassable, BulletImpassable
+  - type: NFSolarPanel # Frontier: SolarPanel<NFSolarPanel (grid-based tracking)
+    maxSupply: 2000 # Triad
   - type: Sprite
     sprite: Structures/Power/Generation/solar_panel.rsi
     state: solar_panel_glass
@@ -74,7 +76,7 @@
     supplyRampTolerance: 1000
     supplyRampRate: 1000
   - type: NFSolarPanel # Frontier: SolarPanel<NFSolarPanel (grid-based tracking)
-    maxSupply: 2000
+    maxSupply: 5000 # Triad
   - type: Sprite
     sprite: Structures/Power/Generation/solar_panel.rsi
     state: solar_panel_plasma
@@ -108,7 +110,7 @@
     supplyRampTolerance: 1000
     supplyRampRate: 1000
   - type: NFSolarPanel # Frontier: SolarPanel<NFSolarPanel (grid-based tracking)
-    maxSupply: 3000
+    maxSupply: 8500 #Triad
   - type: Sprite
     sprite: Structures/Power/Generation/solar_panel.rsi
     state: solar_panel_uranium
