@@ -67,11 +67,36 @@
       - EncryptionKeyTdf
       - EncryptionKeyCommand
 
-# Used by LT and CE - starts with all fireteam channels and TFA comms
+# Used by LT - starts with all fireteam channels and TFA comms
+- type: entity
+  parent: ClothingHeadsetTdfCommand
+  id: ClothingHeadsetTdfOfficer
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTdfAll
+      - EncryptionKeyCommand
+      - EncryptionKeyService
+
+- type: entity
+  parent: ClothingHeadsetAltTdfCommand
+  id: ClothingHeadsetAltTdfOfficer
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTdfAll
+      - EncryptionKeyCommand
+      - EncryptionKeyService
+
+# Used by CE - highcomm, all TDF, and all main comms
 - type: entity
   parent: ClothingHeadsetTdf
-  id: ClothingHeadsetTdfOfficer
-  name: TDF command headset
+  id: ClothingHeadsetTdfSeniorOfficer
+  name: TDF senior command headset
   components:
   - type: ContainerFill
     containers:
@@ -83,17 +108,17 @@
 
 - type: entity
   parent: ClothingHeadsetAltTdf
-  id: ClothingHeadsetAltTdfOfficer
-  name: TDF command over-ear headset
+  id: ClothingHeadsetAltTdfSeniorOfficer
+  name: TDF senior command over-ear headset
   components:
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyCommon
       - EncryptionKeyTdfAll
-      - EncryptionKeyCommand
-      - EncryptionKeyService
+      - EncryptionKeyStationMasterSR
+      - EncryptionKeyCentCom
 
+# TFA highcomm
 - type: entity
   parent: [ClothingHeadset, BaseTDFHeadset]
   id: ClothingHeadsetHighCommand
