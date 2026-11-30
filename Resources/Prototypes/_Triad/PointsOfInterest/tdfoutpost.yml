@@ -25,7 +25,7 @@
 
 - type: gameMap
   id: TDFOutpost
-  mapName: 'Auric Citadel'
+  mapName: 'Citadel Auric'
   mapPath: /Maps/_Triad/POI/tdfoutpost.yml
   minPlayers: 0
   randomRotation: false
