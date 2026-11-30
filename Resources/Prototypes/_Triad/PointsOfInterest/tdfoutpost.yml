@@ -25,7 +25,7 @@
 
 - type: gameMap
   id: TDFOutpost
-  mapName: 'Auric Outpost'
+  mapName: 'Auric Citadel'
   mapPath: /Maps/_Triad/POI/tdfoutpost.yml
   minPlayers: 0
   randomRotation: false
@@ -34,7 +34,7 @@
       stationProto: SecurityFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "The district's last bastion of law and safety."
+        description: "The bulwark between the district's citizens and the dark."
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Auric Outpost'
