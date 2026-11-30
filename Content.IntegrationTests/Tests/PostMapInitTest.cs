@@ -82,6 +82,7 @@ namespace Content.IntegrationTests.Tests
             "/Maps/_Mono/Admin/minicentcomm.yml", // Admeme centcomm
             "/Maps/_Triad/Admin/highcommandoutpost.yml", // High comm outpost, contains DNM stamp
             "/Maps/_Triad/Test/dev_map.yml", // Moved dev_map, contains DNM items
+            "/Maps/_Triad/POI/tdfoutpost.yml", // Auric Citadel, contains deck of cards
         };
 
         /// <summary>
