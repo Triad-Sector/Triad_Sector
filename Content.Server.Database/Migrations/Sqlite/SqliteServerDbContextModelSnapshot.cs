@@ -1095,6 +1095,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("appraised_value");
 
+                    b.Property<int?>("BlueprintValue")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("blueprint_value");
+
                     b.Property<byte[]>("CapturedKeyHash")
                         .IsRequired()
                         .HasColumnType("BLOB")
@@ -1150,6 +1154,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Property<int>("SizeBytes")
                         .HasColumnType("INTEGER")
                         .HasColumnName("size_bytes");
+
+                    b.Property<int?>("TaxValue")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("tax_value");
 
                     b.HasKey("ShipGuid", "Revision")
                         .HasName("PK_drydock_revision");

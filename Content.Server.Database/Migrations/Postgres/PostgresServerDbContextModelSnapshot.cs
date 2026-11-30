@@ -1158,6 +1158,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("appraised_value");
 
+                    b.Property<int?>("BlueprintValue")
+                        .HasColumnType("integer")
+                        .HasColumnName("blueprint_value");
+
                     b.Property<byte[]>("CapturedKeyHash")
                         .IsRequired()
                         .HasColumnType("bytea")
@@ -1213,6 +1217,10 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.Property<int>("SizeBytes")
                         .HasColumnType("integer")
                         .HasColumnName("size_bytes");
+
+                    b.Property<int?>("TaxValue")
+                        .HasColumnType("integer")
+                        .HasColumnName("tax_value");
 
                     b.HasKey("ShipGuid", "Revision")
                         .HasName("PK_drydock_revision");

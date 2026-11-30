@@ -2698,7 +2698,7 @@ public sealed partial class DrydockStore
 
             var source = await db.DrydockRevision.AsNoTracking()
                 .Where(r => r.ShipGuid == shipGuid && r.Revision == sourceRevision)
-                .Select(r => new { r.AppraisedValue })
+                .Select(r => new { r.AppraisedValue, r.TaxValue, r.BlueprintValue })
                 .SingleOrDefaultAsync(token);
 
             if (source == null)
@@ -2756,6 +2756,8 @@ public sealed partial class DrydockStore
                 Checksum = request.Checksum,
                 SizeBytes = request.SizeBytes,
                 AppraisedValue = source.AppraisedValue,
+                TaxValue = source.TaxValue,
+                BlueprintValue = source.BlueprintValue,
                 Manifest = request.Manifest,
             });
 
@@ -3003,6 +3005,12 @@ public sealed class DrydockRevisionRequest
     /// <summary>The shipyard's appraisal of the live hull, so a sale of the stored ship has a price. Null when nothing appraised it.</summary>
     public int? AppraisedValue { get; init; }
 
+    /// <summary>The taxed value this ship got when it was last stored. Used for retrieval tax.</summary>
+    public int? TaxValue { get; init; }
+
+    /// <summary>The base value of the hull blueprint, used for ship backups.</summary>
+    public int? BlueprintValue { get; init; }
+
     public required string Manifest { get; init; }
 
     /// <summary>
@@ -3140,4 +3148,6 @@ public sealed record DrydockRevisionSummary(
     Guid? ActorUserId,
     int SizeBytes,
     int? DerivedFromRevision,
-    int? AppraisedValue);
+    int? AppraisedValue,
+    int? TaxValue = null,
+    int? BlueprintValue = null);

@@ -31,6 +31,10 @@
     shipSaveBlacklist:
       components:
         - ShipSavingBlacklist
+    taxAccounts:
+      Frontier: 0.35
+      TDF: 0.3
+      Medical: 0.35
   - type: ActivatableUI
     singleUser: true
     key: enum.ShipyardConsoleUiKey.Shipyard

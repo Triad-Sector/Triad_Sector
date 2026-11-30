@@ -479,12 +479,20 @@ public sealed class DrydockRevision
 
     /// <summary>
     /// What the shipyard appraised the hull at when this revision was filed, captured while the
-    /// grid was still live because a stored ship has nothing left to appraise. A re-bake and a
-    /// promote copy their source revision's, since neither has a live grid either. Null when nothing
-    /// appraised it, and on rows filed before the column existed; a sale quotes from the current
-    /// revision.
+    /// grid was still live. A re-bake and a Null when nothing appraised it.
     /// </summary>
     public int? AppraisedValue { get; set; }
+
+    /// <summary>
+    /// The calculated value of retrieve tax of this hull when the revision was filed.
+    /// </summary>
+    public int? TaxValue { get; set; }
+
+    /// <summary>
+    /// The base value of the 'blueprint' of this ship revision. A blueprint is a ship without
+    /// any gear on it. The base hull of the ship. This is used for ship backups/insurance.
+    /// </summary>
+    public int? BlueprintValue { get; set; }
 
     /// <summary>
     /// What was aboard, one entry per entity in walk order. Minified JSON held as plain text on

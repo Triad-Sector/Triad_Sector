@@ -97,12 +97,20 @@ public sealed partial class ShipyardSystem
     }
 
     /// <summary>
-    /// Drydock fees are owed to the Triad Frontier Administration account, which does not exist yet;
-    /// the economy update fills this in. Called after every successful drydock withdrawal and before
-    /// every drydock refund deposit. A negative amount is money the TFA pays back (refunds).
+    /// This method gives the given accounts the the taxed fee. The tax is split evenly between all sector accounts
     /// </summary>
-    private void RouteDrydockFeeToTfa(int credits, MarketTransactionKind kind)
+    private void RouteDrydockTaxToAccountsEvenly(IEnumerable<SectorBankAccount> accounts, int taxed)
     {
+        var amount = taxed / accounts.Count();
+        foreach (var account in accounts)
+        {
+            _bank.TrySectorDeposit(account, amount, LedgerEntryType.ShipyardTax);
+        }
+    }
+
+    private void RouteDrydockTaxToAccount(int tax, SectorBankAccount account = SectorBankAccount.Frontier)
+    {
+        _bank.TrySectorDeposit(account, tax, LedgerEntryType.ShipyardTax);
     }
 
     private Dictionary<string, int> DrydockBerthPrices()
@@ -153,9 +161,9 @@ public sealed partial class ShipyardSystem
         {
             if (_bank.TryBankWithdraw(ev.Purchaser, price, new MarketRecord { Kind = MarketTransactionKind.DrydockBerth }))
             {
-                RouteDrydockFeeToTfa(price, MarketTransactionKind.DrydockBerth);
                 paid = price;
                 kind = DrydockBerthKind.Purchased;
+                RouteDrydockTaxToAccount(paid);
             }
             else
             {
@@ -179,7 +187,7 @@ public sealed partial class ShipyardSystem
             {
                 if (paid > 0)
                 {
-                    RouteDrydockFeeToTfa(-paid, MarketTransactionKind.DrydockBerth);
+                    RouteDrydockTaxToAccount(-paid);
                     _bank.TryBankDeposit(purchaser, paid, new MarketRecord { Kind = MarketTransactionKind.DrydockBerth });
                 }
 
@@ -1537,7 +1545,8 @@ public sealed partial class ShipyardSystem
             return false;
         }
 
-        RouteDrydockFeeToTfa(price, MarketTransactionKind.DrydockBerth);
+        var accounts = component.TaxAccounts.Keys;
+        RouteDrydockTaxToAccountsEvenly(accounts, price);
 
         var owner = actor.PlayerSession.UserId.UserId;
         try
@@ -1549,7 +1558,7 @@ public sealed partial class ShipyardSystem
             Log.Error($"Drydock: berth purchase for {owner} failed after payment: {e.Message}");
             if (!TerminatingOrDeleted(player))
             {
-                RouteDrydockFeeToTfa(-price, MarketTransactionKind.DrydockBerth);
+                RouteDrydockTaxToAccountsEvenly(accounts, -price);
                 _bank.TryBankDeposit(player, price, new MarketRecord { Kind = MarketTransactionKind.DrydockBerth });
                 ReportConsoleError(player, DrydockError(verb, "drydock-error-exception"));
             }
@@ -1591,7 +1600,7 @@ public sealed partial class ShipyardSystem
         var refund = (int)(berth.PricePaid * _configManager.GetCVar(TriadCCVars.DrydockBerthRefund));
         if (refund > 0)
         {
-            RouteDrydockFeeToTfa(-refund, MarketTransactionKind.DrydockBerth);
+            RouteDrydockTaxToAccount(-refund);
             _bank.TryBankDeposit(player, refund, new MarketRecord { Kind = MarketTransactionKind.DrydockBerth });
         }
 
@@ -1643,15 +1652,16 @@ public sealed partial class ShipyardSystem
             return false;
         }
 
+        var accounts = component.TaxAccounts.Keys;
         if (delta > 0)
-            RouteDrydockFeeToTfa(delta, MarketTransactionKind.DrydockBerth);
+            RouteDrydockTaxToAccountsEvenly(accounts, delta);
 
         var outcome = await _drydockStore.TryUpgradeBerth(berthId, owner, next, delta, owner, DrydockRoundId);
         return await FinishVerb(uid, component, player, uiKey, outcome == DrydockBerthResult.Success, () => BerthRefusalText(verb, outcome), onDeny: () =>
         {
             if (delta > 0)
             {
-                RouteDrydockFeeToTfa(-delta, MarketTransactionKind.DrydockBerth);
+                RouteDrydockTaxToAccountsEvenly(accounts, -delta);
                 _bank.TryBankDeposit(player, delta, new MarketRecord { Kind = MarketTransactionKind.DrydockBerth });
             }
         });
@@ -2085,8 +2095,9 @@ public sealed partial class ShipyardSystem
             return false;
         }
 
+        var accounts = component.TaxAccounts.Keys;
         if (fee > 0)
-            RouteDrydockFeeToTfa(fee, MarketTransactionKind.DrydockImpound);
+            RouteDrydockTaxToAccountsEvenly(accounts, fee);
 
         var outcome = await _drydockStore.TryRedeemImpound(shipId, owner, berthId, fee, DrydockRoundId);
 
@@ -2095,7 +2106,7 @@ public sealed partial class ShipyardSystem
             // Nothing moved, so the money goes back to whoever is still standing there.
             if (fee > 0 && !TerminatingOrDeleted(player))
             {
-                RouteDrydockFeeToTfa(-fee, MarketTransactionKind.DrydockImpound);
+                RouteDrydockTaxToAccountsEvenly(accounts, -fee);
                 if (!_bank.TryBankDeposit(player, fee, new MarketRecord { Kind = MarketTransactionKind.DrydockImpound }))
                     Log.Error($"Drydock: reclaim of {shipId} by {owner} was refused ({outcome}) and the {fee} taken could not be returned to {ToPrettyString(player)}.");
             }
