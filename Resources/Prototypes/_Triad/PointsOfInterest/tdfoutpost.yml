@@ -37,7 +37,7 @@
         description: "The bulwark between the district's citizens and the dark."
       components:
       - type: StationNameSetup
-        mapNameTemplate: 'Auric Citadel'
+        mapNameTemplate: 'Citadel Auric'
       - type: ExtraStationInformation
         icon:
           sprite: _Triad/Structure/Decoration/banner.rsi
