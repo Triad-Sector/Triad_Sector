@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: TDFOutpost
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Auric Outpost'
+  name: 'Auric Citadel'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ TriadStandard, NFAdventure, NFPirate, MonoAllAtOnce ]
@@ -37,7 +37,7 @@
         description: "The bulwark between the district's citizens and the dark."
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Auric Outpost'
+          mapNameTemplate: 'Auric Citadel'
         - type: ExtraStationInformation
           icon:
             sprite: _Triad/Structure/Decoration/banner.rsi
