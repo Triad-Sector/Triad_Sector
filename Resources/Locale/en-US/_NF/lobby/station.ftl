@@ -1,2 +1,2 @@
 ﻿station-frontier-outpost = Colonial Outpost
-station-nsfd = Auric Citadel
+station-nsfd = Citadel Auric
