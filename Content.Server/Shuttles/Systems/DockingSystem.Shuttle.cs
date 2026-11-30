@@ -51,7 +51,7 @@ public sealed partial class DockingSystem
             stationUid,
             dc =>
             {
-                var configPriority = !IsConfigPriority(dc, priorityTag);
+                var configPriority = IsConfigPriority(dc, priorityTag);
                 var dockCount = dc.Docks.Count;
                 var angleDelta = Math.Abs(Angle.ShortestDistance(dc.Angle.Reduced(), targetGridAngle).Theta);
                 return (!configPriority, -dockCount, angleDelta); // It tries to minimize from left to right, so lower is better
@@ -76,14 +76,16 @@ public sealed partial class DockingSystem
         DockType dockType = DockType.Airlock, // Frontier
         string? priorityTag = null) // Triad: prefer a berth flagged for this traffic, see the fallback
     {
+        var targetGridAngle = _transform.GetWorldRotation(stationUid).Reduced();
+
         var conf = GetDockingConfigFast(shuttleUid,
             stationUid,
             dc =>
             {
                 var matchesPosition = dc.Coordinates.Equals(coordinates) && dc.Angle.EqualsApprox(angle, 0.15);
-                var configPriority = !IsConfigPriority(dc, priorityTag);
-                var dockCount = -dc.Docks.Count;
-                var angleDelta = Math.Abs(Angle.ShortestDistance(dc.Angle.Reduced(), angle).Theta);
+                var configPriority = IsConfigPriority(dc, priorityTag);
+                var dockCount = dc.Docks.Count;
+                var angleDelta = Math.Abs(Angle.ShortestDistance(dc.Angle.Reduced(), targetGridAngle).Theta);
                 return (!matchesPosition, !configPriority, -dockCount, angleDelta); // It tries to minimize from left to right, so lower is better
             },
             Comparer<(bool, bool, int, double)>.Default,
@@ -272,9 +274,10 @@ public sealed partial class DockingSystem
                     }
                 }
                 var hasBoth = hasShuttle && hasStation;
-                var squaredDistance = (Vector2.Transform(shuttleDockPosition, dc.Matty) - stationDockPosition)
+                var squaredDistance =
+                    (Vector2.Transform(shuttleDockPosition, dc.Matty) - stationDockPosition)
                     .LengthSquared();
-                return (!hasPair, !hasBoth, squaredDistance); // It tries to minimize from left to right, so lower is better
+                return (!hasPair, !hasBoth, squaredDistance); // It tries to minimize from left to right, lower is better
             },
             Comparer<(bool, bool, double)>.Default
         );
@@ -295,15 +298,15 @@ public sealed partial class DockingSystem
         Comparer<TPriority> comparer,
         DockType dockType = DockType.Airlock)
     {
-        var profileStart = Stopwatch.GetTimestamp();
+        var profileStart = Stopwatch.GetTimestamp();  // perf check
 
-        long candidateGenerationTicks = 0;
-        long candidateValidationTicks = 0;
-        long validSpawnTicks = 0;
-        long findGridsTicks = 0;
+        long candidateGenerationTicks = 0;  // perf check
+        long candidateValidationTicks = 0;  // perf check
+        long validSpawnTicks = 0;  // perf check
+        long findGridsTicks = 0; // perf check
 
-        var candidatesGenerated = 0;
-        var candidatesTested = 0;
+        var candidatesGenerated = 0; // perf check
+        var candidatesTested = 0; // perf check
 
         var stationDocks = GetDocks(stationUid);
         var shuttleDocks = GetDocks(shuttleUid);
@@ -330,15 +333,15 @@ public sealed partial class DockingSystem
             transformer
         );
 
-        candidateGenerationTicks = Stopwatch.GetTimestamp() - generationStart;
-        candidatesGenerated = configs.Count;
+        candidateGenerationTicks = Stopwatch.GetTimestamp() - generationStart;  // perf check
+        candidatesGenerated = configs.Count; // perf check
 
         List<Entity<MapGridComponent>> grids = [];
 
         while (configs.Count != 0)
         {
             var dc = configs.Dequeue();
-            candidatesTested++;
+            candidatesTested++; // perf check
 
             var validationStart = Stopwatch.GetTimestamp();
 
@@ -352,23 +355,23 @@ public sealed partial class DockingSystem
                 stationIsMap,
                 stationWorldAngle,
                 ref grids,
-                ref validSpawnTicks,
-                ref findGridsTicks
+                ref validSpawnTicks,  // perf check
+                ref findGridsTicks // perf check
             );
 
-            candidateValidationTicks += Stopwatch.GetTimestamp() - validationStart;
+            candidateValidationTicks += Stopwatch.GetTimestamp() - validationStart;  // perf check
 
             if (valid)
             {
-                LogDockProfile(true);
+                LogDockProfile(true); // perf check
                 return dc;
             }
         }
 
-        LogDockProfile(false);
+        LogDockProfile(false); // perf check
         return null;
 
-        void LogDockProfile(bool found)
+        void LogDockProfile(bool found) // perf check
         {
             var totalTicks = Stopwatch.GetTimestamp() - profileStart;
 
@@ -402,21 +405,14 @@ public sealed partial class DockingSystem
         bool stationIsMap,
         Angle stationWorldAngle,
         ref List<Entity<MapGridComponent>> grids,
-        ref long validSpawnTicks,
-        ref long findGridsTicks)
+        ref long validSpawnTicks,  // perf check
+        ref long findGridsTicks  // perf check
+        )
     {
-        if (!dc.Docks.Any())
+        if (dc.Docks.Count == 0)
             return false;
 
         var firstDockPair = dc.Docks.First();
-
-        if (firstDockPair.ShuttleDock.Docked ||
-            firstDockPair.StationDock.Docked ||
-            !firstDockPair.ShuttleDockXform.Anchored ||
-            !firstDockPair.StationDockXform.Anchored)
-        {
-            return false;
-        }
 
         var trueOffsetAngle = (
             firstDockPair.StationDockXform.LocalRotation.Opposite() -
@@ -438,7 +434,7 @@ public sealed partial class DockingSystem
             shuttleFixturesComp,
             stationIsMap);
 
-        validSpawnTicks += Stopwatch.GetTimestamp() - spawnStart;
+        validSpawnTicks += Stopwatch.GetTimestamp() - spawnStart;  // perf check
 
         if (!validSpawn)
             return false;
@@ -471,7 +467,7 @@ public sealed partial class DockingSystem
             ref grids,
             includeMap: false);
 
-        findGridsTicks += Stopwatch.GetTimestamp() - findStart;
+        findGridsTicks += Stopwatch.GetTimestamp() - findStart; // perf check
 
         if (grids.Any(o =>
                 o.Owner != dc.TargetGridUid &&
@@ -482,7 +478,6 @@ public sealed partial class DockingSystem
 
         return true;
     }
-
 
 
     private PriorityQueue<DockingConfig, TPriority> GetCandidateDockingConfigs<TPriority>(
@@ -507,9 +502,14 @@ public sealed partial class DockingSystem
             List<(float x, float y, Angle angle, Direction cardinal, EntityUid euid, DockingComponent dc, TransformComponent xform)> output = [];
             foreach (var (gridDockUid, gridDockComp) in docks)
             {
-                if ((gridDockComp.DockType & dockType) == DockType.None)
+                if (gridDockComp.Docked || (gridDockComp.DockType & dockType) == DockType.None)
                     continue;
+
                 var dockXform = _xformQuery.GetComponent(gridDockUid);
+
+                if (!dockXform.Anchored)
+                    continue;
+
                 var dockLocalPos = dockXform.LocalPosition;
 
                 output.Add((dockLocalPos.X, dockLocalPos.Y, dockXform.LocalRotation, dockXform.LocalRotation.GetCardinalDir(), gridDockUid, gridDockComp, dockXform));
@@ -560,9 +560,9 @@ public sealed partial class DockingSystem
                         Docks = [(shuttleDockUid, stationDockUid, shuttleDock, stationDock, shuttleDockXform, stationDockXform)],
                         TargetGridUid = stationUid,
                         Angle = (stationDockOppositeA - shuttleDockAngle).Reduced(),
-                        Area = matty.TransformBox(shuttleAABB),
+                        Area = matty.TransformBox(shuttleAABB).Rounded(DockRoundingDigits),
                         Coordinates = new EntityCoordinates(stationUid, Vector2.Transform(Vector2.Zero, matty)),
-                        Matty = matty
+                        Matty = matty,
                     });
                 }
             }
