@@ -187,7 +187,6 @@ public sealed partial class ShipyardSystem
             {
                 if (paid > 0)
                 {
-                    RouteDrydockTaxToAccount(-paid);
                     _bank.TryBankDeposit(purchaser, paid, new MarketRecord { Kind = MarketTransactionKind.DrydockBerth });
                 }
 
