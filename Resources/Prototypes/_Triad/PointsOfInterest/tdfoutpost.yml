@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: TDFOutpost
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Auric Citadel'
+  name: 'Citadel Auric'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ TriadStandard, NFAdventure, NFPirate, MonoAllAtOnce ]
