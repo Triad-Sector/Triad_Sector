@@ -524,12 +524,7 @@ public sealed partial class PlantHolderSystem : EntitySystem
                 component.UpdateSpriteAfterUpdate = true;
         }
 
-        // Triad Start - remove unsupported gases
-        if (component.Seed == null)
-            return;
-
-        RemoveRemovedPlantGases(component.Seed);
-        // Triad End
+        RemoveRemovedPlantGases(component); // Triad - remove unsupported gases
 
         var environment = _atmosphere.GetContainingMixture(uid, true, true) ?? GasMixture.SpaceGas;
 
@@ -1008,12 +1003,15 @@ public sealed partial class PlantHolderSystem : EntitySystem
         Gas.Pluoxium,
     };
 
-    private static void RemoveRemovedPlantGases(SeedData seed)
+    private void RemoveRemovedPlantGases(PlantHolderComponent comp)
     {
+        if (comp.Seed == null)
+            return;
+
         foreach (var gas in RemovedPlantGases)
         {
-            seed.ConsumeGasses.Remove(gas);
-            seed.ExudeGasses.Remove(gas);
+            comp.Seed.ConsumeGasses.Remove(gas);
+            comp.Seed.ExudeGasses.Remove(gas);
         }
     }
 
