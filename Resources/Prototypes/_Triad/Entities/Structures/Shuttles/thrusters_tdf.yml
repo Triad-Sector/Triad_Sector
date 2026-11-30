@@ -14,6 +14,8 @@
     sprite: _Triad/Structure/Shuttles/thrustertdf_large.rsi
   - type: Machine
     board: LargeThrusterTDFMachineCircuitboard
+    partOverrides:
+      Capacitor: SuperCapacitorStockPart
 
 - type: entity
   parent: ThrusterNfsd
@@ -22,6 +24,9 @@
   components:
   - type: Sprite
     sprite: _Triad/Structure/Shuttles/thrustertdf.rsi
+  - type: Machine
+    partOverrides:
+      Capacitor: SuperCapacitorStockPart
 
 - type: entity
   parent: DebugThrusterNfsd
@@ -32,6 +37,8 @@
     sprite: _Triad/Structure/Shuttles/thrustertdf.rsi
   - type: Machine
     board: ThrusterNfsdMachineCircuitboard
+    partOverrides:
+      Capacitor: SuperCapacitorStockPart
 
 - type: entity
   parent: GyroscopeNfsd
@@ -40,6 +47,10 @@
   components:
   - type: Sprite
     sprite: _Triad/Structure/Shuttles/tdfgyroscope.rsi
+  - type: Machine
+    partOverrides:
+      Capacitor: SuperCapacitorStockPart
+      Manipulator: PicoManipulatorStockPart
 
 - type: entity
   parent: DebugGyroscopeNfsd
@@ -48,6 +59,10 @@
   components:
   - type: Sprite
     sprite: _Triad/Structure/Shuttles/tdfgyroscope.rsi
+  - type: Machine
+    partOverrides:
+      Capacitor: SuperCapacitorStockPart
+      Manipulator: PicoManipulatorStockPart
 
 - type: entity
   parent: SmallGyroscopeNfsd
@@ -57,3 +72,7 @@
   components:
   - type: Sprite
     sprite: _NF/Structures/Shuttles/nfsdgyroscope.rsi # TODO - Sprite
+  - type: Machine
+    partOverrides:
+      Capacitor: SuperCapacitorStockPart
+      Manipulator: PicoManipulatorStockPart

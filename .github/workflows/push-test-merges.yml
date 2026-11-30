@@ -1,0 +1,31 @@
+name: Merge PR to test-merge branch
+
+on:
+  pull_request_target:
+    types: [labeled]
+
+permissions:
+  contents: write
+
+jobs:
+  merge-to-test:
+    if: github.event.label.name == 'Test Merge'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout test-merge branch
+        uses: actions/checkout@v4
+        with:
+          ref: test-merge
+          fetch-depth: 0
+
+      - name: Config git user
+        run: |
+          git config user.name "Triad AI Core"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch and merge PR branch
+        run: |
+          git fetch origin pull/${{ github.event.pull_request.number }}/head:pr-${{ github.event.pull_request.number }}
+          git merge --squash pr-${{ github.event.pull_request.number }}
+          git commit -m "Test merge for PR #${{ github.event.pull_request.number }}"
+          git push origin test-merge

@@ -6420,3 +6420,134 @@ Entries:
   id: 2751
   time: '2026-11-24T22:48:54.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/850
+- author: creaturecomforts-now
+  changes:
+    - type: Tweak
+      message: >-
+        Reworked the Sanitater modsuit to be a more interesting tool for
+        paramedics.
+  id: 2752
+  time: '2026-11-27T01:09:28.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/838
+- author: creaturecomforts-now
+  changes:
+    - type: Add
+      message: >-
+        Medical trackers now fallback to broadband channel after 10 minutes. TDF
+        implanters fallback to Medical.
+  id: 2753
+  time: '2026-11-28T01:34:11.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/862
+- author: Earthspiritio
+  changes:
+    - type: Tweak
+      message: Fentanyl now heals evenly and does not degrade your genetic structure.
+  id: 2754
+  time: '2026-11-28T01:36:46.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/857
+- author: Malfaltto
+  changes:
+    - type: Add
+      message: >-
+        Scratch, the native tongue of the Avali, is now available to all members
+        of the species! Translators have been added in the appropriate places to
+        create.
+    - type: Add
+      message: >-
+        Three new traits are available in the Language tab, allowing those who
+        wish it to be able to understand Hy'drav'tha, Rootspeak, and the new
+        Harpy language, Birdsong!
+    - type: Add
+      message: Protogens can now speak RobotTalk!
+    - type: Add
+      message: >-
+        Tau and Triadian now have Translators, available from research Tech
+        Disks!
+    - type: Remove
+      message: >-
+        Valyrian has been removed as a language, and replaced with Birdsong, a
+        music based language for Harpies. Defined by melody and tune, it is hard
+        to replicate organically, but learnable with time.
+    - type: Tweak
+      message: >-
+        In light of Valyrian being removed as the language of Harpies, and thus
+        Valyria-B as the homeworld, the Harpy Snowfall has had its description
+        slightly tweaked.
+  id: 2755
+  time: '2026-11-28T01:41:34.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/856
+- author: TheRealMasterChief117
+  changes:
+    - type: Tweak
+      message: >-
+        Shadekins now have Marish as their natural language. Disable this with
+        the 'No natural language' trait
+    - type: Tweak
+      message: >-
+        Humans now have Sol Common as their natural language. Disable this with
+        the 'No natural language' trait'
+  id: 2756
+  time: '2026-11-28T02:11:21.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/864
+- author: DDrakov
+  changes:
+    - type: Fix
+      message: Fixed ship preview upon migration failures on client side
+  id: 2757
+  time: '2026-11-28T03:36:32.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/861
+- author: Monarda-K
+  changes:
+    - type: Tweak
+      message: AME Jars now last thrice as long.
+    - type: Tweak
+      message: AMEs now generate twice as much power.
+  id: 2758
+  time: '2026-11-28T03:37:06.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/860
+- author: Malfaltto
+  changes:
+    - type: Tweak
+      message: >-
+        Crusher and Crusher Glaive now fire with leftclick, and wideswing with
+        rightclick.
+  id: 2759
+  time: '2026-11-28T20:58:55.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/865
+- author: nathan736
+  changes:
+    - type: Tweak
+      message: Added logging for safety deposit boxes that fail to get stored correctly
+  id: 2760
+  time: '2026-11-28T21:21:05.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/866
+- author: GhostC10
+  changes:
+    - type: Add
+      message: Tweaked Contraband handling SOP for TDF. Added payout SOP and some extra SOP clarifications.
+    - type: Remove
+      message: Removed drone core TCC payouts.
+  id: 2761
+  time: '2026-11-28T21:54:32.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/867
+- author: Nox38
+  changes:
+    - type: Add
+      message: TDF thrusters now start with super parts pre-installed!
+    - type: Tweak
+      message: TDF upgrade part bundles now are more affordable and come with a RPED
+  id: 2762
+  time: '2026-11-29T15:07:01.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/834
+- author: Nox38
+  changes:
+    - type: Add
+      message: >-
+        Added fireteam channels for TDF! Get them in the TDFTek in the event
+        your team is too large to use one channel, or if theres a comms breach.
+        PTL and above can buy a master fireteam key from their uplink.
+    - type: Remove
+      message: Removed colonial security comms keys.
+  id: 2763
+  time: '2026-11-29T15:08:00.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/830
