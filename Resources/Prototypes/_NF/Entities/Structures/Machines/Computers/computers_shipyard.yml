@@ -116,7 +116,7 @@
   - type: ShipyardConsole
     shipyardChannel: Nfsd
     newAccessLevels: [Captain, Security, Brig]
-    ignoreBaseSaleRate: true # Fixed 70% sale rate.
+    ignoreBaseSaleRate: true
     taxAccounts:
       TDF: 0.1
 
@@ -267,7 +267,7 @@
       enum.ShipyardConsoleUiKey.Sr:
         type: ShipyardConsoleBoundUserInterface
   - type: ShipyardConsole
-    ignoreBaseSaleRate: true # Fixed 70% sale rate.
+    ignoreBaseSaleRate: true
     taxAccounts:
       Frontier: 0.1
       Medical: 0.05
