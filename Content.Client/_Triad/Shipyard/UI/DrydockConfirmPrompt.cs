@@ -25,8 +25,8 @@ public sealed class DrydockConfirmPrompt : FancyWindow
         text.SetMessage(FormattedMessage.FromMarkupPermissive(body));
         column.AddChild(text);
 
-        var confirm = new Button { Text = confirmLabel, StyleClasses = { "ButtonSquare" }, MinWidth = 110 };
-        var cancel = new Button { Text = Loc.GetString("shipyard-console-prompt-cancel"), StyleClasses = { "ButtonSquare" }, MinWidth = 90 };
+        var confirm = new Button { Text = confirmLabel, StyleClasses = { "ButtonSquare" }, MinWidth = 110, HorizontalAlignment = HAlignment.Left };
+        var cancel = new Button { Text = Loc.GetString("shipyard-console-prompt-cancel"), StyleClasses = { "ButtonSquare" }, MinWidth = 90, HorizontalAlignment = HAlignment.Right };
 
         confirm.OnPressed += _ =>
         {

@@ -487,8 +487,8 @@ public sealed partial class ShipyardSystem
                 if (taxes.TryGetValue(slot.Occupant.ShipGuid, out var tax) && tax is { } taxVal)
                     taxAmount = taxVal;
 
-                if (_lastTaxedShips.TryGetValue(slot.Occupant.ShipGuid, out var lastTaxedRound)
-                    && lastTaxedRound != DrydockRoundId)
+                if (!_lastTaxedShips.TryGetValue(slot.Occupant.ShipGuid, out var lastTaxedRound)
+                    || lastTaxedRound != DrydockRoundId)
                 {
                     needsTaxed = true;
                 }
@@ -1905,7 +1905,7 @@ public sealed partial class ShipyardSystem
                 idCounts[id] = idCounts.GetValueOrDefault(id, 0) + 1;
 
                 if (taxedComp.StackWithOthers && idCounts[id] > 1)
-                    value *= Math.Pow(1.5, idCounts[id]);
+                    value *= idCounts[id] * 0.5;
 
                 var stackAmount = 1;
                 if (_stackQuery.TryComp(child, out var stackComp))
@@ -1915,8 +1915,8 @@ public sealed partial class ShipyardSystem
             }
         }
 
-        var incomePercentage = income * 0.03;
-        return (int)(taxed += incomePercentage);
+        var incomeTax = income / 450000 * 25000;
+        return (int)(taxed += incomeTax);
     }
 
     /// <summary>
