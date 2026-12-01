@@ -80,7 +80,7 @@
     soundHit:
       path: "/Audio/Items/drill_hit.ogg"
     attackRate: 4
-    heavyStaminaCost: 0 # Mono
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     damage:
       groups:
         Brute: 6
@@ -120,7 +120,7 @@
     soundHit:
       path: "/Audio/Items/drill_hit.ogg"
     attackRate: 4
-    heavyStaminaCost: 0 # Mono
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     damage:
       groups:
         Brute: 8
@@ -175,7 +175,7 @@
   - type: AltFireMelee
     attackType: Heavy
   - type: MeleeWeapon
-    heavyStaminaCost: 10 # Triad
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     autoAttack: true #Mono
     attackRate: 1.25
     wideAnimationRotation: -135
@@ -272,7 +272,7 @@
         Brute: -21
 # Triad Start
   - type: MeleeWeapon
-    heavyStaminaCost: 10 
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     autoAttack: true
     attackRate: 1.25
     wideAnimationRotation: -135

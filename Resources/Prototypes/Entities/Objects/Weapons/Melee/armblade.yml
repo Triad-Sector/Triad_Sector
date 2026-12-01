@@ -13,8 +13,7 @@
   - type: MeleeWeapon
     wideAnimationRotation: 90
     attackRate: 0.75
-    heavyStaminaCost: 10 # goob edit
-    damage:
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
       types:
         Slash: 25
         Piercing: 15

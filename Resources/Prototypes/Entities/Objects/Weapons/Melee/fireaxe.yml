@@ -15,7 +15,7 @@
     sprite: Objects/Weapons/Melee/fireaxe.rsi
     state: icon
   - type: MeleeWeapon
-    heavyStaminaCost: 15 # goob edit
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     wideAnimationRotation: 135
     swingLeft: true
     attackRate: 0.6 # Triad 0.6 < 0.75 

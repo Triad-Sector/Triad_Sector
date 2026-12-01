@@ -67,7 +67,7 @@
         Heat: 25
         Structural: 150
   - type: MeleeWeapon
-    heavyStaminaCost: 5 # Triad
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     wideAnimationRotation: -135
     attackRate: 1
     damage:

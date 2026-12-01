@@ -14,7 +14,7 @@
       types:
         Blunt: 20
         Structural: 15 # Triad
-    heavyStaminaCost: 6
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     soundHit:
       collection: MetalThud
   - type: Item

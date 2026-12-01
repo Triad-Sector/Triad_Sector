@@ -12,7 +12,7 @@
     shape:
     - 0,0,3,3
   - type: MeleeWeapon
-    heavyStaminaCost: 10 # Triad should give you 9 swings till you stamcrit instead of 6
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     attackRate: 0.8
     wideAnimationRotation: -135 # Triad
     range: 2

@@ -12,7 +12,7 @@
     sprite: Objects/Weapons/Melee/cane.rsi
   - type: Appearance
   - type: MeleeWeapon
-    heavyStaminaCost: 4 # Triad
+    heavyStaminaCost: 0 # Triad
     wideAnimationRotation: 45
     damage:
       types:

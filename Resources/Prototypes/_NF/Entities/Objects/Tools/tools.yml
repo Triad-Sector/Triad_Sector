@@ -8,7 +8,7 @@
     sprite: _NF/Objects/Tools/maintenance-jack.rsi
     state: icon
   - type: MeleeWeapon
-    heavyStaminaCost: 10 # mono
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     wideAnimationRotation: -45
     swingLeft: true
     attackRate: 0.75

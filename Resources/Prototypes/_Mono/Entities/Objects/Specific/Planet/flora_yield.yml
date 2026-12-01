@@ -10,7 +10,7 @@
   - type: Food
     requiredStomachs: 1
   - type: MeleeWeapon
-    heavyStaminaCost: 5
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     wideAnimationRotation: -135
     damage:
       types:

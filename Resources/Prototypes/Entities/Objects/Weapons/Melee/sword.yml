@@ -8,7 +8,7 @@
   - type: Execution
     doAfterDuration: 4.0
   - type: MeleeWeapon
-    heavyStaminaCost: 8 # Triad
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     attackRate: 1.1 # Triad
     wideAnimationRotation: -135
     damage: # Triad base 32 damage for every all basic sword
@@ -153,7 +153,7 @@
   - type: MeleeWeapon
     angle: 90 # Triad
     range: 1.6 # Triad
-    heavyStaminaCost: 15 # Triad
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     attackRate: 0.6 # Triad 0.6 < 0.75, Slower but higher damage
     damage:
       types:

@@ -26,7 +26,7 @@
     - Snout
   - type: MeleeWeapon
     altDisarm: false
-    heavyStaminaCost: 1.5
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     damage:
       types:
         Blunt: 10

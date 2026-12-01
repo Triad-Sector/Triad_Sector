@@ -194,7 +194,7 @@
         Structural: 50
     soundHit:
       collection: ExplosionSmall
-    heavyStaminaCost: 2
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     mustBeEquippedToUse: true
   - type: Tag
     tags:

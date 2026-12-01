@@ -159,7 +159,7 @@
         Heat: 15
         Structural: 80
   - type: MeleeWeapon
-    heavyStaminaCost: 1
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     wideAnimationRotation: -135
     attackRate: 1.25
     damage:
@@ -216,7 +216,7 @@
     sprite: _Mono/Objects/Weapons/Melee/ullmansword.rsi
     size: Large
   - type: MeleeWeapon
-    heavyStaminaCost: 10 # Triad 10 < 1
+    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     wideAnimationRotation: -135
     attackRate: 1.1 # Triad 1.1 < 1.25
     damage:
