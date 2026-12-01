@@ -5,8 +5,8 @@
   isVisibleLanguage: true
   speech:
     fontId: Default
-    fontSize: 13 # Lowered from 13, translated text was way too big. 
-    color: "#46ce83"
+    fontSize: 13 # Lowered from 14, translated text was way too big. 
+    color: "#FFFFAD" # Changed to not match Caprine
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 2
