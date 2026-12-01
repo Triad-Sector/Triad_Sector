@@ -35,7 +35,6 @@ public sealed partial class LobbyDrydockSystem : EntitySystem
         _sawmill = LogManager.GetSawmill("lobby.drydock");
     }
 
-    /// <summary>Runs a handler's work so a throw is logged instead of escaping an async void.</summary>
     private async void Run(ICommonSession player, string what, Func<Task> work)
     {
         try
@@ -210,6 +209,7 @@ public sealed partial class LobbyDrydockSystem : EntitySystem
                 null,
                 null,
                 appraisal,
+                null,
                 occupant.CharacterIndex));
         }
 

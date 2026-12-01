@@ -1822,6 +1822,17 @@ public sealed partial class DrydockStore
             .ToDictionaryAsync(x => x.ShipGuid, x => x.AppraisedValue, token), ct);
     }
 
+    public Task<Dictionary<Guid, int?>> GetCurrentRetrieveTaxes(Guid ownerUserId, CancellationToken ct = default)
+    {
+        return _db.RunTriadDbCommand(async (db, token) => await db.DrydockShip.AsNoTracking()
+            .Where(s => s.OwnerUserId == ownerUserId)
+            .Join(db.DrydockRevision.AsNoTracking(),
+                s => new { s.ShipGuid, Revision = s.CurrentRevision },
+                r => new { r.ShipGuid, r.Revision },
+                (s, r) => new { s.ShipGuid, r.TaxValue })
+            .ToDictionaryAsync(x => x.ShipGuid, x => x.TaxValue, token), ct);
+    }
+
     /// <summary>
     /// The owner scraps a stored ship. The row goes to <see cref="DrydockShipState.Sold"/> and
     /// leaves its berth; revisions and blobs stay under normal retention so an admin can undo a

@@ -15,6 +15,7 @@ using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._Mono.ShipRepair.Components;
 using Content.Shared._Mono.Shipyard;
+using Content.Shared._NF.Bank.Components;
 using Content.Shared._Triad.CCVar;
 using Content.Shared._Triad.ContrabandPermit;
 using Content.Shared._Triad.Shipyard.Save.Contraband;
@@ -361,7 +362,13 @@ public sealed partial class DrydockSystem : EntitySystem
 
             await slice.Begin(DrydockPhase.Appraise, 0);
             GuardStoreResume(ctx);
+
             var appraisal = _shipyard.AppraiseHull(gridUid);
+            var tax = 0;
+
+            if (ownerUid != null && TryComp<BankAccountComponent>(ownerUid, out var bankAccount))
+                tax = _shipyard.CalculateRetrieveTax(gridUid, (ownerUid.Value, bankAccount));
+
             MarkPhase(DrydockPhase.Appraise);
 
             // Distribute each net's gas across its members by volume.
@@ -488,6 +495,7 @@ public sealed partial class DrydockSystem : EntitySystem
                 Checksum = hashed.Checksum,
                 SizeBytes = hashed.Bytes.Length,
                 AppraisedValue = appraisal,
+                TaxValue = tax,
                 Manifest = manifest.Serialize(),
 
                 Impound = ctx.Impound,

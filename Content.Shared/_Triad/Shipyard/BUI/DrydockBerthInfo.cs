@@ -40,6 +40,8 @@ public sealed class DrydockBerthInfo
     /// </summary>
     public int? OccupantAppraisal;
 
+    public int? OccupantRetrieveTax;
+
     /// <summary>When the occupant is in escrow: the standing offer, who it went to, and how long it has left.</summary>
     public long? OccupantTransferId;
 
@@ -49,12 +51,15 @@ public sealed class DrydockBerthInfo
 
     public int? OccupantCharacterIndex;
 
+    public bool NeedsTaxed = false;
+
     public DrydockBerthInfo(int berthId, string maxSizeClass, int sellValue, int? upgradePrice, string? upgradeClass,
         Guid? occupantShipId, string? occupantName, string? occupantSizeClass, string? occupantState, int? occupantSellPrice,
         long? occupantTransferId, string? occupantOfferedTo, int? occupantOfferSecondsLeft, int? occupantAppraisal = null,
-        int? occupantCharacterIndex = null)
+        int? occupantTax = null, int? occupantCharacterIndex = null, bool needsTaxed = false)
     {
         OccupantAppraisal = occupantAppraisal;
+        OccupantRetrieveTax = occupantTax;
         BerthId = berthId;
         MaxSizeClass = maxSizeClass;
         SellValue = sellValue;
@@ -69,6 +74,7 @@ public sealed class DrydockBerthInfo
         OccupantOfferedTo = occupantOfferedTo;
         OccupantOfferSecondsLeft = occupantOfferSecondsLeft;
         OccupantCharacterIndex = occupantCharacterIndex;
+        NeedsTaxed = needsTaxed;
     }
 }
 

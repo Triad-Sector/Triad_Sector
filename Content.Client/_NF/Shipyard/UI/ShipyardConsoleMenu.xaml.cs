@@ -254,8 +254,17 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             if (_selectedBerth?.OccupantShipId is not { } shipId)
                 return;
 
-            BeginRetrieveFeedback(shipId);
-            OnRetrieve?.Invoke(shipId);
+            // Open the tax menu if we need to
+            if (_selectedBerth.NeedsTaxed
+                && _selectedBerth.OccupantRetrieveTax is { } taxFee
+                && _selectedBerth.OccupantName is { } shipName)
+            {
+                RetrieveButton.Disabled = true;
+                OpenTaxConfirmPrompt(shipId, shipName, taxFee);
+                return;
+            }
+
+            TryRetrieve(shipId);
         };
         CancelTransferButton.OnPressed += _ =>
         {
@@ -603,6 +612,12 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 }
             }
         }
+    }
+
+    private void TryRetrieve(Guid shipId)
+    {
+        BeginRetrieveFeedback(shipId);
+        OnRetrieve?.Invoke(shipId);
     }
 
     /// <summary>
@@ -1286,6 +1301,20 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             null,
             destructive: true,
             typed => OnSellStoredShip?.Invoke(shipId, typed.Trim())).OpenCentered();
+    }
+
+    private void OpenTaxConfirmPrompt(Guid shipId, string shipName, int taxFee)
+    {
+        var prompt = new DrydockConfirmPrompt(
+            Loc.GetString("shipyard-console-tax-confirm-title", ("ship", shipName)),
+            Loc.GetString("shipyard-console-tax-confirm-body",
+                ("ship", shipName),
+                ("fee", BankSystemExtensions.ToSpesoString(taxFee))),
+            Loc.GetString("shipyard-console-tax-confirm-button"),
+            () => TryRetrieve(shipId));
+
+        prompt.OnClose += () => RetrieveButton.Disabled = _retrieve.Active || _operationRunning;
+        prompt.OpenCentered();
     }
 
     /// <summary>

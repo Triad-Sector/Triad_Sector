@@ -35,6 +35,7 @@ using Content.Server.StationRecords;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Content.Shared.Stacks;
 
 namespace Content.Server._NF.Shipyard.Systems;
 
@@ -43,6 +44,11 @@ public sealed partial class ShipyardSystem
     [Dependency] private DrydockSystem _drydock = default!;
     [Dependency] private DrydockStore _drydockStore = default!;
     [Dependency] private ShipSizeSystem _drydockSizes = default!;
+
+    [Dependency] private EntityQuery<DrydockTaxedComponent> _drydockTaxedQuery = default!;
+    [Dependency] private EntityQuery<StackComponent> _stackQuery = default!;
+
+    private readonly Dictionary<Guid, int> _lastTaxedShips = new(); // Remember ships that were already taxed in the same round
 
     /// <summary>
     /// The round to stamp an audit row with, or null when there is no round yet. See
@@ -408,12 +414,14 @@ public sealed partial class ShipyardSystem
         var offersOutTask = _drydockStore.GetPendingOffersFrom(owner);
         var offersInTask = _drydockStore.GetPendingOffersFor(owner);
         var appraisalsTask = _drydockStore.GetCurrentAppraisals(owner);
-        await Task.WhenAll(rowsTask, slotsTask, offersOutTask, offersInTask, appraisalsTask);
+        var taxesTask = _drydockStore.GetCurrentRetrieveTaxes(owner);
+        await Task.WhenAll(rowsTask, slotsTask, offersOutTask, offersInTask, appraisalsTask, taxesTask);
         var rows = await rowsTask;
         var slots = await slotsTask;
         var offersOut = await offersOutTask;
         var offersIn = await offersInTask;
         var appraisals = await appraisalsTask;
+        var taxes = await taxesTask;
 
         // Everyone else online, for the transfer picker, with the classes of their free berths so
         // the picker can grey the captains with nowhere to put the ship. Read in one query, and only
@@ -465,13 +473,24 @@ public sealed partial class ShipyardSystem
             DrydockTransfer? escrow = null;
             int? sellPrice = null;
             int? sellBasis = null;
+            int? taxAmount = null;
+            var needsTaxed = false;
             if (slot.Occupant != null)
             {
                 offersOut.TryGetValue(slot.Occupant.ShipGuid, out escrow);
-                if (appraisals.TryGetValue(slot.Occupant.ShipGuid, out var appraisal) && appraisal is { } value)
+                if (appraisals.TryGetValue(slot.Occupant.ShipGuid, out var appraisal) && appraisal is { } priceVal)
                 {
-                    sellPrice = DrydockSalePrice((uid, component), value).Net;
-                    sellBasis = value;
+                    sellPrice = DrydockSalePrice((uid, component), priceVal).Net;
+                    sellBasis = priceVal;
+                }
+
+                if (taxes.TryGetValue(slot.Occupant.ShipGuid, out var tax) && tax is { } taxVal)
+                    taxAmount = taxVal;
+
+                if (_lastTaxedShips.TryGetValue(slot.Occupant.ShipGuid, out var lastTaxedRound)
+                    && lastTaxedRound != DrydockRoundId)
+                {
+                    needsTaxed = true;
                 }
 
                 // Hide vessels that do not belong to that character
@@ -493,7 +512,9 @@ public sealed partial class ShipyardSystem
                 escrow?.Id,
                 escrow != null ? CaptainName(escrow.ToUserId, names) : null,
                 escrow != null ? SecondsLeft(escrow.ExpiresAt, now) : null,
-                sellBasis));
+                sellBasis,
+                taxAmount,
+                needsTaxed: needsTaxed));
         }
 
         // The alerts: every offer addressed to this account, with where the ship would land if
@@ -1392,6 +1413,27 @@ public sealed partial class ShipyardSystem
         if (!TryGetOperatorAccount(player, out var operatorAccount))
             return null;
 
+        var taxes = await _drydockStore.GetCurrentRetrieveTaxes(operatorAccount);
+
+        // Tax them if they weren't already taxed this round
+        if (!_lastTaxedShips.TryGetValue(shipId, out var lastTaxedRound)
+            || lastTaxedRound != DrydockRoundId)
+        {
+            if (HasComp<BankAccountComponent>(player)
+                && taxes.TryGetValue(shipId, out var tax) && tax is { } taxAmount)
+            {
+                if (_bank.TryBankWithdraw(player, taxAmount))
+                {
+                    _lastTaxedShips[shipId] = DrydockRoundId ?? 0;
+                }
+                else
+                {
+                    DenyWithReason(player, uid, component, DrydockError(verb, "drydock-error-retrieve-no-funds-for-tax"));
+                    return null;
+                }
+            }
+        }
+
         if (_station.GetOwningStation(uid) is not { Valid: true } station)
         {
             DenyWithReason(player, uid, component, DrydockError(verb, "drydock-error-no-station"));
@@ -1837,6 +1879,44 @@ public sealed partial class ShipyardSystem
     public int AppraiseHull(EntityUid grid)
     {
         return (int)_pricing.AppraiseGrid(grid, LacksPreserveOnSaleComp);
+    }
+
+    /// <summary>
+    /// Calculates retrieve tax for a certain grid.
+    /// </summary>
+    public int CalculateRetrieveTax(EntityUid grid, Entity<BankAccountComponent> owner)
+    {
+        var income = owner.Comp.Balance;
+
+        var xform = Transform(grid);
+        double taxed = 0;
+
+        var idCounts = new Dictionary<string, int>();
+
+        var enumerator = xform.ChildEnumerator;
+        while (enumerator.MoveNext(out var child))
+        {
+            if (_drydockTaxedQuery.TryComp(child, out var taxedComp))
+            {
+                double value = taxedComp.Amount;
+
+                var id = taxedComp.TaxId;
+
+                idCounts[id] = idCounts.GetValueOrDefault(id, 0) + 1;
+
+                if (taxedComp.StackWithOthers && idCounts[id] > 1)
+                    value *= Math.Pow(1.5, idCounts[id]);
+
+                var stackAmount = 1;
+                if (_stackQuery.TryComp(child, out var stackComp))
+                    stackAmount = stackComp.Count;
+
+                taxed += value * stackAmount;
+            }
+        }
+
+        var incomePercentage = income * 0.03;
+        return (int)(taxed += incomePercentage);
     }
 
     /// <summary>

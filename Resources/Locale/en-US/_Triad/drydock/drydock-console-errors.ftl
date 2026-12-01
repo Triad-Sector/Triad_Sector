@@ -95,6 +95,7 @@ drydock-error-retrieve-station-lost = The station was lost while the ship was lo
 drydock-error-retrieve-destroyed = Error: That ship was written off.
 drydock-error-retrieve-abandoned = Error: That ship was abandoned.
 drydock-error-retrieve-content-drift = That ship references content that no longer exists. It has been logged.
+drydock-error-retrieve-no-funds-for-tax = Error: Not enough funds.
 
 ## Berths
 
