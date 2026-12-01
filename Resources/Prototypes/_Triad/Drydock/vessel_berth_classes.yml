@@ -98,7 +98,7 @@
   class: Cutter
 
 - type: drydockVesselClass
-  id: Goida
+  id: Davay
   class: Frigate
 
 - type: drydockVesselClass
