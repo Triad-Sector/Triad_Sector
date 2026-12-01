@@ -107,16 +107,26 @@ public sealed partial class ShipyardSystem
     /// </summary>
     private void RouteDrydockTaxToAccountsEvenly(IEnumerable<SectorBankAccount> accounts, int taxed)
     {
+        var count = accounts.Count();
+        if (count <= 0)
+            return;
+
         var amount = taxed / accounts.Count();
         foreach (var account in accounts)
         {
-            _bank.TrySectorDeposit(account, amount, LedgerEntryType.ShipyardTax);
+            if (amount > 0)
+                _bank.TrySectorDeposit(account, amount, LedgerEntryType.ShipyardTax);
+            else
+                _bank.TrySectorWithdraw(account, amount, LedgerEntryType.StationWithdrawalWorkOrder);
         }
     }
 
     private void RouteDrydockTaxToAccount(int tax, SectorBankAccount account = SectorBankAccount.Frontier)
     {
-        _bank.TrySectorDeposit(account, tax, LedgerEntryType.ShipyardTax);
+        if (tax > 0)
+            _bank.TrySectorDeposit(account, tax, LedgerEntryType.ShipyardTax);
+        else
+            _bank.TrySectorWithdraw(account, tax, LedgerEntryType.StationWithdrawalWorkOrder);
     }
 
     private Dictionary<string, int> DrydockBerthPrices()
