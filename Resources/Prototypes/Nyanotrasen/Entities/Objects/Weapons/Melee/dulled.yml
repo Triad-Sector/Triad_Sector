@@ -56,7 +56,7 @@
         Blunt: 5
         Slash: 1
   - type: Item
-    sprite: Objects/Weapons/Melee/katana.rsi 
+    sprite: Objects/Weapons/Melee/katana.rsi
   - type: Clothing # Triad added clothing
     sprite: Objects/Weapons/Melee/katana.rsi
 
@@ -68,7 +68,7 @@
   description: A bulky ancient war blade. This one has been dulled. # Triad, added "Bulky"
   components:
   - type: Tag # Triad
-    tags: 
+    tags:
     - LongBlade
   - type: Sprite
     sprite: Objects/Weapons/Melee/claymore.rsi
@@ -81,6 +81,6 @@
         Blunt: 7 # Triad 7 < 6
         Slash: 1
   - type: Item
-    sprite: Objects/Weapons/Melee/claymore.rsi  
+    sprite: Objects/Weapons/Melee/claymore.rsi
   - type: Clothing
     sprite: Objects/Weapons/Melee/claymore.rsi
