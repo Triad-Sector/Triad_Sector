@@ -6524,7 +6524,9 @@ Entries:
 - author: GhostC10
   changes:
     - type: Add
-      message: Tweaked Contraband handling SOP for TDF. Added payout SOP and some extra SOP clarifications.
+      message: >-
+        Tweaked Contraband handling SOP for TDF. Added payout SOP and some extra
+        SOP clarifications.
     - type: Remove
       message: Removed drone core TCC payouts.
   id: 2761
@@ -6551,3 +6553,12 @@ Entries:
   id: 2763
   time: '2026-11-29T15:08:00.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/830
+- author: Malfaltto
+  changes:
+    - type: Tweak
+      message: >-
+        Birdsong is now a different color, and the font size was slightly
+        reduced to be in line with others.
+  id: 2764
+  time: '2026-12-01T16:53:02.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/879
