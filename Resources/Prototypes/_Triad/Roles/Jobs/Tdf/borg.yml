@@ -1,6 +1,5 @@
 - type: job
   id: TDFStationAi
-  parent: StationAi
   name: job-tdf-station-ai
   description: job-description-tdf-station-ai
   supervisors: job-supervisors-tdf-enforcer
