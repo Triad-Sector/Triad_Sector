@@ -8,7 +8,6 @@
   - type: Item
     size: Large
   - type: MeleeWeapon
-    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
     attackRate: 1.1 # Triad
     wideAnimationRotation: -135
     damage:
@@ -75,7 +74,7 @@
     sprite: Objects/Weapons/Melee/claymore.rsi
     state: icon
   - type: MeleeWeapon
-    heavyStaminaCost: 0 # Triad - Set to 0, as stamina management on all melee weapons has been removed
+    
     attackRate: 0.6 # Triad similar to claymore
     damage:
       types:
