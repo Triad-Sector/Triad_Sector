@@ -5,8 +5,8 @@
   isVisibleLanguage: true
   speech:
     fontId: Default
-    fontSize: 14
-    color: "#46ce83"
+    fontSize: 12
+    color: "#FFFFAD"
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 2
