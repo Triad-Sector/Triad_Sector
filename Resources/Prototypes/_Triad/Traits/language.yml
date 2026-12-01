@@ -188,9 +188,6 @@
     LanguageTraits: 1
   conditions:
   - !type:IsSpeciesCondition
-    species: Ovinia
-    invert: true
-  - !type:IsSpeciesCondition
     species: Oni
     invert: true
   - !type:IsSpeciesCondition
