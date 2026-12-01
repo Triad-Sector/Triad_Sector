@@ -36,6 +36,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Content.Shared.Stacks;
+using Robust.Shared.Containers;
 
 namespace Content.Server._NF.Shipyard.Systems;
 
@@ -1894,7 +1895,7 @@ public sealed partial class ShipyardSystem
     /// <summary>
     /// Calculates retrieve tax for a certain grid.
     /// </summary>
-    public int CalculateRetrieveTax(EntityUid grid, Entity<BankAccountComponent> owner)
+    public int CalculateRetrieveTax(EntityUid grid, Entity<BankAccountComponent> owner, bool includeContents = true)
     {
         var income = owner.Comp.Balance;
 
@@ -1922,6 +1923,15 @@ public sealed partial class ShipyardSystem
                     stackAmount = stackComp.Count;
 
                 taxed += value * stackAmount;
+
+                if (includeContents && TryComp<ContainerManagerComponent>(child, out var containers))
+                {
+                    foreach (var container in containers.Containers.Values)
+                    {
+                        foreach (var ent in container.ContainedEntities)
+                            taxed += CalculateRetrieveTax(ent, owner);
+                    }
+                }
             }
         }
 
