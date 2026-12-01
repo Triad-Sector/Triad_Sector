@@ -74,7 +74,7 @@
     sprite: Objects/Weapons/Melee/claymore.rsi
     state: icon
   - type: MeleeWeapon
-    
+
     attackRate: 0.6 # Triad similar to claymore
     damage:
       types:
