@@ -72,3 +72,33 @@
     channels:
     - Traffic # Can't talk on broadband, but can hear it
     - SolarianDirective
+
+- type: entity
+  id: TDFStationAiBrain
+  parent: StationAiBrain
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: SiliconLawProvider
+    laws: TSFMCLawset
+  - type: RandomMetadata
+    nameSegments: [ TSFMCCoreNameset ]
+  - type: LanguageKnowledge
+    speaks:
+    - TauCetiBasic
+    - RobotTalk
+    - Triadian
+    understands:
+    - TauCetiBasic
+    - RobotTalk
+    - Triadian
+
+- type: entity
+  id: TDFPlayerStationAI
+  parent: PlayerStationAi
+  suffix: Job Spawn, TDF
+  components:
+  - type: ContainerSpawnPoint
+    containerId: station_ai_mind_slot
+    job: TDFStationAi
+  - type: ContainerComp
+    proto: AiHeldTSFMC

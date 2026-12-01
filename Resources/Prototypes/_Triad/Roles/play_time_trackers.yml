@@ -27,3 +27,6 @@
 
 - type: playTimeTracker
   id: JobTfaHighCommandIntern
+
+- type: playTimeTracker
+  id: TDFJobStationAi

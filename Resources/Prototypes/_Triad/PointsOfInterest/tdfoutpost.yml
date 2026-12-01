@@ -53,6 +53,7 @@
           TdfMedic: [ 2, 2 ]
           TdfEnforcer: [ 5, 5 ]
           TdfCadet: [ 5, 5 ]
+          TDFStationAi: [ 1, 1 ]
         tags:
         - TdfChiefEnforcer
       - type: StationDeadDropReporting

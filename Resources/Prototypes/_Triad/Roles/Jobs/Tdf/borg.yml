@@ -1,0 +1,25 @@
+- type: job
+  id: TDFStationAi
+  parent: StationAi
+  name: job-tdf-station-ai
+  description: job-description-tdf-station-ai
+  supervisors: job-supervisors-tdf-enforcer
+  playTimeTracker: TDFJobStationAi
+  weight: 145
+  displayWeight: 55
+  assignedCompany: TDF
+  icon: JobIconTdfAi
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 108000 # 30 hours
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 54000 # 15 hours
+  alternateRequirementSets:
+    longerPlaytimeLessSec:
+    - !type:OverallPlaytimeRequirement
+      time: 450000 # 125 hours
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 18000 # 5 hours
+  jobEntity: TDFStationAiBrain

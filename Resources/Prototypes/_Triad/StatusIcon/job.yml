@@ -45,3 +45,11 @@
     sprite: /Textures/_Triad/Interface/Misc/job_icons.rsi
     state: tdfwarden
   jobName: job-name-tdf-warden
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTdfAi
+  icon:
+    sprite: /Textures/_Triad/Interface/Misc/job_icons.rsi
+    state: tdfstationai
+  jobName: job-tdf-station-ai
