@@ -36,6 +36,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Content.Shared.Stacks;
+using Robust.Shared.Containers;
 
 namespace Content.Server._NF.Shipyard.Systems;
 
@@ -107,16 +108,26 @@ public sealed partial class ShipyardSystem
     /// </summary>
     private void RouteDrydockTaxToAccountsEvenly(IEnumerable<SectorBankAccount> accounts, int taxed)
     {
+        var count = accounts.Count();
+        if (count <= 0)
+            return;
+
         var amount = taxed / accounts.Count();
         foreach (var account in accounts)
         {
-            _bank.TrySectorDeposit(account, amount, LedgerEntryType.ShipyardTax);
+            if (amount > 0)
+                _bank.TrySectorDeposit(account, amount, LedgerEntryType.ShipyardTax);
+            else
+                _bank.TrySectorWithdraw(account, amount, LedgerEntryType.StationWithdrawalWorkOrder);
         }
     }
 
     private void RouteDrydockTaxToAccount(int tax, SectorBankAccount account = SectorBankAccount.Frontier)
     {
-        _bank.TrySectorDeposit(account, tax, LedgerEntryType.ShipyardTax);
+        if (tax > 0)
+            _bank.TrySectorDeposit(account, tax, LedgerEntryType.ShipyardTax);
+        else
+            _bank.TrySectorWithdraw(account, tax, LedgerEntryType.StationWithdrawalWorkOrder);
     }
 
     private Dictionary<string, int> DrydockBerthPrices()
@@ -487,8 +498,8 @@ public sealed partial class ShipyardSystem
                 if (taxes.TryGetValue(slot.Occupant.ShipGuid, out var tax) && tax is { } taxVal)
                     taxAmount = taxVal;
 
-                if (_lastTaxedShips.TryGetValue(slot.Occupant.ShipGuid, out var lastTaxedRound)
-                    && lastTaxedRound != DrydockRoundId)
+                if (!_lastTaxedShips.TryGetValue(slot.Occupant.ShipGuid, out var lastTaxedRound)
+                    || lastTaxedRound != DrydockRoundId)
                 {
                     needsTaxed = true;
                 }
@@ -1884,7 +1895,7 @@ public sealed partial class ShipyardSystem
     /// <summary>
     /// Calculates retrieve tax for a certain grid.
     /// </summary>
-    public int CalculateRetrieveTax(EntityUid grid, Entity<BankAccountComponent> owner)
+    public int CalculateRetrieveTax(EntityUid grid, Entity<BankAccountComponent> owner, bool includeContents = true)
     {
         var income = owner.Comp.Balance;
 
@@ -1905,18 +1916,27 @@ public sealed partial class ShipyardSystem
                 idCounts[id] = idCounts.GetValueOrDefault(id, 0) + 1;
 
                 if (taxedComp.StackWithOthers && idCounts[id] > 1)
-                    value *= Math.Pow(1.5, idCounts[id]);
+                    value *= idCounts[id] * 0.5;
 
                 var stackAmount = 1;
                 if (_stackQuery.TryComp(child, out var stackComp))
                     stackAmount = stackComp.Count;
 
                 taxed += value * stackAmount;
+
+                if (includeContents && TryComp<ContainerManagerComponent>(child, out var containers))
+                {
+                    foreach (var container in containers.Containers.Values)
+                    {
+                        foreach (var ent in container.ContainedEntities)
+                            taxed += CalculateRetrieveTax(ent, owner);
+                    }
+                }
             }
         }
 
-        var incomePercentage = income * 0.03;
-        return (int)(taxed += incomePercentage);
+        var incomeTax = income / 450000 * 25000;
+        return (int)(taxed += incomeTax);
     }
 
     /// <summary>

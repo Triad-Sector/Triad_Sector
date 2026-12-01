@@ -117,8 +117,8 @@ shipyard-console-move-item = Berth {$berth}
 shipyard-console-prompt-cancel = Cancel
 
 shipyard-console-tax-confirm-title = Tax for {$ship}
-shipyard-console-tax-confirm-body = {$ship} has been taxed for [bold]{$fee}[/bold]. You will need to pay the tax fee of [bold]{$fee}[/bold] in order to retrieve this ship. [color=yellow]Reminder: Future retrieves for this cycle are not taxed.[/color]
-shipyard-console-tax-confirm-button = Pay fee
+shipyard-console-tax-confirm-body = {$ship} has been taxed for [bold]{$fee}[/bold]. In order to retrieve this ship, you must pay the tax fee. [color=yellow]Reminder: Future retrieves [bold]during this cycle[/bold] are not taxed.[/color]
+shipyard-console-tax-confirm-button = Pay fee ({$fee})
 
 shipyard-console-impound-tag = impounded
 shipyard-console-impound-reason = [bold]Reason[/bold]: {$reason}

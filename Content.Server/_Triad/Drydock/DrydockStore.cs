@@ -767,6 +767,8 @@ public sealed partial class DrydockStore
             Checksum = request.Checksum,
             SizeBytes = request.SizeBytes,
             AppraisedValue = request.AppraisedValue,
+            TaxValue = request.TaxValue,
+            BlueprintValue = request.BlueprintValue,
             Manifest = request.Manifest,
         });
 
@@ -2525,9 +2527,9 @@ public sealed partial class DrydockStore
                 CapturedKeyHash = source.CapturedKeyHash,
                 Checksum = source.Checksum,
                 SizeBytes = source.SizeBytes,
-                // The appraisal rides with the document: it is what a sale quotes and an impound
-                // charges against, and a promoted current revision without one sells for nothing.
                 AppraisedValue = source.AppraisedValue,
+                TaxValue = source.TaxValue,
+                BlueprintValue = source.BlueprintValue,
                 Manifest = source.Manifest,
             });
 
