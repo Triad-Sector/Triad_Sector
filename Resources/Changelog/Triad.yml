@@ -6562,3 +6562,10 @@ Entries:
   id: 2764
   time: '2026-12-01T16:53:02.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/879
+- author: Skybailey-dev
+  changes:
+    - type: Fix
+      message: Edison loadouts now work properly.
+  id: 2765
+  time: '2026-12-01T21:31:36.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/881
