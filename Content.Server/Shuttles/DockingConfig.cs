@@ -90,6 +90,7 @@ public sealed class DockingConfig
             stationDockDir
         );
     }
+    
     public static Matrix3x2 CalcMatty(
         float shuttleDockX,
         float shuttleDockY,
