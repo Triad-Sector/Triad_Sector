@@ -291,6 +291,7 @@ public sealed partial class DockingSystem
     }
 
 
+    private const double SlowDockLookupMs = 5;
     private DockingConfig? GetDockingConfigFast<TPriority>(
         EntityUid shuttleUid,
         EntityUid stationUid,
