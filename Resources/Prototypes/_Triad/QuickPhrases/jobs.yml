@@ -43,7 +43,7 @@
 - type: quickPhrase
   parent: BaseTDFPhrase
   id: TDFTDFAIPhrase
-  text: job-tdf-station-ai
+  text: job-name-tdf-station-ai
 
 - type: quickPhrase
   parent: BaseTDFPhrase
