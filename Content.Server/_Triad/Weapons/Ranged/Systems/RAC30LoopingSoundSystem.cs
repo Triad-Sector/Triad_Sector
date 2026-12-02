@@ -11,11 +11,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Weapons.Ranged.Systems;
 
-public sealed class RAC30LoopingSoundSystem : EntitySystem
+public sealed partial class RAC30LoopingSoundSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private static readonly TimeSpan SoundTimeout = TimeSpan.FromMilliseconds(500);
     private static readonly int MaxStartDelayMs = 60;
