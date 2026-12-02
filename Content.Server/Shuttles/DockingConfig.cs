@@ -10,8 +10,8 @@ namespace Content.Server.Shuttles;
 /// </summary>
 public sealed class DockingConfig
 {
-
     public const int MattyRadix = 1 << 4;
+    
     /// <summary>
     /// The pairs of docks that can connect.
     ///
