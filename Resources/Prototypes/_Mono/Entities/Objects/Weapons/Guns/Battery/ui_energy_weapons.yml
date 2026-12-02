@@ -91,7 +91,7 @@
       state: all
 
 - type: entity
-  parent: [ BaseItem6x2, BaseWeaponBattery, BaseGunWieldable ] # Triad: Resprited to be a 6x2 item.
+  parent: [ BaseItem6x2, BaseWeaponBattery, BaseGunWieldable ] # Triad: Changed to be a 6x2 weapon due to being a sniper rifle.
   id: UllmanWeaponPulseSniper
   name: U.I. DP-40 pulse sniper rifle
   description: The peak of Ullman engineering, the DP-40 is the ultimate in long range surpression, having a beam that can melt a hole clean through plastitanium plated armor suits.

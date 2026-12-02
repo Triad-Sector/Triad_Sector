@@ -41,10 +41,10 @@
   description: A large 4 gauge (23x75mm) shotgun made to kill what any caliber below an autocannon cant. This one is outfitted with various tactical additions and is made for CQC at the cost of low ammo capacity.
   components: # intend for BigLeady to have tighter choke for slower fire rate and/or manual cycling
   - type: Item
-    # Triad: Resized weapons to make more sense and make the backpack a more viable option.
+    # Triad: Resized to be a 4x2 since its a cut-down shotgun.
     size: Large
     shape:
-    - 0,0,4,1
+    - 0,0,3,1
     # End Triad
     sprite: _Mono/Objects/Weapons/Guns/Shotguns/BigJohnny_inhands_64x.rsi
   - type: Sprite
@@ -88,7 +88,7 @@
   description: A massive 4 gauge (23x75mm) shotgun made to kill what any caliber below an autocannon cant.
   components: # intend for BigBuddy to have tighter choke for slower fire rate and/or manual cycling
   - type: Item
-    # Triad: Resized weapons to make more sense and make the backpack a more viable option.
+    # Triad: Resized to be a 5x2 since its a full-length shotgun.
     size: Large
     shape:
     - 0,0,4,1

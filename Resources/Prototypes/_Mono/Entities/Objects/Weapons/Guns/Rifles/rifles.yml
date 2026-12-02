@@ -1,6 +1,6 @@
 - type: entity
   name: VFD MR-8C DMR (8x65mm SKR)
-  parent: [BaseItem6x2, BaseWeaponRifle, BaseGunWieldable, BaseFactionGearSDT2] # Triad: Reparented to be a 6x2 item.
+  parent: [BaseItem6x2, BaseWeaponRifle, BaseGunWieldable, BaseFactionGearSDT2] # Triad: Changed to be a 6x2 weapon due to being a DMR.
   id: WeaponRifleMR8C
   description: The DMR variant of the MR-8 series, firing with incredible accuracy. Chambered in 8x65mm SKR. A label on the side reads "FOR MILITARY USE ONLY". Commonly seen in the hands of Solarian Directive PMCs.
   components:
@@ -72,7 +72,7 @@
 
 - type: entity
   name: RMT AK-502 (7.62x39mm)
-  parent: [ BaseItem4x2, BaseWeaponRifle ] # Triad: Reparented to be a 4x2 item.
+  parent: [ BaseItem4x2, BaseWeaponRifle ] # Triad: Changed to be a 4x2 item due to being a bullpup AR.
   id: WeaponRifleAK502
   description: A combat rifle produced by Reznichenko Military Technologies, an arms contractor. Uses 7.62x39mm ammo.
   components:
@@ -328,7 +328,7 @@
 
 - type: entity
   name: SKR-WS MLA-34 smartgun (.160 smart) # TODO - make like 5.56 level smartgun ammo for these
-  parent: [ BaseItem4x2, BaseWeaponRifle, BaseGunWieldable] # Triad: Reparented to be a 4x2 item.
+  parent: [ BaseItem4x2, BaseWeaponRifle, BaseGunWieldable] # Triad: Reparented to be a 4x2 item due to it being a short-barreled carbine.
   id: WeaponRifleMla34
   description: A limited-production special smartgun made as a self-defense weapon for untrained ship crew.
   components:

@@ -1,6 +1,6 @@
 - type: entity
   name: HWM FCM "Vulcan" (7.62x51mm)
-  parent: [BaseItem6x2, BaseWeaponRifle, BaseGunWieldable] # Triad: Reparented to be a 6x2 item.
+  parent: [BaseItem6x2, BaseWeaponRifle, BaseGunWieldable] # Triad: Resized to be a 6x2 item since its a battle rifle.
   id: WeaponRifleVulcan
   description: One of the heaviest small arms to grace Security's armory, The Herstal Weapon Manufacture FCM (Fusil de Combat Moyen) "Vulcan", this rifle is a modern take on a classic, informally dubbed the "Right Arm of the Free World". Uses 7.62x51mm ammo.
   components:
@@ -104,7 +104,7 @@
 
 - type: entity
   name: CS CAWS-25 Jackdaw (635x40mm)
-  parent: [BaseItem4x2, BaseWeaponRifle, BaseGunWieldable] # Triad: Reparented to be a 4x2.
+  parent: [BaseItem4x2, BaseWeaponRifle, BaseGunWieldable] # Triad: Resized to be a 4x2 item since its a bullpup assault rifle.
   id: WeaponRifleJackdaw
   description: The beginning of the end is heralded by the song of a Jackdaw. Uses 6.35x40mm Caseless ammo.
   components:
