@@ -99,8 +99,6 @@
     - WallT2
   - type: RadiationBlocker
     resistance: 3
-  - type: DrydockTaxed # Triad
-    amount: 50
 
 - type: entity
   abstract: true
@@ -152,7 +150,8 @@
   - type: RadiationBlocker
     resistance: 4
   - type: DrydockTaxed # Triad
-    amount: 100
+    amount: 150
+    taxType: ArmorDensity
 
 - type: entity
   abstract: true
@@ -204,7 +203,8 @@
   - type: RadiationBlocker
     resistance: 5
   - type: DrydockTaxed # Triad
-    amount: 200
+    amount: 350
+    taxType: ArmorDensity
 
 - type: entity
   abstract: true

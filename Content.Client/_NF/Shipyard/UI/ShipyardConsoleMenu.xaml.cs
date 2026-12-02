@@ -690,6 +690,9 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         // RenameLineEdit.Editable = hasShipDeed;
         // RenameButton.Disabled = !hasShipDeed;
 
+        RetrieveButton.Disabled = _retrieve.Active || _operationRunning;
+        RetrieveButton.Text = Loc.GetString("shipyard-console-retrieve-button");
+
         TargetIdButton.Text = state.IsTargetIdPresent
             ? Loc.GetString("id-card-console-window-eject-button")
             : Loc.GetString("id-card-console-window-insert-button");
