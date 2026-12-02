@@ -7,7 +7,6 @@ using Content.Server.PDA.Ringer;
 using Content.Server.Station.Systems;
 using Content.Server.Store.Systems;
 using Content.Server.Traitor.Uplink;
-using Content.Shared._DV.CCVars; // DeltaV - PDA date
 using Content.Shared.Access.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Chat;
@@ -16,7 +15,6 @@ using Content.Shared.Light.EntitySystems;
 using Content.Shared.PDA;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
-using Robust.Shared.Configuration; // DeltaV - PDA date
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
@@ -45,10 +43,7 @@ namespace Content.Server.PDA
         [Dependency] private IdCardSystem _idCard = default!;
         [Dependency] private SectorServiceSystem _sectorService = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
-        [Dependency] private IConfigurationManager _config = default!; // DeltaV
         [Dependency] private RoundEndSystem _roundEndSystem = default!; // Frontier
-        
-        private static DateTime ServerDate; // DeltaV - PDA
 
         public override void Initialize()
         {
@@ -70,13 +65,6 @@ namespace Content.Server.PDA
             SubscribeLocalEvent<StationRenamedEvent>(OnStationRenamed);
             SubscribeLocalEvent<EntityRenamedEvent>(OnEntityRenamed, after: new[] { typeof(IdCardSystem) });
             SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
-
-            // Begin DeltaV additions
-            Subs.CVar(_config,
-                DCCVars.YearOffset,
-                value => ServerDate = DateTime.Today.AddYears(value),
-                true);
-            // End DeltaV additions
         }
 
         private void OnEntityRenamed(ref EntityRenamedEvent ev)
@@ -200,7 +188,7 @@ namespace Content.Server.PDA
             var hasInstrument = HasComp<InstrumentComponent>(uid);
             var showUplink = HasComp<UplinkComponent>(uid) && IsUnlocked(uid);
 
-            pda.CurrentDate = pda.DateOverride ?? ServerDate; // DeltaV - PDA date
+            pda.CurrentDate = pda.DateOverride ?? _Triad.Timing.ServerDateSystem.ServerDate; // Triad - PDA date
             UpdateStationName(uid, pda);
             UpdateAlertLevel(uid, pda);
             // TODO: Update the level and name of the station with each call to UpdatePdaUi is only needed for latejoin players.

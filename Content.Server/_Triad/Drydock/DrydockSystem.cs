@@ -15,7 +15,6 @@ using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._Mono.ShipRepair.Components;
 using Content.Shared._Mono.Shipyard;
-using Content.Shared._NF.Bank.Components;
 using Content.Shared._Triad.CCVar;
 using Content.Shared._Triad.ContrabandPermit;
 using Content.Shared._Triad.Shipyard.Save.Contraband;
@@ -32,7 +31,6 @@ using Content.Shared.Singularity.Components;
 using Content.Shared.Station.Components;
 using Content.Shared.Store.Components;
 using Robust.Shared.Configuration;
-using Robust.Shared.CPUJob.JobQueues;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map.Components;
@@ -54,6 +52,12 @@ using Content.Shared.Coordinates;
 using Content.Server.Preferences.Managers;
 using Robust.Shared.Player;
 using Content.Shared.Mind;
+using Content.Shared._NF.Shipyard.Components;
+using Content.Shared._Triad.Drydock;
+using Robust.Server.Audio;
+using Content.Shared.Paper;
+using Content.Server._Triad.Timing;
+using Content.Server.RoundEnd;
 
 namespace Content.Server._Triad.Drydock;
 
@@ -76,6 +80,8 @@ public sealed partial class DrydockSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IDependencyCollection _dependency = default!;
     [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private PaperSystem _paper = default!;
+    [Dependency] private RoundEndSystem _roundEndSystem = default!;
     [Dependency] private DrydockStore _store = default!;
     [Dependency] private DrydockFidelitySystem _fidelity = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
@@ -166,7 +172,8 @@ public sealed partial class DrydockSystem : EntitySystem
         DrydockProgressCallback? onProgress = null,
         DrydockImpound? impound = null,
         bool inline = false,
-        EntityUid? ownerUid = null)
+        EntityUid? ownerUid = null,
+        Entity<ShipyardConsoleComponent>? shipyardConsole = null)
     {
         if (!DrydockWritable)
             return (DrydockStoreResult.Disabled, null);
@@ -201,6 +208,7 @@ public sealed partial class DrydockSystem : EntitySystem
         {
             GridUid = gridUid,
             OwnerUserId = ownerUserId,
+            ConsoleUid = shipyardConsole,
             RoundId = roundId,
             BerthId = berthId,
             StationUid = stationUid ?? _station.GetOwningStation(gridUid) ?? EntityUid.Invalid,
@@ -364,10 +372,10 @@ public sealed partial class DrydockSystem : EntitySystem
             GuardStoreResume(ctx);
 
             var appraisal = _shipyard.AppraiseHull(gridUid);
-            var tax = 0;
+            var tax = _shipyard.CalculateRetrieveTax(gridUid, true, out var taxList);
 
-            if (ownerUid != null && TryComp<BankAccountComponent>(ownerUid, out var bankAccount))
-                tax = _shipyard.CalculateRetrieveTax(gridUid, (ownerUid.Value, bankAccount));
+            if (ctx.ConsoleUid is { } console && tax > 0 && ownerUid != null)
+                PrintTaxReportSlip(ownerUid.Value, console, shipName, tax, taxList);
 
             MarkPhase(DrydockPhase.Appraise);
 
@@ -1154,6 +1162,52 @@ public sealed partial class DrydockSystem : EntitySystem
 
             EnsureComp<DrydockDamageSidecarComponent>(uid).DamageDict = damage;
         });
+    }
+
+    private void PrintTaxReportSlip(EntityUid ownerUid,
+        Entity<ShipyardConsoleComponent> console,
+        string shipName,
+        int totalTax,
+        Dictionary<DrydockTaxType, (int ItemAmount, int TotalTax)> taxList)
+    {
+        var consoleComp = console.Comp;
+        var spawnedSlip = SpawnAtPosition(consoleComp.TaxReportPaper, console.Owner.ToCoordinates());
+        var paperComp = Comp<PaperComponent>(spawnedSlip);
+
+        var taxReportMsg = new FormattedMessage();
+
+        foreach ((var type, var (amount, total)) in taxList)
+        {
+            var typeLoc = Loc.GetString("tfa-paper-ship-tax-type-" + type.ToString());
+            taxReportMsg.AddMarkupPermissive($"{typeLoc} x{amount}                           |      [color=darkred]+${total}[/color]");
+            taxReportMsg.PushNewline();
+        }
+
+        var subtext = Loc.GetString("tfa-paper-ship-tax-next-retrieve", ("total", totalTax), ("ship", shipName));
+
+        var autoCallTime = _roundEndSystem.GetAutoCallTime();
+        if (autoCallTime != null)
+        {
+            var roundEndTime = TimeSpan.FromSeconds(Math.Floor(autoCallTime.Value.TotalSeconds))
+                                .Add(TimeSpan.FromMilliseconds(_ticker.RoundStartTimeSpan.Milliseconds));
+
+            var futureTaxDate = ServerDateSystem.ServerDate.AddMinutes(roundEndTime.TotalMinutes);
+
+            var dateString = futureTaxDate.ToString("MMMM dd, yyyy") + roundEndTime.ToString("hh\\:mm ");
+            subtext = Loc.GetString("tfa-paper-ship-tax-next-cycle", ("total", totalTax), ("ship", shipName), ("date", dateString));
+        }
+
+        var taxReportLoc = Loc.GetString(
+            consoleComp.TaxReportLoc,
+            ("ship", shipName),
+            ("list", taxReportMsg.ToMarkup()),
+            ("name", ownerUid),
+            ("total", totalTax),
+            ("subtext", subtext)
+        );
+
+        _paper.SetContent((spawnedSlip, paperComp), taxReportLoc);
+        _audio.PlayPvs(consoleComp.TaxReportPrintSound, console.Owner);
     }
 
     /// <summary>

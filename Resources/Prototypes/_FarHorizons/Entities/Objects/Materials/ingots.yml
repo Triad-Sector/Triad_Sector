@@ -58,9 +58,10 @@
         Burn: 5 # Plutonium is hot!
         Radiation: 5
   - type: DrydockTaxed # Triad
-    stackWithOthers: true # Dangerous!
-    amount: 750
+    flatFee: 75000
+    minimumThreshold: 3
     taxId: IngotPlutonium
+    taxType: HazardousMaterial
   - type: PointLight
     radius: 1.2
     energy: 0.8

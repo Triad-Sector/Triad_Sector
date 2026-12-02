@@ -4,6 +4,7 @@ using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Shared._NF.Bank;
+using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._Triad.Drydock;
 using Robust.Shared.GameObjects;
 
@@ -529,6 +530,8 @@ public sealed class DrydockStoreContext
     public bool Inline;
 
     public EntityUid? OwnerUid;
+
+    public Entity<ShipyardConsoleComponent>? ConsoleUid;
 
     /// <summary>
     /// How many occupants the impound moved off, summed across all three gates because somebody can

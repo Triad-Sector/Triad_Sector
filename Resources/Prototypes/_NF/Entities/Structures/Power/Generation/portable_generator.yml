@@ -96,6 +96,11 @@
     - type: PowerMonitoringDevice
       sprite: _NF/Structures/Power/Generation/portable_generator.rsi
       state: portgen1
+    - type: DrydockTaxed # Triad
+      flatFee: 15000
+      minimumThreshold: 2
+      taxId: PortableGeneratorDK
+      taxType: DangerousPowerSource
     - type: RadiationSource
       enabled: false
     - type: AmbientSound
@@ -159,6 +164,11 @@
       # still decent power curve
       fuelEfficiencyConstant: 0.75
       radiationIntensity: 0.00004 # 4 rad/s at full output, 2.4 at optimal settings
+    - type: DrydockTaxed # Triad
+      flatFee: 10000
+      minimumThreshold: 2
+      taxId: PortableGeneratorDK
+      taxType: DangerousPowerSource
     - type: PowerMonitoringDevice
       sprite: Structures/Power/Generation/portable_generator.rsi
       state: portgen2

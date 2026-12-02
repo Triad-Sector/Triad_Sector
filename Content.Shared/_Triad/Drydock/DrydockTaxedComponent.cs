@@ -13,14 +13,29 @@ public sealed partial class DrydockTaxedComponent : Component
     public int Amount = 0;
 
     /// <summary>
-    /// The tax ID of this item, used for knowing which items are 'similar' to it.
+    /// The flat fee for this taxed item when above minmum threshold. If null, it will use the amount datafield instead, and will stack.
+    /// </summary>
+    [DataField]
+    public int? FlatFee;
+
+    [DataField]
+    public int MinimumThreshold = 0;
+
+    /// <summary>
+    /// Used for denoting which items are grouped together.
     /// </summary>
     [DataField]
     public string TaxId = "Default";
 
-    /// <summary>
-    /// Should this stack exponentially with other similarly taxed items?
-    /// </summary>
     [DataField]
-    public bool StackWithOthers = false;
+    public DrydockTaxType TaxType = DrydockTaxType.Default;
+}
+
+public enum DrydockTaxType : byte
+{
+    Default = 0,
+    Hazard = 1,
+    HazardousMaterial = 2,
+    DangerousPowerSource = 3,
+    ArmorDensity = 4
 }

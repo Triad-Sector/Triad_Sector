@@ -100,7 +100,7 @@
   - type: RadiationBlocker
     resistance: 3
   - type: DrydockTaxed # Triad
-    amount: 25
+    amount: 50
 
 - type: entity
   abstract: true

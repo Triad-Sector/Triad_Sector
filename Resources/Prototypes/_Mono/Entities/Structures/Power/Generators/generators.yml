@@ -205,6 +205,11 @@
   - type: PowerMonitoringDevice
     sprite: _Mono/Structures/Power/Generators/pinchreactor.rsi
     state: portgen0
+  - type: DrydockTaxed # Triad
+    flatFee: 35000
+    minimumThreshold: 2
+    taxId: GeneratorCRPinch
+    taxType: DangerousPowerSource
   - type: Fixtures
     fixtures:
       fix1:

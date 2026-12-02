@@ -1347,7 +1347,7 @@ public sealed partial class ShipyardSystem
         (DrydockStoreResult Result, Guid? ShipId) result;
         try
         {
-            result = await _drydock.TryStoreShip(shuttleUid, ownership.OwnerUserId.UserId, DrydockRoundId, berthId, station, onProgress, ownerUid: player);
+            result = await _drydock.TryStoreShip(shuttleUid, ownership.OwnerUserId.UserId, DrydockRoundId, berthId, station, onProgress, ownerUid: player, shipyardConsole: (uid, component));
         }
         finally
         {
@@ -1436,6 +1436,7 @@ public sealed partial class ShipyardSystem
                 if (_bank.TryBankWithdraw(player, taxAmount))
                 {
                     _lastTaxedShips[shipId] = DrydockRoundId ?? 0;
+                    RouteDrydockTaxToAccountsEvenly(component.TaxAccounts.Keys, taxAmount);
                 }
                 else
                 {
@@ -1895,48 +1896,80 @@ public sealed partial class ShipyardSystem
     /// <summary>
     /// Calculates retrieve tax for a certain grid.
     /// </summary>
-    public int CalculateRetrieveTax(EntityUid grid, Entity<BankAccountComponent> owner, bool includeContents = true)
+    public int CalculateRetrieveTax(
+        EntityUid grid,
+        bool includeContents,
+        out Dictionary<DrydockTaxType, (int ItemAmount, int TotalTax)> taxList)
     {
-        var income = owner.Comp.Balance;
+        taxList = new();
 
         var xform = Transform(grid);
+
+        if (!TryGetDrydockTaxedEntities(xform, includeContents, out var taxedEntities))
+            return 0;
+
         double taxed = 0;
 
         var idCounts = new Dictionary<string, int>();
+        var completedFees = new List<string>();
+
+        foreach ((var ent, var taxedComp) in taxedEntities)
+        {
+            var value = 0;
+
+            var stackAmount = 1;
+            if (_stackQuery.TryComp(ent, out var stackComp))
+                stackAmount = stackComp.Count;
+
+            var id = taxedComp.TaxId;
+            idCounts[id] = idCounts.GetValueOrDefault(id, 0) + stackAmount;
+
+            // If there isn't a flat fee, then add the base value. Otherwise, check if it hit the minimum threshold.
+            if (taxedComp.FlatFee is not { } fee)
+            {
+                value += taxedComp.Amount * stackAmount;
+            }
+            else if (idCounts[id] >= taxedComp.MinimumThreshold && !completedFees.Contains(id))
+            {
+                value += fee;
+                completedFees.Add(id);
+            }
+
+            if (taxList.TryGetValue(taxedComp.TaxType, out var taxInfo))
+                taxList[taxedComp.TaxType] = (taxInfo.ItemAmount + stackAmount, taxInfo.TotalTax + value);
+            else
+                taxList[taxedComp.TaxType] = (stackAmount, value);
+
+            taxed += value;
+        }
+
+        return (int)taxed;
+    }
+
+    private bool TryGetDrydockTaxedEntities(TransformComponent xform, bool recursive, out List<(EntityUid Entity, DrydockTaxedComponent Comp)> taxedEntities)
+    {
+        taxedEntities = new();
 
         var enumerator = xform.ChildEnumerator;
         while (enumerator.MoveNext(out var child))
         {
             if (_drydockTaxedQuery.TryComp(child, out var taxedComp))
+                taxedEntities.Add((child, taxedComp));
+
+            if (recursive && TryComp<ContainerManagerComponent>(child, out var containers))
             {
-                double value = taxedComp.Amount;
-
-                var id = taxedComp.TaxId;
-
-                idCounts[id] = idCounts.GetValueOrDefault(id, 0) + 1;
-
-                if (taxedComp.StackWithOthers && idCounts[id] > 1)
-                    value *= idCounts[id] * 0.5;
-
-                var stackAmount = 1;
-                if (_stackQuery.TryComp(child, out var stackComp))
-                    stackAmount = stackComp.Count;
-
-                taxed += value * stackAmount;
-
-                if (includeContents && TryComp<ContainerManagerComponent>(child, out var containers))
+                foreach (var container in containers.Containers.Values)
                 {
-                    foreach (var container in containers.Containers.Values)
+                    foreach (var ent in container.ContainedEntities)
                     {
-                        foreach (var ent in container.ContainedEntities)
-                            taxed += CalculateRetrieveTax(ent, owner);
+                        if (_drydockTaxedQuery.TryComp(ent, out var containerTaxedComp))
+                            taxedEntities.Add((ent, containerTaxedComp));
                     }
                 }
             }
         }
 
-        var incomeTax = income / 450000 * 25000;
-        return (int)(taxed += incomeTax);
+        return taxedEntities.Count > 0;
     }
 
     /// <summary>
