@@ -43,8 +43,6 @@ public sealed class DockingConfig
     /// Local angle of the docking grid relative to the target grid.
     /// </summary>
     public Angle Angle;
-
-
     // The transform needed to place the shuttle into the station's local space next to the dock.
     public Matrix3x2 Matty;
 
