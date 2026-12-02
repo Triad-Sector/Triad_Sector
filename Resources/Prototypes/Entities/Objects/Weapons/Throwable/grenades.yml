@@ -44,7 +44,7 @@
 - type: entity
   name: explosive grenade
   description: Grenade that creates a small but devastating explosion.
-  parent: GrenadeBase
+  parent: [GrenadeBase, BaseDrydockTaxGrenadeExplosive] # Triad
   id: ExGrenade
   components:
   - type: ExplodeOnTrigger
@@ -119,7 +119,7 @@
 - type: entity
   name: syndicate minibomb
   description: A syndicate-manufactured explosive used to stow destruction and cause chaos.
-  parent: GrenadeBase
+  parent: [GrenadeBase, BaseDrydockTaxGrenadeExplosive] # Triad
   id: SyndieMiniBomb
   components:
   - type: Sprite
@@ -180,7 +180,7 @@
 
 
 - type: entity
-  parent: GrenadeBase
+  parent: [GrenadeBase, BaseDrydockTaxGrenadeExplosive] # Triad
   id: SingularityGrenade
   name: singularity grenade
   description: Grenade that simulates the power of a singularity, pulling things in a heap.
@@ -317,7 +317,7 @@
 - type: entity
   name: modular grenade
   description: A grenade casing. Requires a trigger and a payload.
-  parent: BaseItem # Triad: no longer seized on store; the installed trigger's save crash was fixed in PayloadTriggerComponent.GrantedComponents
+  parent: BaseItem
   id: ModularGrenade
   components:
   - type: WeaponCaseInsertable # Frontier
@@ -363,7 +363,7 @@
 - type: entity
   name: EMP grenade
   description: A grenade designed to wreak havoc on electronic systems.
-  parent: [BaseUnsafeGrenade, GrenadeBase] # Triad: Added BaseUnsafeGrenade to allow chain reactions.
+  parent: [BaseUnsafeGrenade, GrenadeBase, BaseDrydockTaxGrenadeExplosive] # Triad: Added BaseUnsafeGrenade to allow chain reactions. Added BaseDrydockTaxGrenadeExplosive.
   id: EmpGrenade
   components:
   - type: Sprite

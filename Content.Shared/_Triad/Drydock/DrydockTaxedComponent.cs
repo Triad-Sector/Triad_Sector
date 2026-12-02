@@ -37,5 +37,6 @@ public enum DrydockTaxType : byte
     Hazard = 1,
     HazardousMaterial = 2,
     DangerousPowerSource = 3,
-    ArmorDensity = 4
+    ArmorDensity = 4,
+    Explosive = 5
 }

@@ -138,6 +138,11 @@
     interfaces:
       enum.NuclearReactorUiKey.Key:
         type: NuclearReactorBoundUserInterface
+  - type: DrydockTaxed # Triad
+    flatFee: 65000
+    minimumThreshold: 1
+    taxId: NuclearReactor
+    taxType: DangerousPowerSource
   - type: GuideHelp
     guides:
     - NuclearReactor
@@ -265,7 +270,7 @@
 - type: entity
   id: NuclearReactorSmall
   parent: [BaseNuclearReactorSmall, NuclearReactorCrew, ReactorPrefab5x5Normal]
-  
+
 - type: entity
   id: NuclearReactorSmallRandom
   parent: [BaseNuclearReactorSmall, NuclearReactorCrew, ReactorPrefabRandom]
