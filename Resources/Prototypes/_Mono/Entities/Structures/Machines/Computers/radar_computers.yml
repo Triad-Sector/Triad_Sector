@@ -28,7 +28,7 @@
     color: "#bd95e6"
 
 - type: entity
-  parent: ComputerEliteRadar
+  parent: [ ComputerEliteRadar, BaseClass2ShipContraband ] # Triad: Made this unsavable due to how powerful it is and how it logically shouldn't function without a station.
   id: ComputerStationRadar
   name: overwatch radar computer
   description: A visual uplink to a station's advanced, long-range intelligence suite, allowing commanders to have eyes on unfolding combat at all times.

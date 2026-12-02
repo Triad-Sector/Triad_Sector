@@ -43,7 +43,7 @@
     prototype: ComputerEliteRadar
 
 - type: entity
-  parent: BaseComputerCircuitboard
+  parent: [ BaseComputerCircuitboard, BaseClass2ShipContraband ] # Triad: Made this unsavable due to how powerful it is and how it logically shouldn't function without a station.
   id: StationRadarCircuitboard
   name: overwatch radar computer board
   description: A computer printed circuit board for a station radar computer.
