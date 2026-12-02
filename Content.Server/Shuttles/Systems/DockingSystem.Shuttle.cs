@@ -373,22 +373,23 @@ public sealed partial class DockingSystem
 
         void LogDockProfile(bool found) // perf check
         {
-            var totalTicks = Stopwatch.GetTimestamp() - profileStart;
+            var totalMs = Stopwatch.GetElapsedTime(profileStart).TotalMilliseconds;
+            var level = totalMs >= SlowDockLookupMs ? LogLevel.Warning : LogLevel.Debug;
 
-            static double Ms(long ticks) =>
-                ticks * 1000.0 / Stopwatch.Frequency;
+            if (!_sawmill.IsLogLevelEnabled(level))
+                return;
 
-            _sawmill.Info(
-                $"[DockProfile] GetDockingConfigFast | " +
-                $"Total={Ms(totalTicks):F2}ms | " +
+            static double Ms(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
+
+            _sawmill.Log(level,
+                $"[DockProfile] {ToPrettyString(shuttleUid)} -> {ToPrettyString(stationUid)} | " +
+                $"Total={totalMs:F2}ms | " +
                 $"Generation={Ms(candidateGenerationTicks):F2}ms | " +
                 $"Validation={Ms(candidateValidationTicks):F2}ms | " +
                 $"ValidSpawn={Ms(validSpawnTicks):F2}ms | " +
                 $"FindGrids={Ms(findGridsTicks):F2}ms | " +
-                $"Candidates={candidatesGenerated} | " +
-                $"Tested={candidatesTested} | " +
-                $"ShuttleDocks={shuttleDocks.Count} | " +
-                $"StationDocks={stationDocks.Count} | " +
+                $"Tested={candidatesTested}/{candidatesGenerated} | " +
+                $"Docks={shuttleDocks.Count}x{stationDocks.Count} | " +
                 $"Found={found}");
         }
     }
