@@ -1,18 +1,16 @@
 tfa-paper-ship-tax-text =
-    {"[head=2][color=#287AB8]TRIAD FRONTIER ASSOCIATION[/color]"}
+    {"[mono][head=2][color=#FFA97F]TRIAD FRONTIER ASSOCIATION[/color]"}
     {"[italic]SHIP TAX REPORT[/italic][/head]"}
     {"[bold]Sent to:[/bold]"} {$name}
     {"[bold]Ship name:[/bold]"} {$ship}
-    {"[color=#287AB8]▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬[/color]"}
+    {"[color=#FFA97F]▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬[/color]"}
 
     {"[head=3]Tax expenses:[/head]"}
-
-    {"[bold]Type[/bold]                           |      [bold]Amount[/bold]"}
+    {"[color=#383838]▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬[/color]"}
     {$list}
+    {"[color=#383838]▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬[/color]"}
 
     {$subtext}
-
-    {"[color=#383838]▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬[/color]"}
     {"              "}
     {"              "}
     {"              "}

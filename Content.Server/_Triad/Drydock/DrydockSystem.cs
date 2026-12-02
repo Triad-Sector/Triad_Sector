@@ -1176,11 +1176,22 @@ public sealed partial class DrydockSystem : EntitySystem
 
         var taxReportMsg = new FormattedMessage();
 
+        var count = 0;
+        var max = taxList.Count;
         foreach ((var type, var (amount, total)) in taxList)
         {
+            count++;
+
             var typeLoc = Loc.GetString("tfa-paper-ship-tax-type-" + type.ToString());
-            taxReportMsg.AddMarkupPermissive($"{typeLoc} x{amount}                           |      [color=darkred]+${total}[/color]");
-            taxReportMsg.PushNewline();
+            var typeText = $"{typeLoc} x{amount}:";
+
+            var totalText = $"[color=darkred]+${total}[/color]";
+
+            var taxListText = $"{typeText,-30} [color=darkred]{totalText}[/color]";
+            taxReportMsg.AddMarkupPermissive(taxListText);
+
+            if (count < max)
+                taxReportMsg.PushNewline();
         }
 
         var subtext = Loc.GetString("tfa-paper-ship-tax-next-retrieve", ("total", totalTax), ("ship", shipName));

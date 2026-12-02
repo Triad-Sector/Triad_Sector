@@ -29,6 +29,12 @@ public sealed partial class ShipyardConsoleComponent : Component
     [DataField]
     public SoundSpecifier TaxReportPrintSound = new SoundPathSpecifier("/Audio/Machines/printer.ogg");
 
+    [DataField]
+    public int TaxReportTypeColumnWidth = 32;
+
+    [DataField]
+    public int TaxReportAmountColumnWidth = 17;
+
     /// <summary>
     /// The drydock tab's state for whoever is currently at this console: the lists a
     /// refresh reads from the database, the access and reissue flags read from the world at the
