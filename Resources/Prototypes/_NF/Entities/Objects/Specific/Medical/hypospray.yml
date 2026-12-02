@@ -235,7 +235,7 @@
   - type: SolutionContainerManager
     solutions:
       pen:
-        maxVol: 20
+        maxVol: 20 # Triad: Increased volume to accommodate dex+
         reagents:
         - ReagentId: PolypyryliumOligomers
           Quantity: 15
