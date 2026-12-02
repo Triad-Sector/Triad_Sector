@@ -137,6 +137,17 @@
   fallbacks:
   - ClothingHeadsetAltTdfOfficer
 
+# Senior Officer headsets - highcomm and all TDF channels
+- type: loadoutGroup
+  id: TdfEarsSeniorOfficer
+  name: loadout-group-contractor-ears
+  minLimit: 1
+  loadouts:
+  - ClothingHeadsetAltTdfSeniorOfficer
+  - ClothingHeadsetTdfSeniorOfficer
+  fallbacks:
+  - ClothingHeadsetAltTdfSeniorOfficer
+
 # vests
 - type: loadoutGroup
   id: TdfOuterClothing

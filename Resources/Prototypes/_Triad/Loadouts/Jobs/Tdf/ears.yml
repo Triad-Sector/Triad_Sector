@@ -27,3 +27,13 @@
   id: ClothingHeadsetAltTdfOfficer
   equipment:
     ears: ClothingHeadsetAltTdfOfficer
+
+- type: loadout
+  id: ClothingHeadsetTdfSeniorOfficer
+  equipment:
+    ears: ClothingHeadsetTdfSeniorOfficer
+
+- type: loadout
+  id: ClothingHeadsetAltTdfSeniorOfficer
+  equipment:
+    ears: ClothingHeadsetAltTdfSeniorOfficer

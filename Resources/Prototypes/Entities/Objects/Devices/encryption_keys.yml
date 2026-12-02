@@ -60,7 +60,8 @@
   - type: Sprite
     layers:
     - state: crypt_blue
-    - state: nano_label
+    - sprite: _Triad/Objects/Devices/encryption_keys.rsi # Triad: new label
+      state: high_comm_label
 
 - type: entity
   parent: [EncryptionKey, BaseClass2AShipContrabandSilent] # Triad, save contraband

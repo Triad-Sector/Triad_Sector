@@ -244,6 +244,14 @@
     speechSounds: Ovinia
     speechVerb: Ovinia
     allowedEmotes: [ 'Baa', 'Moo' ]
+  - type: LanguageKnowledge # Einstein Engines - Language
+    speaks:
+    - TauCetiBasic
+    - Caprine
+    understands:
+    - TauCetiBasic
+    - Caprine
+    naturalLanguage: Caprine
   - type: Inventory
     speciesId: ovinia
     displacements:

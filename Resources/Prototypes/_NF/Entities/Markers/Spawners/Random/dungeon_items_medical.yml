@@ -23,7 +23,7 @@
     - ClothingEyesHudMedical
     - HandheldHealthAnalyzer
     - ClothingEyesGlassesChemical
-    - ClothingHeadsetMedical
+    - ClothingHeadsetMedicalCommon # Triad
     - DiseaseSwab
     - SpawnDungeonClutterSyringe
     - SpawnDungeonClutterBeakerEmpty

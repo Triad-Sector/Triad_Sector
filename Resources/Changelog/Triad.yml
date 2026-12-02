@@ -6517,16 +6517,18 @@ Entries:
 - author: nathan736
   changes:
     - type: Tweak
-      message: Logging for safety deposit boxes that fail to get stored correctly
+      message: Added logging for safety deposit boxes that fail to get stored correctly
   id: 2760
   time: '2026-11-28T21:21:05.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/866
 - author: GhostC10
   changes:
     - type: Add
-      message: Various TDF rules and SOP clarifications
+      message: >-
+        Tweaked Contraband handling SOP for TDF. Added payout SOP and some extra
+        SOP clarifications.
     - type: Remove
-      message: Drone core TCC payouts
+      message: Removed drone core TCC payouts.
   id: 2761
   time: '2026-11-28T21:54:32.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/867
@@ -6551,3 +6553,39 @@ Entries:
   id: 2763
   time: '2026-11-29T15:08:00.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/830
+- author: Malfaltto
+  changes:
+    - type: Tweak
+      message: >-
+        Birdsong is now a different color, and the font size was slightly
+        reduced to be in line with others.
+  id: 2764
+  time: '2026-12-01T16:53:02.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/879
+- author: Skybailey-dev
+  changes:
+    - type: Fix
+      message: Edison loadouts now work properly.
+  id: 2765
+  time: '2026-12-01T21:31:36.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/881
+- author: TheRealMasterChief117
+  changes:
+    - type: Tweak
+      message: Medical trackers now send to shortband when on expedition planets.
+    - type: Fix
+      message: >-
+        Fixed suit sensors becoming permanently disabled when being EMP'd twice
+        in a short succession.
+  id: 2766
+  time: '2026-12-02T16:30:58.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/883
+- author: Malfaltto and NitrousHeart
+  changes:
+    - type: Add
+      message: >-
+        Added Caprine, the natural language of Ovinia! This can be disabled with
+        the "No Natural Language" trait.
+  id: 2767
+  time: '2026-12-02T16:44:35.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/876

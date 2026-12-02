@@ -12,6 +12,7 @@
   - AnimalTranslator
   - BirdsongTranslator
   - ScratchTranslator
+  - CaprineTranslator
   - ChittinTranslator
   - GaryTranslator # Mono
   - TerraSlavicTranslator # Mono
