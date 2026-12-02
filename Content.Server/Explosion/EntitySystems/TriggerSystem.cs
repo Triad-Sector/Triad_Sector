@@ -45,6 +45,7 @@ using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;
 using Robust.Shared.Map.Components;
+using Content.Server.Salvage.Expeditions;
 
 namespace Content.Server.Explosion.EntitySystems
 {
@@ -296,8 +297,12 @@ namespace Content.Server.Explosion.EntitySystems
             if (mobstate.CurrentState != MobState.Alive)
             {
                 // Triad - Implant retriggering
-                var radioChannel = _prototypeManager.Index(component.RadioChannel);
-                var backupRadioChannel = _prototypeManager.Index(component.BackupRadioChannel);
+                var onPlanet = HasComp<PlanetMapComponent>(ownerXform.MapUid) || HasComp<SalvageExpeditionComponent>(ownerXform.MapUid);
+                var planetsideChannel = _prototypeManager.Index(PlanetsideRattleChannel);
+
+                var radioChannel = onPlanet ? planetsideChannel : _prototypeManager.Index(component.RadioChannel);
+                var backupRadioChannel = onPlanet ? planetsideChannel : _prototypeManager.Index(component.BackupRadioChannel);
+
                 var language = _prototypeManager.Index(component.Language);
                 switch (mobstate.CurrentState)
                 {
