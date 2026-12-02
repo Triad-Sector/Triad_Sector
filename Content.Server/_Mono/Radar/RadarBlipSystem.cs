@@ -1,4 +1,3 @@
-
 using System.Numerics;
 using Content.Shared._Mono.Radar;
 using Content.Shared.Projectiles;
