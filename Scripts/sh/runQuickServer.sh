@@ -6,4 +6,4 @@ if [ "$(dirname $0)" != "." ]; then
 fi
 
 cd ../../
-dotnet run --project Content.Server --no-build -- --cvar game.lobbyenabled=false
+dotnet run --project Content.Server --no-build
