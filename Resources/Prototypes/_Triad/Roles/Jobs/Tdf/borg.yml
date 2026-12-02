@@ -19,5 +19,5 @@
       time: 450000 # 125 hours
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 18000 # 15 hours
+      time: 54000 # 15 hours
   jobEntity: TDFStationAiBrain
