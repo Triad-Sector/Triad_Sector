@@ -6569,3 +6569,14 @@ Entries:
   id: 2765
   time: '2026-12-01T21:31:36.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/881
+- author: TheRealMasterChief117
+  changes:
+    - type: Tweak
+      message: Medical trackers now send to shortband when on expedition planets.
+    - type: Fix
+      message: >-
+        Fixed suit sensors becoming permanently disabled when being EMP'd twice
+        in a short succession.
+  id: 2766
+  time: '2026-12-02T16:30:58.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/883
