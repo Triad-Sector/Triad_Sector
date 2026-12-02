@@ -13,7 +13,7 @@
     HandLabeler: 3
     ClothingBeltMedical: 2
     ClothingHandsGlovesLatex: 2
-    ClothingHeadsetMedical: 2
+    ClothingHeadsetMedicalCommon: 2 # Triad
     ClothingOuterWinterChem: 2
     ClothingShoesBootsWinterChem: 2 #Delta V: Add departmental winter boots
   contrabandInventory:
