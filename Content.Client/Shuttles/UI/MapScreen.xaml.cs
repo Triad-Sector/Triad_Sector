@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client.Shuttles.Systems;
+using Content.Shared._Triad.Shuttles;
 using Content.Shared._Mono.Detection;
 using Content.Shared._NF.Shuttles.Components;
 using Content.Shared.Shuttles.BUIStates;
@@ -71,7 +72,7 @@ public sealed partial class MapScreen : BoxContainer
     /// <summary>
     /// Store the names of map object controls for re-sorting later.
     /// </summary>
-    private Dictionary<Control, string> _mapObjectControls = new();
+    private Dictionary<Control, (string name, int priority)> _mapObjectControls = new();
 
     private List<Control> _sortChildren = new();
 
@@ -395,12 +396,19 @@ public sealed partial class MapScreen : BoxContainer
                 // Frontier: prepend the advertised-service flag tag (only when the label isn't hidden) so it survives truncation
                 var serviceFlagsPrefix = (!hideLabel && iffComp != null) ? _shuttles.GetServiceFlagsPrefix(iffComp.ServiceFlags) : string.Empty;
 
+                // Triad Start - priority for sector objects
+                var priority = 0;
+                if (_entManager.TryGetComponent(grid.Owner, out PrioritySectorObjectComponent? priorityComp))
+                    priority = priorityComp.Priority;
+                // Triad End
+
                 var gridObj = new GridMapObject()
                 {
                     Name = serviceFlagsPrefix + name, // Frontier service flags + Mono name
                     ServiceFlags = iffComp?.ServiceFlags ?? ServiceFlags.None, // Frontier
                     Entity = grid.Owner,
                     HideButton = iffComp != null && (iffComp.Flags & IFFFlags.HideLabelAlways) != 0x0,
+                    Priority = priority // Triad
                 };
 
                 // Always show our shuttle immediately
@@ -535,7 +543,7 @@ public sealed partial class MapScreen : BoxContainer
             }
         };
 
-        _mapObjectControls.Add(gridContainer, mapObj.Name);
+        _mapObjectControls.Add(gridContainer, (mapObj.Name, mapObj.Priority));
         gridContents.AddChild(gridContainer);
 
         gridButton.OnPressed += args =>
@@ -561,8 +569,16 @@ public sealed partial class MapScreen : BoxContainer
 
             _sortChildren.Sort((x, y) =>
             {
-                var xText = _mapObjectControls[x];
-                var yText = _mapObjectControls[y];
+                var mapControlX = _mapObjectControls[x];
+                var mapControlY = _mapObjectControls[y];
+
+                var priorityCompare = mapControlY.priority.CompareTo(mapControlX.priority);
+
+                if (priorityCompare != 0)
+                    return priorityCompare;
+
+                var xText = mapControlX.name;
+                var yText = mapControlY.name;
 
                 return string.Compare(xText, yText, StringComparison.CurrentCultureIgnoreCase);
             });

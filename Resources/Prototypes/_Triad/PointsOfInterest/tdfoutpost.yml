@@ -14,6 +14,8 @@
     readOnly: true
   - type: SolarPoweredGrid
     doNotCull: true
+  - type: PrioritySectorObject
+    priority: 9
   - type: GridModifyChildren # Ship guns can't be unanchored
     modifyWhitelist:
       components:

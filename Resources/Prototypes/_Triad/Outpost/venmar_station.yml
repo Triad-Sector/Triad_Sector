@@ -18,6 +18,8 @@
         ambientMusicPrototype: ColossusCentralMusic
       - type: VesselInfo
         description: "In the midst of all the hardships, this station is our refuge, our spark of hope."
+      - type: PrioritySectorObject
+        priority: 10
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Venmar Station'

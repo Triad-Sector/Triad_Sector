@@ -11,4 +11,6 @@ public interface IMapObject
     /// Should we hide the button from being shown (AKA just draw it).
     /// </summary>
     bool HideButton { get; }
+
+    int Priority { get; } // Triad
 }
