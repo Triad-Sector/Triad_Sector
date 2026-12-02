@@ -180,7 +180,7 @@
   maxLimit: 5
   loadouts:
   - ContractorEncryptionKeyTraffic
-  - ContractorEncryptionKeyMedical
+  - TriadEncryptionKeyMedical
   - ContractorEncryptionKeyCargo
   - ContractorEncryptionKeyEngineering
   - ContractorEncryptionKeyScience
