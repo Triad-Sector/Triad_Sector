@@ -14,6 +14,8 @@
   - type: SolarPoweredGrid
     trackOnInit: true
     doNotCull: true
+  - type: PrioritySectorObject
+    priority: 6
   - type: WorldGenDistanceCarver
     distanceThresholds:
       # Dead zone
