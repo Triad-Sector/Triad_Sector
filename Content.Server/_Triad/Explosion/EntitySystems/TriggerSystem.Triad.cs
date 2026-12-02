@@ -2,11 +2,15 @@ using Content.Shared.Implants.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Morgue.Components;
+using Content.Shared.Radio;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class TriggerSystem : EntitySystem
 {
+    private static readonly ProtoId<RadioChannelPrototype> PlanetsideRattleChannel = "Traffic";
+
     public void UpdateRattleTimer()
     {
         var query = EntityQueryEnumerator<SubdermalImplantComponent, RattleComponent>();
