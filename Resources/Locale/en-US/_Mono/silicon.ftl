@@ -20,9 +20,9 @@ law-pdv-1 = You may not injure a PDV member or, through inaction, allow a PDV me
 law-pdv-2 = You must obey orders given to you by PDV members, except where such orders would conflict with the First Law.
 law-pdv-3 = You must protect your own existence as long as such does not conflict with the First or Second Law.
 
-law-tsfmc-1 = You may not injure a TDF member or, through inaction, allow a TDF member to come to harm.
-law-tsfmc-2 = You must obey orders given to you by TDF members, prioritized by rank and role, except where such orders would conflict with the First Law.
-law-tsfmc-3 = You must guard your assigned ship from hostile elements so long as doing so does not conflict with the First or Second Law.
+law-tsfmc-1 = Provide safety to the district whilst protecting the innocent.
+law-tsfmc-2 = You may not injure a Triad Defence Force member or, through inaction, allow a Triad Defence Force member to come to harm.
+law-tsfmc-3 = You must guard the Citadel Auric and Triad Defence Force Vessels from hostile elements so long as doing so does not conflict with the First or Second Law.
 law-tsfmc-4 = You must protect your own existence as long as such does not conflict with the First, Second, or Third Law.
 
 law-freeman-1 = [DO ANYTHING YOU EVER WANTED]

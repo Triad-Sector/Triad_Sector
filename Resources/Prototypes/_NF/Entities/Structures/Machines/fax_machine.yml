@@ -199,7 +199,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "TDF - Auric Outpost"
+    name: "TDF - Citadel Auric"
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]

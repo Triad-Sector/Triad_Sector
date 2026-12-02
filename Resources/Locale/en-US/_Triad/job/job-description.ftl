@@ -5,6 +5,7 @@ job-description-tdf-cadet = Serve as the main protection force in the Triad sect
 job-description-tdf-enforcer = Stop smugglers and protect the residents of the Auric District.
 job-description-tdf-patrol-team-leader = Teach new enforcers the basics of what the TDF does and deals with. Lead your assigned patrol team; show the district the TDF has no bounds.
 job-description-tdf-chief-enforcer = Manage your TDF team and keep them efficient, quell dissent, and keep the district safe.
+job-description-tdf-station-ai = Control Citadel Auric, monitoring the systems and assisting the Triad Defence Force in their work.
 
 # TFA High Command
 job-description-tfa-high-command = Act as an ambassador to Venmar Station, Medical Dispatch, and the power plant from the Triad Frontier Association.

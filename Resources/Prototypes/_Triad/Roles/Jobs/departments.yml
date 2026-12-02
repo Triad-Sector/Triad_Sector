@@ -21,6 +21,7 @@
   - TdfEnforcer
   - TdfMedic
   - TdfCadet
+  - TDFStationAi
 
 - type: department
   id: SolarianDirective
