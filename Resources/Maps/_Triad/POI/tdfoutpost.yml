@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.7
   forkId: ""
   forkVersion: ""
-  time: 12/01/2026 20:19:56
-  entityCount: 13327
+  time: 12/02/2026 20:05:04
+  entityCount: 13332
 maps: []
 grids:
 - 1
@@ -300,9 +300,9 @@ entities:
     - type: SpreaderGrid
       spreadQueues:
         Smoke: []
+        MetalFoam: []
         Kudzu: []
         Puddle: []
-        MetalFoam: []
     - type: Shuttle
       dampingModifier: 0.25
     - type: GridPathfinding
@@ -20070,7 +20070,7 @@ entities:
       pos: 19.5,-37.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -96164.51
+      secondsUntilStateChange: -96632.914
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -20220,7 +20220,7 @@ entities:
       pos: -11.5,0.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -95953.31
+      secondsUntilStateChange: -96421.72
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -20430,7 +20430,7 @@ entities:
       pos: 14.5,2.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -41999.14
+      secondsUntilStateChange: -42467.543
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -20826,6 +20826,17 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.5,30.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        1768:
+        - - DoorStatus
+          - Toggle
+        1767:
+        - - DoorStatus
+          - Toggle
+        1766:
+        - - DoorStatus
+          - Toggle
   - uid: 274
     components:
     - type: MetaData
@@ -36188,6 +36199,21 @@ entities:
     - type: Transform
       parent: 1
       pos: 42.5,5.5
+  - uid: 13330
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.5,38.5
+  - uid: 13331
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.5,37.5
+  - uid: 13332
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.5,36.5
 - proto: CablecuffsBroken
   entities:
   - uid: 3152
@@ -50237,6 +50263,24 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 2.5,39.5
+  - uid: 10002
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 3.5,39.5
+  - uid: 13328
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 4.5,39.5
+  - uid: 13329
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 5.5,39.5
 - proto: CrateTdf
   entities:
   - uid: 5301
@@ -82869,107 +82913,6 @@ entities:
       pos: 42.5,-2.5
 - proto: SignalButton
   entities:
-  - uid: 9767
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,24.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        276:
-        - - Pressed
-          - DoorBolt
-  - uid: 9768
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 3.5,24.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        275:
-        - - Pressed
-          - DoorBolt
-  - uid: 9769
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -1.5,27.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        272:
-        - - Pressed
-          - DoorBolt
-  - uid: 9770
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -1.5,31.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        1768:
-        - - Pressed
-          - Toggle
-        1767:
-        - - Pressed
-          - Toggle
-        1766:
-        - - Pressed
-          - Toggle
-        273:
-        - - Pressed
-          - DoorBolt
-  - uid: 9771
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -5.5,26.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        247:
-        - - Pressed
-          - DoorBolt
-        1765:
-        - - Pressed
-          - Toggle
-        1764:
-        - - Pressed
-          - Toggle
-        1763:
-        - - Pressed
-          - Toggle
-        1820:
-        - - Pressed
-          - Toggle
-        1819:
-        - - Pressed
-          - Toggle
-  - uid: 9772
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -9.5,26.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        248:
-        - - Pressed
-          - DoorBolt
-        1762:
-        - - Pressed
-          - Toggle
-        1761:
-        - - Pressed
-          - Toggle
-        1818:
-        - - Pressed
-          - Toggle
-        1817:
-        - - Pressed
-          - Toggle
   - uid: 9773
     components:
     - type: Transform
@@ -83019,38 +82962,6 @@ entities:
         1806:
         - - Pressed
           - Toggle
-  - uid: 9775
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 21.5,-23.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        1774:
-        - - Pressed
-          - Toggle
-  - uid: 9776
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -22.5,-27.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        259:
-        - - Pressed
-          - DoorBolt
-  - uid: 9777
-    components:
-    - type: Transform
-      parent: 1
-      pos: -22.5,-27.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        260:
-        - - Pressed
-          - DoorBolt
   - uid: 9778
     components:
     - type: Transform
@@ -83071,6 +82982,155 @@ entities:
         1811:
         - - Pressed
           - Toggle
+  - uid: 9780
+    components:
+    - type: Transform
+      parent: 1
+      pos: 21.5,17.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        1769:
+        - - Pressed
+          - Toggle
+        1770:
+        - - Pressed
+          - Toggle
+        1771:
+        - - Pressed
+          - Toggle
+        1773:
+        - - Pressed
+          - Toggle
+        1772:
+        - - Pressed
+          - Toggle
+- proto: SignalButtonDirectional
+  entities:
+  - uid: 9767
+    components:
+    - type: Transform
+      parent: 1
+      pos: 3.5,24.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        276:
+        - - Pressed
+          - DoorBolt
+  - uid: 9768
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 3.5,24.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        275:
+        - - Pressed
+          - DoorBolt
+  - uid: 9769
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -9.5,26.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        248:
+        - - Pressed
+          - DoorBolt
+        1818:
+        - - Pressed
+          - Toggle
+        1817:
+        - - Pressed
+          - Toggle
+        1761:
+        - - Pressed
+          - Toggle
+        1762:
+        - - Pressed
+          - Toggle
+  - uid: 9770
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -5.5,26.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        247:
+        - - Pressed
+          - DoorBolt
+        1820:
+        - - Pressed
+          - Toggle
+        1819:
+        - - Pressed
+          - Toggle
+        1765:
+        - - Pressed
+          - Toggle
+        1764:
+        - - Pressed
+          - Toggle
+        1763:
+        - - Pressed
+          - Toggle
+  - uid: 9771
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -1.5,31.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        273:
+        - - Pressed
+          - DoorBolt
+  - uid: 9772
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -1.5,27.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        272:
+        - - Pressed
+          - DoorBolt
+  - uid: 9775
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 21.5,-23.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        139:
+        - - Pressed
+          - DoorBolt
+        1774:
+        - - Pressed
+          - Toggle
+  - uid: 9776
+    components:
+    - type: Transform
+      parent: 1
+      pos: -22.5,-27.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        260:
+        - - Pressed
+          - DoorBolt
+        259:
+        - - Pressed
+          - DoorBolt
+  - uid: 9777
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -22.5,-27.5
   - uid: 9779
     components:
     - type: Transform
@@ -83109,16 +83169,10 @@ entities:
         5267:
         - - Pressed
           - Forward
-        5264:
-        - - Pressed
-          - Forward
         5265:
         - - Pressed
           - Forward
-        5276:
-        - - Pressed
-          - Forward
-        5278:
+        5264:
         - - Pressed
           - Forward
         5277:
@@ -83133,31 +83187,15 @@ entities:
         5269:
         - - Pressed
           - Forward
-        9420:
+        5276:
         - - Pressed
-          - On
-  - uid: 9780
-    components:
-    - type: Transform
-      parent: 1
-      pos: 21.5,17.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        1769:
+          - Forward
+        5278:
         - - Pressed
-          - Toggle
-        1770:
-        - - Pressed
-          - Toggle
-        1771:
-        - - Pressed
-          - Toggle
-        1773:
-        - - Pressed
-          - Toggle
-        1772:
-        - - Pressed
-          - Toggle
+          - Forward
+        1768: []
+        1767: []
+        1766: []
   - uid: 9781
     components:
     - type: Transform
@@ -83165,16 +83203,16 @@ entities:
       pos: -13.5,-50.5
     - type: DeviceLinkSource
       linkedPorts:
-        1807:
-        - - Pressed
-          - Toggle
-        1810:
+        1809:
         - - Pressed
           - Toggle
         1808:
         - - Pressed
           - Toggle
-        1809:
+        1810:
+        - - Pressed
+          - Toggle
+        1807:
         - - Pressed
           - Toggle
 - proto: SignAnomaly
@@ -84558,13 +84596,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.5,-40.5
-- proto: SpawnMobCleanBot
-  entities:
-  - uid: 10002
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-2.5
 - proto: SpawnMobFrog
   entities:
   - uid: 10003
