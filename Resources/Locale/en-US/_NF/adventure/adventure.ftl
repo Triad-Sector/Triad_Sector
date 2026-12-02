@@ -33,7 +33,10 @@ shipyard-rules-default2 =
     can and will result in administrative action.
     Glory to the TSF Security Forces!
 
+shuttle-ftl-proximity = Nearby objects too massive for FTL!
+shuttle-ftl-invalid = Invalid ship for FTL!
 shuttle-ftl-recharge = FTL drives still spooling down!
+shuttle-ftl-exped-ftling = Cannot claim expedition while in FTL!
 shuttle-ftl-too-many = Too many shuttles already on expedition!
 
 changelog-tab-title-Upstream = Upstream Changelog
