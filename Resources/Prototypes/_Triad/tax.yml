@@ -1,0 +1,9 @@
+﻿- type: entity
+  id: BaseDrydockTaxGrenadeExplosive
+  abstract: true
+  components:
+  - type: DrydockTaxed # Triad
+    flatFee: 25000
+    minimumThreshold: 5
+    taxId: Grenade
+    taxType: Explosive

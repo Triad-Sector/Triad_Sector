@@ -1,0 +1,78 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      SetSize="1200 720"
+                      MinSize="860 480">
+    <PanelContainer Name="ContentRoot" VerticalExpand="True" HorizontalExpand="True">
+        <PanelContainer.PanelOverride>
+            <gfx:StyleBoxFlat BackgroundColor="#1b1b1e"/>
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
+            <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True" Margin="6">
+
+                <!-- Reference from AdminLogsControl.xaml: filters on the left, the feed on the right -->
+                <BoxContainer Orientation="Vertical" MinWidth="220" VerticalExpand="True" Margin="0 0 8 0">
+                    <Label Text="{Loc 'drydock-admin-filter-round'}" Modulate="#999999" />
+                    <!-- Reference from TriadTamperAdminWindow.xaml: the round stepper -->
+                    <BoxContainer Orientation="Horizontal" Margin="0 2 0 0">
+                        <Button Name="RoundPrevButton" Text="◄" StyleClasses="OpenRight" />
+                        <Label Name="RoundLabel" HorizontalExpand="True" Align="Center" />
+                        <Button Name="RoundNextButton" Text="►" StyleClasses="OpenBoth" />
+                        <Button Name="RoundAllButton" Text="{Loc 'drydock-admin-filter-round-all'}" StyleClasses="OpenLeft" />
+                    </BoxContainer>
+                    <Label Text="{Loc 'drydock-admin-filter-action'}" Modulate="#999999" Margin="0 8 0 2" />
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="ActionContainer" Orientation="Vertical" />
+                    </ScrollContainer>
+                    <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+                        <Button Name="SelectAllButton" Text="{Loc 'drydock-admin-filter-all'}" StyleClasses="ButtonSquare" HorizontalExpand="True" />
+                        <Button Name="SelectNoneButton" Text="{Loc 'drydock-admin-filter-none'}" StyleClasses="ButtonSquare" HorizontalExpand="True" Margin="3 0 0 0" />
+                    </BoxContainer>
+                </BoxContainer>
+
+                <!-- Taken from AdminLogsControl.xaml: order buttons, search, refresh and the log list -->
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                    <BoxContainer Orientation="Horizontal">
+                        <Button Name="NewestButton" Text="{Loc 'drydock-admin-order-newest'}" StyleClasses="OpenRight" ToggleMode="True" />
+                        <Button Name="OldestButton" Text="{Loc 'drydock-admin-order-oldest'}" StyleClasses="OpenLeft" ToggleMode="True" />
+                        <Label Name="CountLabel" HorizontalExpand="True" Align="Center" Modulate="#8d8d8d" />
+                        <Button Name="PopOutButton" Text="{Loc 'drydock-admin-pop-out'}" StyleClasses="ButtonSquare" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+                        <LineEdit Name="SearchInput"
+                                  HorizontalExpand="True"
+                                  PlaceHolder="{Loc 'drydock-admin-timeline-search-placeholder'}"
+                                  ToolTip="{Loc 'drydock-admin-timeline-search-tooltip'}" />
+                        <Button Name="RefreshButton" Text="{Loc 'drydock-admin-refresh'}" StyleClasses="ButtonSquare" Margin="4 0 0 0" />
+                    </BoxContainer>
+                    <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="0 4 0 0">
+                        <PanelContainer.PanelOverride>
+                            <gfx:StyleBoxFlat BackgroundColor="#141414" BorderColor="#333333" BorderThickness="1"/>
+                        </PanelContainer.PanelOverride>
+                        <ScrollContainer Name="TimelineScroll" VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+                            <BoxContainer Name="TimelineContainer" Orientation="Vertical" HorizontalExpand="True" Margin="6 2" />
+                        </ScrollContainer>
+                    </PanelContainer>
+                    <Label Name="TimelineEmptyLabel" Text="{Loc 'drydock-admin-timeline-empty'}" Modulate="#777777" Visible="False" Margin="2 4 0 0" />
+                    <BoxContainer Orientation="Horizontal" Margin="0 4 0 0" MinHeight="28">
+                        <Label Name="NoticeLabel" HorizontalExpand="True" ClipText="True" Modulate="#d9a441" VerticalAlignment="Center" />
+                        <Button Name="PrevPageButton" Text="{Loc 'drydock-admin-prev'}" StyleClasses="ButtonSquare" VerticalAlignment="Center" />
+                        <Label Name="PageLabel" Margin="6 0" VerticalAlignment="Center" />
+                        <Button Name="NextPageButton" Text="{Loc 'drydock-admin-next'}" StyleClasses="ButtonSquare" VerticalAlignment="Center" />
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+
+            <BoxContainer Orientation="Vertical">
+                <PanelContainer StyleClasses="LowDivider" />
+                <BoxContainer Orientation="Horizontal" Margin="10 5 5 4" VerticalAlignment="Bottom">
+                    <Label Text="{Loc 'drydock-admin-flavor-left'}" StyleClasses="WindowFooterText" />
+                    <Label Text="{Loc 'apc-menu-flavor-right'}" StyleClasses="WindowFooterText"
+                           HorizontalAlignment="Right" HorizontalExpand="True" Margin="0 0 5 0" />
+                    <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
+                                 VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</controls:FancyWindow>

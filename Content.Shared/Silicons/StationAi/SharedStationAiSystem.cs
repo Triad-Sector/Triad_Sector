@@ -105,6 +105,9 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         SubscribeLocalEvent<StationAiHolderComponent, ComponentRemove>(OnHolderRemove);
         SubscribeLocalEvent<StationAiHolderComponent, AfterInteractEvent>(OnHolderInteract);
         SubscribeLocalEvent<StationAiHolderComponent, MapInitEvent>(OnHolderMapInit);
+        // Triad: seed on load (DrydockAppearanceComponent); container-derived.
+        SubscribeLocalEvent<StationAiHolderComponent, ComponentStartup>((uid, comp, _) =>
+            UpdateAppearance((uid, comp)));
         SubscribeLocalEvent<StationAiHolderComponent, EntInsertedIntoContainerMessage>(OnHolderConInsert);
         SubscribeLocalEvent<StationAiHolderComponent, EntRemovedFromContainerMessage>(OnHolderConRemove);
         SubscribeLocalEvent<StationAiHolderComponent, IntellicardDoAfterEvent>(OnIntellicardDoAfter);
@@ -421,6 +424,16 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         }
 
         return true;
+    }
+
+    // Triad: a core restored from the drydock arrives without its unsaved eye
+    public void RestoreEye(Entity<StationAiCoreComponent> ent)
+    {
+        if (ent.Comp.RemoteEntity != null)
+            return;
+
+        if (SetupEye(ent))
+            AttachEye(ent);
     }
 
     private void ClearEye(Entity<StationAiCoreComponent> ent)

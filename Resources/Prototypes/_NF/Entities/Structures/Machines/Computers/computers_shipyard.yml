@@ -31,6 +31,10 @@
     shipSaveBlacklist:
       components:
         - ShipSavingBlacklist
+    taxAccounts:
+      Frontier: 0.1
+      Medical: 0.025
+      TDF: 0.025
   - type: ActivatableUI
     singleUser: true
     key: enum.ShipyardConsoleUiKey.Shipyard
@@ -53,6 +57,11 @@
   components:
   - type: ShipyardConsole
     newJobTitle: Captain
+    ignoreBaseSaleRate: true # Fixed 85% sale rate.
+  # Triad: opens straight to the drydock page
+  - type: GuideHelp
+    guides:
+    - Drydock
 
 - type: entity
   id: ComputerShipyardSecurity
@@ -107,6 +116,9 @@
   - type: ShipyardConsole
     shipyardChannel: Nfsd
     newAccessLevels: [Captain, Security, Brig]
+    ignoreBaseSaleRate: true
+    taxAccounts:
+      TDF: 0.1
 
 - type: entity
   id: ComputerShipyardSyndicate
@@ -254,6 +266,11 @@
     interfaces:
       enum.ShipyardConsoleUiKey.Sr:
         type: ShipyardConsoleBoundUserInterface
+  - type: ShipyardConsole
+    ignoreBaseSaleRate: true
+    taxAccounts:
+      Frontier: 0.1
+      Medical: 0.05
   - type: Sprite
     sprite: _NF/Structures/Machines/computers.rsi
     layers:

@@ -138,6 +138,11 @@
     interfaces:
       enum.NuclearReactorUiKey.Key:
         type: NuclearReactorBoundUserInterface
+  - type: DrydockTaxed # Triad
+    flatFee: 65000
+    minimumThreshold: 1
+    taxId: NuclearReactor
+    taxType: DangerousPowerSource
   - type: GuideHelp
     guides:
     - NuclearReactor
@@ -265,7 +270,7 @@
 - type: entity
   id: NuclearReactorSmall
   parent: [BaseNuclearReactorSmall, NuclearReactorCrew, ReactorPrefab5x5Normal]
-  
+
 - type: entity
   id: NuclearReactorSmallRandom
   parent: [BaseNuclearReactorSmall, NuclearReactorCrew, ReactorPrefabRandom]
@@ -484,6 +489,7 @@
 - type: entity
   id: ReactorGasPipe
   categories: [ HideSpawnMenu ]
+  save: false # Triad: respawned by the reactor, which does not persist which stub is its own; a saved copy blocks the new one
   components:
   - type: Transform
     anchored: true
@@ -522,6 +528,7 @@
 - type: entity
   id: ReactorAlarmEntity
   categories: [ HideSpawnMenu ]
+  save: false # Triad: respawned on every load, so a saved copy is an orphan nothing can reach
   components:
   - type: AmbientSound
     volume: -3

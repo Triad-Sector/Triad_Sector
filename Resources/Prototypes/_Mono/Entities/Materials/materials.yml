@@ -34,6 +34,11 @@
   - type: PhysicalComposition
     materialComposition:
       Pyrogel: 100 # what?
+  - type: DrydockTaxed # Triad
+    flatFee: 10000
+    minimumThreshold: 5
+    taxId: MaterialPyrogel
+    taxType: HazardousMaterial
 
 - type: entity
   parent: MaterialPyrogel
@@ -275,6 +280,11 @@
     color: "#8a8568"
     radius: 2
     energy: 1
+  - type: DrydockTaxed # Triad
+    flatFee: 35000
+    minimumThreshold: 3
+    taxId: SheetUraniumFissile
+    taxType: HazardousMaterial
   - type: DamageOnLand
     damage:
       types:

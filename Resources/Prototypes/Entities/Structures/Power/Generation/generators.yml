@@ -351,3 +351,8 @@
     repairTo: GeneratorRTG
     repairTime: 10
     repairCost: 20
+  - type: DrydockTaxed # Triad
+    flatFee: 17500
+    minimumThreshold: 1
+    taxId: GeneratorRTGDamaged
+    taxType: DangerousPowerSource
