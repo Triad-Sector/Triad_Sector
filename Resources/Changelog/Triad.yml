@@ -6589,3 +6589,10 @@ Entries:
   id: 2767
   time: '2026-12-02T16:44:35.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/876
+- author: Nox38
+  changes:
+    - type: Remove
+      message: Overwatch Radar Computer is now ship contraband.
+  id: 2768
+  time: '2026-12-02T20:51:22.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/884
