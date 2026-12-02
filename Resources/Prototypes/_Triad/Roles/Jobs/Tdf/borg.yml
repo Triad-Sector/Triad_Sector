@@ -9,16 +9,14 @@
   assignedCompany: TDF
   icon: JobIconTdfAi
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 108000 # 30 hours
   - !type:DepartmentTimeRequirement
     department: Security
-    time: 54000 # 15 hours
+    time: 108000 # 30 hours
   alternateRequirementSets:
     longerPlaytimeLessSec:
     - !type:OverallPlaytimeRequirement
       time: 450000 # 125 hours
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 18000 # 5 hours
+      time: 18000 # 15 hours
   jobEntity: TDFStationAiBrain
