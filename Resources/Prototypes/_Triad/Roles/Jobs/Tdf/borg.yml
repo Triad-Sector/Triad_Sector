@@ -8,6 +8,7 @@
   displayWeight: 55
   assignedCompany: TDF
   icon: JobIconTdfAi
+  jobPreviewEntity: PlayerStationAiPreview
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 108000 # 30 hours
