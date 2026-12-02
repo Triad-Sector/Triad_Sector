@@ -12,7 +12,7 @@
   - type: Item
     size: Normal
     shape:
-    - 0,0,1,1
+    - 0,0,2,1 # Triad: Changed pouches to be slightly less efficent storage.
   - type: Clothing
     quickEquip: false
     sprite: _NF/Objects/Storage/Pouches/pouch.rsi

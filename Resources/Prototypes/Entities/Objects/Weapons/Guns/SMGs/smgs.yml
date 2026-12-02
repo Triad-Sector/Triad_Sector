@@ -79,7 +79,7 @@
 
 - type: entity
   name: MA PDW-58 Atreides (5.7x28mm)
-  parent: BaseWeaponSubMachineGun
+  parent: [ BaseItem3x2, BaseWeaponSubMachineGun ] # Triad: Resized to be 3x2 because its a short PDW.
   id: WeaponSubMachineGunAtreides
   description: Midnight Arms Co. Streamlined SMG that's commonly found use among uprisings and criminals. Uses 5.7x28mm ammo.
   components:
@@ -92,11 +92,11 @@
       map: ["enum.GunVisualLayers.Mag"]
   - type: Gun
     #Triad start
-    minAngle: 5 
+    minAngle: 5
     maxAngle: 23
     angleIncrease: 3
-    angleDecay: 6 
-    fireRate: 9 
+    angleDecay: 6
+    fireRate: 9
     #Triad end
     soundGunshot:
       path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/atreides_fire.ogg
@@ -129,7 +129,7 @@
 
 - type: entity
   name: CS C-20r submachine gun (9x19mm)
-  parent: BaseWeaponSubMachineGun
+  parent: [ BaseItem3x2, BaseWeaponSubMachineGun ] # Triad: Resized to 3x2 since its a bullpup SMG.
   id: WeaponSubMachineGunC20r
   description: A Corporate-Era SMG, once used by Nuclear Operatives, it now finds purchase among the Imperial Coalition of Tau military. Uses 9x19mm ammo.
   components:
@@ -169,7 +169,7 @@
 
 - type: entity
   name: TCA M-5 Drozd (.45 ACP)
-  parent: BaseWeaponSubMachineGun
+  parent: [ BaseItem3x2, BaseWeaponSubMachineGun ] # Triad: Resized to 3x2 since its a bullpup SMG.
   id: WeaponSubMachineGunDrozd
   description: An SMG that once found use among NT security forces, now has found itself as one of the most reliable boarding and anti-boarding weapons on the market. Uses .45 ACP ammo.
   components:
@@ -238,7 +238,7 @@
 
 - type: entity
   name: UI WT550 (4.6x30mm)
-  parent: BaseWeaponSubMachineGun
+  parent: [ BaseItem3x2, BaseWeaponSubMachineGun ] # Triad: Resized to be a 3x2 item.
   id: WeaponSubMachineGunWt550
   description: An excellent SMG, produced by a Black Market Arms Company known as Ullman Industries. Uses 4.6x30mm ammo. On the receiver is a label that says 'for authorized use only.'
   components:

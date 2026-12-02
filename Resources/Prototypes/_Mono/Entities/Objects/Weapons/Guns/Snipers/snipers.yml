@@ -1,7 +1,7 @@
 - type: entity
   id: WeaponRifleAK410
   name: RMT AK-410 (7.62x54mmR)
-  parent: [ BaseItem4x2, BaseWeaponRifle ] # Triad: Resized to be a 4x2 item.
+  parent: [ BaseItem5x2, BaseWeaponRifle ] # Triad: Resized to be a 5x2 item since its a bullpup DMR.
   description: "Bullpup DMR feeding from 762x54mmR magazines, developed to modernize RMT long-range weapons."
   components:
   - type: Sprite
@@ -12,7 +12,7 @@
     - state: base
       map: ["enum.GunVisualLayers.Base"]
   - type: Item # Mono
-    size: Huge
+    #size: Huge Triad: Made this large instead to match other rifles.
     sprite: _Mono/Objects/Weapons/Guns/Snipers/ak410_inhands_32x.rsi
   - type: Clothing
     sprite: _Mono/Objects/Weapons/Guns/Snipers/ak410_inhands_32x.rsi

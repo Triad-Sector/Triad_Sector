@@ -23,11 +23,10 @@
     quickEquip: false
     slots:
     - back
-  - type: Storage # satchel
+  # Triad: Changed storage grid to backpack shape.
+  - type: Storage
     grid:
-    - 0,0,1,3
-    - 3,0,6,3
-    - 8,0,9,3
+    - 0,0,6,3
     maxItemSize: Huge
   - type: ContainerContainer
     containers:
@@ -129,12 +128,14 @@
     quickEquip: false
     slots:
     - back
-  - type: Storage
-    grid:
-    - 0,0,1,3
-    - 3,0,6,3
-    - 8,0,9,3
-    maxItemSize: Huge
+  # Triad: Standardized modsuit storage as 7x3
+  #- type: Storage
+  #  grid:
+  #  - 0,0,1,3
+  #  - 3,0,6,3
+  #  - 8,0,9,3
+  #  maxItemSize: Huge
+  # End Triad
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
