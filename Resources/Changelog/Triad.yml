@@ -6596,3 +6596,16 @@ Entries:
   id: 2768
   time: '2026-12-02T20:51:22.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/884
+- author: Eillyrea
+  changes:
+    - type: Add
+      message: Added Citadel Auric, the new TDF station.
+    - type: Add
+      message: Added the TDF AI core, a new Citadel Auric job.
+    - type: Remove
+      message: Removed Auric Outpost
+    - type: Remove
+      message: My will to do mapping. Don't talk to me or my maps ever again
+  id: 2769
+  time: '2026-12-02T21:53:36.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/873
