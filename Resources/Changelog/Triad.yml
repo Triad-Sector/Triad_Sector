@@ -6580,3 +6580,12 @@ Entries:
   id: 2766
   time: '2026-12-02T16:30:58.0000000+00:00'
   url: https://github.com/Triad-Sector/Triad_Sector/pull/883
+- author: Malfaltto and NitrousHeart
+  changes:
+    - type: Add
+      message: >-
+        Added Caprine, the natural language of Ovinia! This can be disabled with
+        the "No Natural Language" trait.
+  id: 2767
+  time: '2026-12-02T16:44:35.0000000+00:00'
+  url: https://github.com/Triad-Sector/Triad_Sector/pull/876
