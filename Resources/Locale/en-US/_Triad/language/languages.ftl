@@ -35,6 +35,6 @@ language-Birdsong-description =
 
 language-Caprine-name = Caprine
 language-Caprine-description =
-    The language of the Ovinia, made up of bleets and noises commonly heard by the Bovidae animal family, it is by almost all Ovinia across most sectors. 
+    The language of the Ovinia, made up of bleets and noises commonly heard by the Bovidae animal family, it is used by almost all Ovinia across most sectors. 
     While "baa" is a noise you may hear them make idly, the language itself is much more complex, utilizing vocalizations that carry tone and meaning, rather than actual spoken word.
     As their original homeworld was destroyed, this language has spread across the stars, becoming widely used by the species as a whole. And no, you may not call it "cowtongue".
