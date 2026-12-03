@@ -108,7 +108,7 @@
     supplyRampTolerance: 1000
     supplyRampRate: 1000
   - type: NFSolarPanel # Frontier: SolarPanel<NFSolarPanel (grid-based tracking)
-    maxSupply: 8500 #Triad
+    maxSupply: 8500 #Triad 8500 < 3000
   - type: Sprite
     sprite: Structures/Power/Generation/solar_panel.rsi
     state: solar_panel_uranium
