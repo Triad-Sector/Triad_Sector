@@ -28,6 +28,7 @@
   recipes:
   - CharonSlugUniversal
   - CharonSubnuclearSlugUniversal
+  - CharonSubnuclearSlugUniversalAlt #Triad
 
 - type: latheRecipePack
   id: UniversalShellAmmo

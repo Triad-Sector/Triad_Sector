@@ -679,6 +679,86 @@
                 [protodata="UraniumGlassReactorFuelRod" comp="ReactorPart" member="GuidebookReflectChance"/]
             </Box>
         </ColorBox>
+      <ColorBox Color="#9127F5">
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          Iridite
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="IriditeReactorControlRod" comp="ReactorPart" member="GuidebookThermalTransferValue"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="IriditeReactorControlRod" comp="ReactorPart" member="GuidebookNeutronInteractChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="IriditeReactorControlRod" comp="ReactorPart" member="GuidebookNeutronStimulatedEmmissionChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="IriditeReactorControlRod" comp="ReactorPart" member="GuidebookStimulatedEmmissionChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="IriditeReactorControlRod" comp="ReactorPart" member="GuidebookNeutronDecayChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="IriditeReactorControlRod" comp="ReactorPart" member="GuidebookDecayChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="IriditeReactorControlRod" comp="ReactorPart" member="GuidebookReflectChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox Color="#A6BDBD">
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          Plastitanium
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="PlastitaniumReactorControlRod" comp="ReactorPart" member="GuidebookThermalTransferValue"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="PlastitaniumReactorControlRod" comp="ReactorPart" member="GuidebookNeutronInteractChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="PlastitaniumReactorControlRod" comp="ReactorPart" member="GuidebookNeutronStimulatedEmmissionChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="PlastitaniumReactorControlRod" comp="ReactorPart" member="GuidebookStimulatedEmmissionChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="PlastitaniumReactorControlRod" comp="ReactorPart" member="GuidebookNeutronDecayChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="PlastitaniumReactorControlRod" comp="ReactorPart" member="GuidebookDecayChance"/]
+        </Box>
+      </ColorBox>
+      <ColorBox>
+        <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+          [protodata="PlastitaniumReactorControlRod" comp="ReactorPart" member="GuidebookReflectChance"/]
+        </Box>
+      </ColorBox>
     </Table>
 
 	[color=#897236][mono]──── [color=#aa88cc][bold]NEUTRON CROSS SECTIONS[/bold][/color] ──────────────────────────[/mono][/color]
@@ -787,6 +867,21 @@
                 [protodata="SteelGasTurbineBlade" comp="GasTurbineBlade" member="GuidebookInertia" format="N0"/]
 			</Box>
 		</ColorBox>
+        <ColorBox Color="#A6BDBD">
+          <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+            Plastitanium
+          </Box>
+        </ColorBox>
+        <ColorBox>
+          <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+            [protodata="PlastitaniumGasTurbineBlade" comp="GasTurbineBlade" member="GuidebookIntegrity"/]
+          </Box>
+        </ColorBox>
+        <ColorBox>
+          <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+            [protodata="PlastitaniumGasTurbineBlade" comp="GasTurbineBlade" member="GuidebookInertia" format="N0"/]
+          </Box>
+        </ColorBox>
     </Table>
 
 	### Stators
@@ -834,5 +929,15 @@
                 [protodata="SteelGasTurbineStator" comp="GasTurbineStator" member="GuidebookEfficiency" format="P0"/]
 			</Box>
 		</ColorBox>
+        <ColorBox Color="#9127F5">
+          <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+            Iridite
+          </Box>
+        </ColorBox>
+        <ColorBox>
+          <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
+            [protodata="IriditeGasTurbineStator" comp="GasTurbineStator" member="GuidebookEfficiency" format="P0"/]
+          </Box>
+        </ColorBox>
     </Table>
 </Document>

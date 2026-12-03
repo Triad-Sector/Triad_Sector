@@ -26,6 +26,8 @@
   - PlasteelGasTurbineBlade # Triad: FH's tiering
   - BrassGasTurbineBlade
   - SilverGasTurbineStator
+  - PowerCellMicroreactorAlt # Triad
+  - PowerCageMechAlt # Triad
   technologyPrerequisites:
   - PowerGeneration
   - AdvancedParts # Mono
@@ -55,7 +57,16 @@
   - GoldGasTurbineBlade # Triad
   - DiamondGasTurbineBlade
   - GoldGasTurbineStator
-  - GeneratorRTGFlatpack # Triad
+  - GeneratorRTGFlatpack # Triad start
+  - GeneratorRTGFlatpackAlt
+  - IriditeGasTurbineStator
+  - IriditeReactorControlRod
+  - IriditeReactorHeatExchanger
+  - IriditeReactorGasChannel
+  - PlastitaniumGasTurbineBlade
+  - PlastitaniumReactorControlRod
+  - PlastitaniumReactorHeatExchanger
+  - PlastitaniumReactorGasChannel # Triad end
   technologyPrerequisites:
   - NuclearPowerGeneration
   #radioChannels:

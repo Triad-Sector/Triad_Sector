@@ -105,8 +105,8 @@
     iconStateInserted: "heat"
     iconStateCap: "heat_cap"
     neutronCrossSection: 0.1
-    thermalCrossSection: 35 #triad, up from 25, makes it worth using for transferring heat from reactor parts to gas channels
-    thermalMass: 15000 #Triad Much less thermal mass than base components (from base, 105000), allowing for faster heat transfer from actively heating/cooling parts
+    thermalCrossSection: 45 #triad, up from 25, makes it worth using for transferring heat from reactor parts to gas channels. Mathematically better in the majority of cases now, save for cost in parts/size.
+    thermalMass: 10000 #Triad A bit less thermal mass than base components (from base, 105000), allowing for a little more response for high thermal flux systems.
   - type: PhysicalComposition
     materialComposition:
       Steel: 250
@@ -175,6 +175,20 @@
   components:
   - type: ReactorPart
     material: Diamond
+
+- type: entity
+  id: ReactorPartMaterialIridite
+  abstract: true
+  components:
+  - type: ReactorPart
+    material: Iridite
+
+- type: entity
+  id: ReactorPartMaterialPlastitanium
+  abstract: true
+  components:
+  - type: ReactorPart
+    material: Plastitanium
 #endregion
 
 #region Fuel Rods
@@ -346,6 +360,26 @@
     materialComposition:
       Steel: 250
       Diamond: 500
+
+- type: entity
+  id: IriditeReactorControlRod
+  parent: [BaseReactorControlRod, ReactorPartMaterialIridite]
+  name: Iridite Control Rod
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Plastitanium: 250
+      Iridite: 500
+
+- type: entity
+  id: PlastitaniumReactorControlRod
+  parent: [BaseReactorControlRod, ReactorPartMaterialPlastitanium]
+  name: Plastitanium Control Rod
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 250
+      Plastitanium: 500
 #endregion
 
 #region Gas Channel Rods
@@ -427,6 +461,26 @@
     materialComposition:
       Steel: 250
       Diamond: 250
+
+- type: entity
+  id: IriditeReactorGasChannel
+  parent: [BaseReactorGasChannel, ReactorPartMaterialIridite]
+  name: Iridite Gas Channel
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Plastitanium: 250
+      Iridite: 250
+
+- type: entity
+  id: PlastitaniumReactorGasChannel
+  parent: [BaseReactorGasChannel, ReactorPartMaterialPlastitanium]
+  name: Plastitanium Gas Channel
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 250
+      Plastitanium: 250
 #endregion
 
 #region Heat Exchanger Rods
@@ -508,6 +562,26 @@
     materialComposition:
       Steel: 250
       Diamond: 275
+
+- type: entity
+  id: IriditeReactorHeatExchanger
+  parent: [BaseReactorHeatExchanger, ReactorPartMaterialIridite]
+  name: Iridite Heat Exchanger
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Plastitanium: 250
+      Iridite: 275
+
+- type: entity
+  id: PlastitaniumReactorHeatExchanger
+  parent: [BaseReactorHeatExchanger, ReactorPartMaterialPlastitanium]
+  name: Plastitanium Heat Exchanger
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 250
+      Plastitanium: 275
 #endregion
 
 # Parts to chose from for a random prefab

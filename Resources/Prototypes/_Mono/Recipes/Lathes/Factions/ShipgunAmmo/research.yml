@@ -7,11 +7,21 @@
   id: CharonSubnuclearSlugUniversal
   parent: BaseRailgunSlugRecipe
   result: CharonSubnuclearSlugAmmo
+  materials: # Triad Start. Made FAR more expensive, added an alt
+    Steel: 8000
+    Plasteel: 5000 # penetrator head
+    Plasma: 9000 # ionized plasma gas for heavier weight
+    UraniumFissile: 2000
+
+- type: latheRecipe 
+  id: CharonSubnuclearSlugUniversalAlt
+  parent: BaseRailgunSlugRecipe
+  result: CharonSubnuclearSlugAmmo
   materials:
-    Steel: 3000
-    Plasteel: 4000 # penetrator head
-    Plasma: 3000 # ionized plasma gas for heavier weight
-    UraniumFissile: 100 # payload is nuclear - with economy update should take a special nuclear armament component
+    Steel: 8000
+    Plasteel: 5000
+    Plasma: 7000 
+    Plutonium: 500 # Triad End
 
 - type: latheRecipe
   id: ASM220TorpedoHEUniversal

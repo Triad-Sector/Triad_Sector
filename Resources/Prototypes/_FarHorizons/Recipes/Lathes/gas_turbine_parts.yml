@@ -45,6 +45,13 @@
   materials:
     Plasteel: 2000
 
+- type: latheRecipe #Triad, added new parts.
+  parent: BaseGasTurbinePartRecipe
+  id: PlastitaniumGasTurbineBlade
+  result: PlastitaniumGasTurbineBlade
+  materials:
+    Plastitanium: 2000
+
 # Stators
 - type: latheRecipe
   parent: BaseGasTurbinePartRecipe
@@ -66,3 +73,10 @@
   result: GoldGasTurbineStator
   materials:
     Gold: 2000
+
+- type: latheRecipe #Triad, added new parts.
+  parent: BaseGasTurbinePartRecipe
+  id: IriditeGasTurbineStator
+  result: IriditeGasTurbineStator
+  materials:
+    Iridite: 2000

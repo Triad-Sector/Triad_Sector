@@ -41,8 +41,8 @@
   materials:
     Steel: 500
     Glass: 400
-    UraniumFissile: 50
-    Gold: 100
+    UraniumFissile: 150 # Triad- Made a bit more expensive (now has an alt recipe)
+    Gold: 200 # Triad
 
 - type: latheRecipe
   id: PowerCageSmall
