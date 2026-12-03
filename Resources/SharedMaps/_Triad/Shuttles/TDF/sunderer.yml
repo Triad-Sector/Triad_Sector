@@ -4,8 +4,8 @@ meta:
   engineVersion: 277.2.1
   forkId: ""
   forkVersion: ""
-  time: 12/03/2026 17:25:53
-  entityCount: 1648
+  time: 12/03/2026 19:59:53
+  entityCount: 1652
 maps: []
 grids:
 - 1
@@ -3674,6 +3674,11 @@ entities:
     components:
     - type: Transform
       pos: 2.5,12.5
+      parent: 1
+  - uid: 2691
+    components:
+    - type: Transform
+      pos: 2.5,13.5
       parent: 1
 - proto: CableTerminal
   entities:
@@ -7651,12 +7656,18 @@ entities:
       rot: 3.141592653589793 rad
       pos: -5.5,-12.5
       parent: 1
+  - uid: 2693
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -9.5,-11.5
+      parent: 1
 - proto: PoweredLEDSmallLight
   entities:
   - uid: 1146
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
+      rot: -1.5707963267948966 rad
       pos: 4.5,-16.5
       parent: 1
   - uid: 1147
@@ -7687,6 +7698,12 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 6.5,-8.5
+      parent: 1
+  - uid: 2692
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 5.5,-4.5
       parent: 1
 - proto: PoweredlightLED
   entities:
@@ -7755,6 +7772,12 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 1.5,-20.5
+      parent: 1
+  - uid: 2694
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 0.5,15.5
       parent: 1
 - proto: PoweredWarmSmallLight
   entities:
