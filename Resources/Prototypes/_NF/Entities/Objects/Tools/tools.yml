@@ -8,7 +8,6 @@
     sprite: _NF/Objects/Tools/maintenance-jack.rsi
     state: icon
   - type: MeleeWeapon
-    heavyStaminaCost: 10 # mono
     wideAnimationRotation: -45
     swingLeft: true
     attackRate: 0.75

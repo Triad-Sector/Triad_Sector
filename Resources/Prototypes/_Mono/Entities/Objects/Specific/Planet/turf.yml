@@ -13,7 +13,6 @@
     tags:
     - RockMaterial
   - type: MeleeWeapon
-    heavyStaminaCost: 5
     wideAnimationRotation: -35
     damage:
       types:

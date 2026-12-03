@@ -45,7 +45,6 @@
         Heat: 20
         Structural: 20
   - type: MeleeWeapon
-    heavyStaminaCost: 8 # Triad Edit
     wideAnimationRotation: -135
     attackRate: 1.15
     damage:
@@ -112,7 +111,7 @@
     reflects:
     - Energy
   - type: MeleeWeapon
-    heavyStaminaCost: 8 # Triad edit
+    
     wideAnimationRotation: -135
     attackRate: 1.2
     damage:
@@ -174,7 +173,7 @@
       shader: unshaded
       map: [ "blade" ]
   - type: MeleeWeapon
-    heavyStaminaCost: 2 # Triad edit
+    
     wideAnimationRotation: 145 
     attackRate: 2 # Triad Raised to make it "low damage, high speed"
     hidden: true
@@ -250,7 +249,7 @@
     color: white
     netsync: false
   - type: MeleeWeapon
-    heavyStaminaCost: 2 # Triad edit
+    
     wideAnimationRotation: 145
     attackRate: 3 # Triad Raised to match DPS, smaller size means you could swing it faster
     hidden: true
@@ -356,7 +355,7 @@
   - type: Wieldable
     wieldSound: null # esword light sound instead
   - type: MeleeWeapon
-    heavyStaminaCost: 10
+    
     wideAnimationRotation: -135
     attackRate: 2 # Triad, 2 < 1 Raised to lean into "fast but lower damage" identity
     angle: 100

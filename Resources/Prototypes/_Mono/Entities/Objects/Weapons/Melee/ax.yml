@@ -58,7 +58,6 @@
         Heat: 8 # Triad 8 < 5
         Structural: 40 # Triad 40 < 20
   - type: MeleeWeapon
-    heavyStaminaCost: 12
     wideAnimationRotation: 135
     swingLeft: true
     attackRate: .90

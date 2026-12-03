@@ -12,7 +12,6 @@
     shape:
     - 0,0,3,3
   - type: MeleeWeapon
-    heavyStaminaCost: 10 # Triad should give you 9 swings till you stamcrit instead of 6
     attackRate: 0.8
     wideAnimationRotation: -135 # Triad
     range: 2

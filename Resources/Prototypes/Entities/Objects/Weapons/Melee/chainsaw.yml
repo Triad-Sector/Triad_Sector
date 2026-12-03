@@ -14,7 +14,6 @@
     sprite: Objects/Weapons/Melee/chainsaw.rsi
     state: icon
   - type: MeleeWeapon
-    heavyStaminaCost: 2 # Mono reduced from 10 to 2 so you no longer hit stamcrit from 2 seconds of using the weapon
     autoAttack: true
     angle: 0
     wideAnimationRotation: -135

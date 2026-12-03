@@ -67,7 +67,6 @@
         Heat: 25
         Structural: 150
   - type: MeleeWeapon
-    heavyStaminaCost: 5 # Triad
     wideAnimationRotation: -135
     attackRate: 1
     damage:

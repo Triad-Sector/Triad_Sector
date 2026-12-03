@@ -159,7 +159,6 @@
         Heat: 15
         Structural: 80
   - type: MeleeWeapon
-    heavyStaminaCost: 1
     wideAnimationRotation: -135
     attackRate: 1.25
     damage:
@@ -216,7 +215,7 @@
     sprite: _Mono/Objects/Weapons/Melee/ullmansword.rsi
     size: Large
   - type: MeleeWeapon
-    heavyStaminaCost: 10 # Triad 10 < 1
+    
     wideAnimationRotation: -135
     attackRate: 1.1 # Triad 1.1 < 1.25
     damage:
