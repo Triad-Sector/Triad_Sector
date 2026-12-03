@@ -1,0 +1,9 @@
+- type: loadout
+  id: TriadEncryptionKeyMedical
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: NFNotDoc
+  price: 0 # Mono
+  storage:
+    back:
+    - EncryptionKeyMedical

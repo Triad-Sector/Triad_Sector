@@ -13,7 +13,7 @@
 # Keys
     EncryptionKeyCommon: 3
     EncryptionKeyTraffic: 3
-    EncryptionKeyMedical: 3
+#    EncryptionKeyMedical: 3 #Triad
     EncryptionKeyCargo: 3
     EncryptionKeyEngineering: 3
     EncryptionKeyScience: 3
@@ -50,7 +50,7 @@
 # Keys
     EncryptionKeyCommon: 4294967295 # Infinite
     EncryptionKeyTraffic: 4294967295 # Infinite
-    EncryptionKeyMedical: 4294967295 # Infinite
+    #EncryptionKeyMedical: 4294967295 # Infinite
     EncryptionKeyCargo: 4294967295 # Infinite
     EncryptionKeyEngineering: 4294967295 # Infinite
     EncryptionKeyScience: 4294967295 # Infinite

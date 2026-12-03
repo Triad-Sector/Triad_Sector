@@ -6,16 +6,6 @@
     - EncryptionKeyTraffic
 
 - type: loadout
-  id: ContractorEncryptionKeyMedical
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: NFNotDoc
-  price: 0 # Mono
-  storage:
-    back:
-    - EncryptionKeyMedical
-
-- type: loadout
   id: ContractorEncryptionKeyCargo
   price: 0 # Mono
   storage:
