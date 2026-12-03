@@ -18,7 +18,6 @@ public abstract partial class SharedFloatingVisualizerSystem : EntitySystem // D
         SubscribeLocalEvent<FloatingVisualsComponent, ComponentStartup>(OnComponentStartup);
         SubscribeLocalEvent<GravityChangedEvent>(OnGravityChanged);
         SubscribeLocalEvent<FloatingVisualsComponent, EntParentChangedMessage>(OnEntParentChanged);
-        SubscribeLocalEvent<FloatingVisualsComponent, WeightlessnessChangedEvent>(OnWeightlessnessChanged);
 
         SubscribeNetworkEvent<FlightEvent>(OnFlight);
     }

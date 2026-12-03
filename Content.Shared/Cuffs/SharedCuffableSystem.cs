@@ -53,6 +53,7 @@ namespace Content.Shared.Cuffs
         [Dependency] private SharedPopupSystem _popup = default!;
         [Dependency] private SharedTransformSystem _transform = default!;
         [Dependency] private UseDelaySystem _delay = default!;
+        [Dependency] private SharedFlightSystem _flight = default!;
 
         public override void Initialize()
         {

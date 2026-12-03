@@ -14,20 +14,10 @@ using Robust.Shared.Timing;
 namespace Content.Shared.Gravity
 {
     public abstract partial class SharedGravitySystem : EntitySystem
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedFlightSystem _flight = default!; // DeltaV - Harpy Flight
-
-    public static readonly ProtoId<AlertPrototype> WeightlessAlert = "Weightless";
-
-    protected EntityQuery<GravityComponent> GravityQuery;
-    private EntityQuery<GravityAffectedComponent> _weightlessQuery;
-    private EntityQuery<PhysicsComponent> _physicsQuery;
-
-    public override void Initialize()
     {
         [Dependency] protected IGameTiming Timing = default!;
         [Dependency] private AlertsSystem _alerts = default!;
+        [Dependency] private SharedFlightSystem _flight = default!; // DeltaV - Harpy Flight
 
         public static readonly ProtoId<AlertPrototype> WeightlessAlert = "Weightless";
 
@@ -48,6 +38,9 @@ namespace Content.Shared.Gravity
 
             if (TryComp<MovementIgnoreGravityComponent>(uid, out var ignoreGravityComponent))
                 return ignoreGravityComponent.Weightless;
+
+            if (_flight.IsFlying(uid)) // DeltaV - Harpy Flight
+                return true;
 
             // Triad: skip the IInventoryRelayEvent raise when no subscriber exists.
             // The raw IsWeightlessEvent has exactly three direct subscribers: InventoryComponent
@@ -74,14 +67,6 @@ namespace Content.Shared.Gravity
             RaiseLocalEvent(uid, ref ev);
             if (ev.Handled)
                 return ev.IsWeightless;
-        if (_flight.IsFlying(entity.Owner)) // DeltaV - Harpy Flight
-            return true;
-
-        // Check if something other than the grid or map is overriding our gravity
-        var ev = new IsWeightlessEvent();
-        RaiseLocalEvent(entity, ref ev);
-        if (ev.Handled)
-            return ev.IsWeightless;
 
             if (!Resolve(uid, ref xform))
                 return true;

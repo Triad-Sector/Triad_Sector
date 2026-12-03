@@ -2,7 +2,7 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Shared.Damage.Systems;
 
-public abstract partial class SharedStaminaSystem : EntitySystem
+public sealed partial class StaminaSystem
 {
     public void ToggleStaminaDrain(EntityUid target, float drainRate, bool enabled, bool modifiesSpeed, EntityUid? source = null)
     {
