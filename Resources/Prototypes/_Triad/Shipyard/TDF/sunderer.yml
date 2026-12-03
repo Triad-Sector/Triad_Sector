@@ -1,0 +1,40 @@
+# Author: CarefulLilCassie
+# Discord: CarefulLilCassie
+
+- type: vessel
+  id: Sunderer
+  parent: BaseVesselTdf
+  name: TDF Sunderer
+  description: A heavily modified derivative of the Hammerhead-class, the Sunderer is a mixed artillery-boarding platform, equipped primarily with a quartet of 255mm Bofors cannons, a quartet of 90mm Dravon autocannons, an ASM-220 torpedo launcher, 2 RAC-30 rotary autocannons, and a boarding contingent of up to 4 Enforcers, as well as space for a S2 mech to alight from the front ramp. Additionally, its AME is moved from the left side, where it would be vulnerable, to the rear cargo bay, providing it much more protection. Additionally, its thrusters are protected with spaced grilles.
+  price: 288000
+  category: Medium
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Triad/Shuttles/TDF/sunderer.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  engine:
+  - AME
+  addComponents:
+  - type: ShipSavingBlacklist
+
+- type: gameMap
+  id: Sunderer
+  mapName: 'Sunderer'
+  mapPath: /SharedMaps/_Triad/Shuttles/TDF/sunderer.yml
+  minPlayers: 0
+  stations:
+    Sunderer:
+      stationProto: StandardTriadTdfVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Sunderer TDF{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          TdfEnforcer: [ 0, 0 ]
+
+
