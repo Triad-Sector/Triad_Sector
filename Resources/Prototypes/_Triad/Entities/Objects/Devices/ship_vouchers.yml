@@ -46,7 +46,6 @@
     consoleTypes: [Security]
     companyName: TDF
     vessels:
-    - Grunder
     - Jester
     - Shepherd
 
@@ -90,6 +89,7 @@
     - Knight
     - Arbalest
     - Basilisk
+    - Sunderer
 
 - type: entity
   parent: [BaseShipDSID, BaseClass2AShipContraband]
