@@ -74,7 +74,7 @@
     supplyRampTolerance: 1000
     supplyRampRate: 1000
   - type: NFSolarPanel # Frontier: SolarPanel<NFSolarPanel (grid-based tracking)
-    maxSupply: 2000
+    maxSupply: 5000 # Triad 5000 < 2000
   - type: Sprite
     sprite: Structures/Power/Generation/solar_panel.rsi
     state: solar_panel_plasma
@@ -108,7 +108,7 @@
     supplyRampTolerance: 1000
     supplyRampRate: 1000
   - type: NFSolarPanel # Frontier: SolarPanel<NFSolarPanel (grid-based tracking)
-    maxSupply: 3000
+    maxSupply: 8500 # Triad 8500 < 3000
   - type: Sprite
     sprite: Structures/Power/Generation/solar_panel.rsi
     state: solar_panel_uranium
@@ -142,6 +142,7 @@
     supplyRampTolerance: 500
     supplyRampRate: 500
   - type: NFSolarPanel # Frontier: SolarPanel<NFSolarPanel (grid-based tracking)
+    maxSupply: 2000 # Triad 2000 < 1500
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Metallic
