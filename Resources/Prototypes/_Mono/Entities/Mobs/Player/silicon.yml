@@ -565,6 +565,9 @@
     - Medical
     - Nfsd
     - Command
+    - TDF1
+    - TDF2
+    - TDF3
   - type: ActiveRadio
     channels:
     - Common
@@ -575,6 +578,9 @@
     - Medical
     - Nfsd
     - Command
+    - TDF1
+    - TDF2
+    - TDF3
   - type: CollectiveMind
     channels:
     - Binary
