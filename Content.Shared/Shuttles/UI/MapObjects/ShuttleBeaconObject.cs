@@ -7,4 +7,5 @@ namespace Content.Shared.Shuttles.UI.MapObjects;
 public readonly record struct ShuttleBeaconObject(NetEntity Entity, NetCoordinates Coordinates, string Name) : IMapObject
 {
     public bool HideButton => false;
+    public int Priority => 0; // Triad
 }

@@ -6033,7 +6033,7 @@ entities:
     - type: Transform
       pos: 17.452066,13.392001
       parent: 1653
-- proto: ClothingHeadsetMedicalScience
+- proto: ClothingHeadsetMedicalScienceCommon
   entities:
   - uid: 1566
     components:

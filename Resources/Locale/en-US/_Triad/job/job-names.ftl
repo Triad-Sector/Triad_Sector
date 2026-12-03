@@ -5,6 +5,7 @@ job-name-tdf-patrol-team-leader = Patrol Team Leader
 job-name-tdf-medic = Combat Medic
 job-name-tdf-enforcer = Enforcer
 job-name-tdf-cadet = Cadet
+job-name-tdf-station-ai = TDF AI
 
 # Infrastructure
 job-name-plant-manager = Director of Infrastructure

@@ -1,0 +1,13 @@
+- type: entity
+  id: TDFWarriorStatue
+  parent: BaseStructure
+  name: statue of a slain tdf
+  suffix: Oni
+  description: A statue of an unknown Oni, who stood their ground protecting the innocent.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Triad/Structure/Decoration/statues.rsi
+    state: tdfwarriorstatue
+    drawdepth: Mobs
+    offset: "0.0,0.5"

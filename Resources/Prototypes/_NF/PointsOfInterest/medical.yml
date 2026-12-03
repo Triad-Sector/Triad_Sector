@@ -20,6 +20,8 @@
   - type: IFF
     color: "#00b7eb"
   - type: StationTransit
+  - type: PrioritySectorObject
+    priority: 8
 
 - type: gameMap
   id: Medical

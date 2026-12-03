@@ -170,3 +170,8 @@
   - TdfChiefEnforcerMag
   - FactionArmorPlates
   canCustomizeName: true
+
+- type: roleLoadout
+  id: JobTDFStationAi
+  nameDataset: NamesAI
+  canCustomizeName: true

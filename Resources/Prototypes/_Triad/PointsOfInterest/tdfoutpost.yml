@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: TDFOutpost
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Auric Outpost'
+  name: 'Citadel Auric'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ TriadStandard, NFAdventure, NFPirate, MonoAllAtOnce ]
@@ -14,6 +14,8 @@
     readOnly: true
   - type: SolarPoweredGrid
     doNotCull: true
+  - type: PrioritySectorObject
+    priority: 9
   - type: GridModifyChildren # Ship guns can't be unanchored
     modifyWhitelist:
       components:
@@ -25,7 +27,7 @@
 
 - type: gameMap
   id: TDFOutpost
-  mapName: 'Auric Outpost'
+  mapName: 'Citadel Auric'
   mapPath: /Maps/_Triad/POI/tdfoutpost.yml
   minPlayers: 0
   randomRotation: false
@@ -34,29 +36,30 @@
       stationProto: SecurityFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "The district's last bastion of law and safety."
+        description: "The bulwark between the district's citizens and the dark."
       components:
-        - type: StationNameSetup
-          mapNameTemplate: 'Auric Outpost'
-        - type: ExtraStationInformation
-          icon:
-            sprite: _Triad/Structure/Decoration/banner.rsi
-            state: tdf-banner
-          stationSubtext: 'triad-lobby-tdf-subtext'
-          stationDescription: 'triad-lobby-tdf-description'
-          lobbySortOrder: 2
-        - type: StationJobs
-          availableJobs:
-            TdfChiefEnforcer: [ 1, 1 ]
-            TdfLieutenant: [1, 1 ]
-            TdfPatrolTeamLeader: [ 2, 2 ]
-            TdfMedic: [ 2, 2 ]
-            TdfEnforcer: [ 5, 5 ]
-            TdfCadet: [ 5, 5 ]
-          tags:
-          - TdfChiefEnforcer
-        - type: StationDeadDropReporting
-          messageSet: Nfsd
-        - type: StationDeadDropHintExempt
-        - type: StationFaxDeadDropHintExempt
+      - type: StationNameSetup
+        mapNameTemplate: 'Citadel Auric'
+      - type: ExtraStationInformation
+        icon:
+          sprite: _Triad/Structure/Decoration/banner.rsi
+          state: tdf-banner
+        stationSubtext: 'triad-lobby-tdf-subtext'
+        stationDescription: 'triad-lobby-tdf-description'
+        lobbySortOrder: 2
+      - type: StationJobs
+        availableJobs:
+          TdfChiefEnforcer: [ 1, 1 ]
+          TdfLieutenant: [1, 1 ]
+          TdfPatrolTeamLeader: [ 2, 2 ]
+          TdfMedic: [ 2, 2 ]
+          TdfEnforcer: [ 5, 5 ]
+          TdfCadet: [ 5, 5 ]
+          TDFStationAi: [ 1, 1 ]
+        tags:
+        - TdfChiefEnforcer
+      - type: StationDeadDropReporting
+        messageSet: Nfsd
+      - type: StationDeadDropHintExempt
+      - type: StationFaxDeadDropHintExempt
 

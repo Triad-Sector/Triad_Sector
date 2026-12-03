@@ -42,6 +42,11 @@
 
 - type: quickPhrase
   parent: BaseTDFPhrase
+  id: TDFTDFAIPhrase
+  text: job-name-tdf-station-ai
+
+- type: quickPhrase
+  parent: BaseTDFPhrase
   id: TDFHighCommInternPhrase
   text: job-name-tfa-high-command-intern
 

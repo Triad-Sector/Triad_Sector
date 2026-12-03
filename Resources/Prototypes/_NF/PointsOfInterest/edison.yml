@@ -25,6 +25,8 @@
   - type: SolarPoweredGrid
     trackOnInit: true
     doNotCull: true
+  - type: PrioritySectorObject
+    priority: 5
 
 - type: gameMap
   id: Edison
