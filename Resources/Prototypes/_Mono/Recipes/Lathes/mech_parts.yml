@@ -189,5 +189,5 @@
     Plastic: 500
     Silver: 500
     Gold: 500
-    UraniumFissile: 100
+    UraniumFissile: 500 # triad- increased cost. Plutonium-alt recipe exists too.
     Diamond: 100

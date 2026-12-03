@@ -1,0 +1,15 @@
+- type: latheRecipe
+  id: PowerCageMechAlt
+  result: PowerCageMech
+  categories:
+  - MonoMechGear
+  completetime: 25
+  materials:
+    Plasteel: 500
+    Glass: 200
+    Steel: 500
+    UraniumDepleted: 100
+    Plastic: 500
+    Silver: 500
+    Plutonium: 100
+    Diamond: 50

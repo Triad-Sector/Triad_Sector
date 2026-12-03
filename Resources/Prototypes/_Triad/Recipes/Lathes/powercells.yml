@@ -1,11 +1,11 @@
 - type: latheRecipe
-  id: PowerCellAntiqueProto
-  result: PowerCellAntiqueProto
+  id: PowerCellMicroreactorAlt
+  result: PowerCellMicroreactorPrinted
   categories:
   - Parts
-  completetime: 20
+  completetime: 10
   materials:
-    Plasteel: 600
+    Steel: 500
     Glass: 400
-    Plutonium: 80
-    Gold: 400
+    Plutonium: 10
+    Gold: 50

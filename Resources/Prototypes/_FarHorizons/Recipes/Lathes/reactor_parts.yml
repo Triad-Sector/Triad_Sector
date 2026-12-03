@@ -133,6 +133,21 @@
     Steel: 500
     Diamond: 1000
 
+- type: latheRecipe #Triad, added new parts.
+  parent: BaseReactorPartRecipe
+  id: IriditeReactorControlRod
+  result: IriditeReactorControlRod
+  materials:
+    Plastitanium: 500
+    Iridite: 1000
+
+- type: latheRecipe #Triad, added new parts.
+  parent: BaseReactorPartRecipe
+  id: PlastitaniumReactorControlRod
+  result: PlastitaniumReactorControlRod
+  materials:
+    Steel: 500
+    Plastitanium: 1000
 
 # Gas Channel Rods
 # 5 Steel + 5 Material
@@ -199,6 +214,22 @@
     Steel: 500
     Diamond: 500
 
+- type: latheRecipe #Triad, added new parts.
+  parent: BaseReactorPartRecipe
+  id: IriditeReactorGasChannel
+  result: IriditeReactorGasChannel
+  materials:
+    Plastitanium: 500
+    Iridite: 500
+
+- type: latheRecipe #Triad, added new parts.
+  parent: BaseReactorPartRecipe
+  id: PlastitaniumReactorGasChannel
+  result: PlastitaniumReactorGasChannel
+  materials:
+    Steel: 500
+    Plastitanium: 500
+
 # Heat Exchanger Rods
 # 5 Steel + 7.5 Material
 - type: latheRecipe
@@ -263,3 +294,19 @@
   materials:
     Steel: 500
     Diamond: 750
+
+- type: latheRecipe #Triad, added new parts.
+  parent: BaseReactorPartRecipe
+  id: IriditeReactorHeatExchanger
+  result: IriditeReactorHeatExchanger
+  materials:
+    Plastitanium: 500
+    Iridite: 750
+
+- type: latheRecipe #Triad, added new parts.
+  parent: BaseReactorPartRecipe
+  id: PlastitaniumReactorHeatExchanger
+  result: PlastitaniumReactorHeatExchanger
+  materials:
+    Steel: 500
+    Plastitanium: 750
