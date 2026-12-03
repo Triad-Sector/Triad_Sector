@@ -65,6 +65,12 @@ public sealed partial class GrapplingGunComponent : Component
     public EntityUid? Projectile;
 
     /// <summary>
+    /// Tracks the client-side predicted projectile entity so it can be cleaned up cleanly on the client visually.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite)]
+    public EntityUid? ClientProjectile;
+
+    /// <summary>
     /// Whether or not the grappling gun is currently reeling in
     /// </summary>
     [DataField, AutoNetworkedField]

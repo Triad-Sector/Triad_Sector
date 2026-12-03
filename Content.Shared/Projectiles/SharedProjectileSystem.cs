@@ -143,6 +143,10 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             || component.ProjectileSpent || component is { Weapon: null, OnlyCollideWhenShot: true })
             return;
 
+        // Triad - the client gun prediction system handles its own predicted projectiles
+        if (_net.IsClient && HasComp<PredictedProjectileClientComponent>(uid))
+            return;
+
         ProjectileCollide((uid, component, args.OurBody), args.OtherEntity);
     }
 
@@ -181,7 +185,19 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             ? _transform.ToCoordinates(collisionCoordinates.Value)
             : Transform(projectile).Coordinates;
         var otherName = ToPrettyString(target);
-        var direction = ourBody.LinearVelocity.Normalized();
+
+        // Calculate direction for camera recoil, ensuring it's valid
+        var velocity = ourBody.LinearVelocity;
+        Vector2 direction = Vector2.Zero;
+        var velocityLength = velocity.Length();
+        if (velocityLength > 0.001f && float.IsFinite(velocity.X) && float.IsFinite(velocity.Y))
+        {
+            direction = velocity.Normalized();
+            // Double-check the normalized vector is valid
+            if (!float.IsFinite(direction.X) || !float.IsFinite(direction.Y))
+                direction = Vector2.Zero;
+        }
+
         DamageSpecifier modifiedDamage;
         if (_net.IsServer)
         {
@@ -225,15 +241,23 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             var targetName = ToPrettyString(target);
             var damageAmount = modifiedDamage.GetTotal();
             _adminLogger.Add(LogType.BulletHit,
-                HasComp<ActorComponent>(target) ? LogImpact.Extreme : LogImpact.High,
+                HasComp<ActorComponent>(target) ? LogImpact.Low : LogImpact.Medium,
                 $"Projectile {projectileName:projectile} shot by {shooterName:source} hit {targetName:target} and dealt {damageAmount:damage} damage");
         }
 
         if (!deleted)
         {
             _guns.PlayImpactSound(target, modifiedDamage, component.SoundHit, component.ForceSound, filter, projectile);
-            _sharedCameraRecoil.KickCamera(target, float.IsNaN(direction.X) ? Vector2.Zero : direction);
+            // Only apply camera kick if direction is valid (non-zero, finite)
+            if (direction != Vector2.Zero)
+            {
+                _sharedCameraRecoil.KickCamera(target, direction);
+            }
         }
+
+        // Triad - client copies stop after their first hit, the server decides penetration
+        if (_net.IsClient && IsClientSide(uid))
+            component.ProjectileSpent = true;
 
         Dirty(uid, component);
         if (!predicted && component.DeleteOnCollide && component.ProjectileSpent && (_net.IsServer || IsClientSide(uid)))

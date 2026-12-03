@@ -141,6 +141,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
             projectileBatteryAmmoProviderComponent.Shots = (int)Math.Round(projectileBatteryAmmoProviderComponent.Shots / FireCostDiff);
             projectileBatteryAmmoProviderComponent.Capacity = (int)Math.Round(projectileBatteryAmmoProviderComponent.Capacity / FireCostDiff);
 
+            //Dirty the component immediately to send state update to client
             Dirty(uid, projectileBatteryAmmoProviderComponent);
         }
         else if (TryComp(uid, out HitscanBatteryAmmoProviderComponent? hitscanBatteryAmmoProviderComponent))
