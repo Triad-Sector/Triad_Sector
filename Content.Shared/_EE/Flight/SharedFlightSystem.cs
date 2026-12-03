@@ -18,22 +18,22 @@ using Content.Shared.Stunnable;
 using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Zombies;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Network;
 
 namespace Content.Shared._EE.Flight;
 
 public abstract class SharedFlightSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedGravitySystem _gravity = default!;
-
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
+    [Dependency] private StaminaSystem _stamina = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     public override void Initialize()
     {
@@ -95,12 +95,13 @@ public abstract class SharedFlightSystem : EntitySystem
         ent.Comp.IsCurrentlyFlying = active;
         ent.Comp.TimeUntilFlap = 0f;
         _actionsSystem.SetToggled(ent.Comp.ToggleActionEntity, ent.Comp.IsCurrentlyFlying);
-        RaiseNetworkEvent(new FlightEvent(GetNetEntity(ent), ent.Comp.IsCurrentlyFlying, ent.Comp.IsAnimated));
+        if (_net.IsServer)
+            RaiseNetworkEvent(new FlightEvent(GetNetEntity(ent), ent.Comp.IsCurrentlyFlying, ent.Comp.IsAnimated));
         UpdateHands(ent, active);
-        _stamina.TryTakeStamina(ent.Owner, ent.Comp.InitialStaminaCost, visual: false);
+        if (active)
+            _stamina.TryTakeStamina(ent.Owner, ent.Comp.InitialStaminaCost);
         _stamina.ToggleStaminaDrain(ent, ent.Comp.StaminaDrainRate, active, false);
 
-        _gravity.RefreshWeightless(ent.Owner, active);
         _movementSpeed.RefreshMovementSpeedModifiers(ent);
         _movementSpeed.RefreshFrictionModifiers(ent);
         _movementSpeed.RefreshWeightlessModifiers(ent);
@@ -110,7 +111,7 @@ public abstract class SharedFlightSystem : EntitySystem
 
     private bool CanFly(EntityUid uid, FlightComponent component)
     {
-        if (TryComp<StandingStateComponent>(uid, out var standing) && _standing.IsDown((uid, standing)))
+        if (TryComp<StandingStateComponent>(uid, out var standing) && _standing.IsDown(uid, standing))
         {
             _popupSystem.PopupClient(Loc.GetString("no-flight-while-down"), uid, uid, PopupType.Small);
             return false;
@@ -157,9 +158,9 @@ public abstract class SharedFlightSystem : EntitySystem
     private void BlockHands(EntityUid uid, HandsComponent handsComponent)
     {
         var freeHands = 0;
-        foreach (var hand in _hands.EnumerateHands((uid, handsComponent)))
+        foreach (var hand in _hands.EnumerateHands(uid, handsComponent))
         {
-            if (!_hands.TryGetHeldItem((uid, handsComponent), hand, out var heldItem))
+            if (hand.HeldEntity is not { } heldItem)
             {
                 freeHands++;
                 continue;
@@ -169,7 +170,7 @@ public abstract class SharedFlightSystem : EntitySystem
             if (HasComp<UnremoveableComponent>(heldItem) && heldItem != uid)
                 continue;
 
-            if (_hands.TryDrop((uid, handsComponent), hand))
+            if (_hands.TryDrop(uid, hand, handsComp: handsComponent))
             {
                 freeHands++;
             }
@@ -264,7 +265,7 @@ public abstract class SharedFlightSystem : EntitySystem
 
     private void OnMobStateChangedEvent(EntityUid uid, FlightComponent component, MobStateChangedEvent args)
     {
-        if (!component.IsCurrentlyFlying || args.NewMobState is MobState.Critical or MobState.Dead)
+        if (!component.IsCurrentlyFlying || args.NewMobState is not (MobState.Critical or MobState.Dead))
             return;
 
         ToggleActive((args.Target, component), false);

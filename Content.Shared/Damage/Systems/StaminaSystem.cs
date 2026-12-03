@@ -29,20 +29,17 @@ namespace Content.Shared.Damage.Systems;
 
 public sealed partial class StaminaSystem : EntitySystem
 {
-    public static readonly EntProtoId StaminaLow = "StatusEffectStaminaLow";
-
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] protected readonly SharedStunSystem StunSystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!; // EE - Harpy Flight
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private SharedColorFlashEffectSystem _color = default!;
+    [Dependency] private SharedStunSystem _stunSystem = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private StatusEffectsSystem _statusEffect = default!; // goob edit
+    [Dependency] private SharedStutteringSystem _stutter = default!; // goob edit
+    [Dependency] private SharedJitteringSystem _jitter = default!; // goob edit
 
     /// <summary>
     /// How much of a buffer is there between the stun duration and when stuns can be re-applied.
@@ -257,9 +254,8 @@ public sealed partial class StaminaSystem : EntitySystem
         return true;
     }
 
-    public void TakeStaminaDamage(EntityUid uid, float value, StaminaComponent? component = null,
-        EntityUid? source = null, EntityUid? with = null, bool visual = true, SoundSpecifier? sound = null, bool ignoreResist = false,
-        bool? allowsSlowdown = true) // EE - Harpy Flight
+    // goob edit - stunmeta
+    public void TakeOvertimeStaminaDamage(EntityUid uid, float value)
     {
         // do this only on server side because otherwise shit happens
         if (value == 0)
@@ -286,17 +282,6 @@ public sealed partial class StaminaSystem : EntitySystem
         RaiseLocalEvent(uid, ref ev);
         if (ev.Cancelled)
             return;
-
-        // Allow stamina resistance to be applied.
-        if (!ignoreResist)
-        {
-            value = ev.Value;
-        }
-
-        value = UniversalStaminaDamageModifier * value;
-
-        if (allowsSlowdown == true) // EE - Harpy Flight
-            _movement.RefreshMovementSpeedModifiers(uid);
 
         // Have we already reached the point of max stamina damage?
         if (component.Critical && immediate)
@@ -383,13 +368,13 @@ public sealed partial class StaminaSystem : EntitySystem
 
             // EE - Harpy Flight
             if (comp.ActiveDrains.Count > 0)
-                foreach (var (source, (drainRate, modifiesSpeed)) in comp.ActiveDrains)
-                    TakeStaminaDamage(uid,
-                    drainRate * frameTime,
-                    comp,
-                    source: source,
-                    visual: false,
-                    allowsSlowdown: modifiesSpeed);
+            {
+                var drain = 0f;
+                foreach (var (rate, _) in comp.ActiveDrains.Values)
+                    drain += rate;
+
+                TakeStaminaDamage(uid, drain * frameTime, comp, visual: false);
+            }
             // End EE
 
             // Shouldn't need to consider paused time as we're only iterating non-paused stamina components.
@@ -406,13 +391,8 @@ public sealed partial class StaminaSystem : EntitySystem
             }
 
             comp.NextUpdate += TimeSpan.FromSeconds(1f);
-
             if (comp.ActiveDrains.Count == 0) // EE - Harpy Flight
-                TakeStaminaDamage(
-                    uid,
-                    comp.AfterCritical ? -comp.Decay * comp.AfterCritDecayMultiplier : -comp.Decay, // Recover faster after crit
-                    comp);
-
+                TakeStaminaDamage(uid, -comp.Decay, comp);
             Dirty(uid, comp);
         }
     }
