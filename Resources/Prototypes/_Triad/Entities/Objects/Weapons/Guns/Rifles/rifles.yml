@@ -140,6 +140,8 @@
   components:
   - type: Item
     sprite: _Triad/Objects/Weapons/Guns/Rifles/pike_inhands_32x.rsi
+    shape:
+    - 0,0,3,2 # A bit larger than other ARs
   - type: Sprite
     sprite: _Triad/Objects/Weapons/Guns/Rifles/pike.rsi
     layers:
