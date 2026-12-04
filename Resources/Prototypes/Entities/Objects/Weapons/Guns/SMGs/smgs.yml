@@ -79,7 +79,7 @@
 
 - type: entity
   name: MA PDW-58 Atreides (5.7x28mm)
-  parent: [ BaseItem3x2, BaseWeaponSubMachineGun ] # Triad: Resized to be 3x2 because its a short PDW.
+  parent: BaseWeaponSubMachineGun
   id: WeaponSubMachineGunAtreides
   description: Midnight Arms Co. Streamlined SMG that's commonly found use among uprisings and criminals. Uses 5.7x28mm ammo.
   components:

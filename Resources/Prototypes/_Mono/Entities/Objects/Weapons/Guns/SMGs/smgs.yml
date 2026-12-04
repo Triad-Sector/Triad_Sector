@@ -422,7 +422,7 @@
 
 - type: entity
   name: RS-2 Malandro (4.6x30mm)
-  parent: [ BaseItem3x2, BaseWeaponSubMachineGun ] # Triad: Resized to be 3x2 since its a short PDW.
+  parent: BaseItem3x2, BaseWeaponSubMachineGun
   id: WeaponSubMachineGunMalandro
   description: A rugged, run down SMG chambered in 4.6x30mm designed for short range shootouts, featuring a 10 round burst at the cost of accuracy.
   components:

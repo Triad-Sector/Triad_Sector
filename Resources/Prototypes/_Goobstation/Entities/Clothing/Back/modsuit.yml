@@ -27,6 +27,7 @@
   - type: Storage
     grid:
     - 0,0,6,3
+  # End Triad
     maxItemSize: Huge
   - type: ContainerContainer
     containers:

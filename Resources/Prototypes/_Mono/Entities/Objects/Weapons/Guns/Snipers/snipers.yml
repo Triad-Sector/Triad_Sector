@@ -87,7 +87,7 @@
     - state: base
       map: ["enum.GunVisualLayers.Base"]
   - type: Item # Mono
-    size: Huge
+    #size: Huge Triad: Made this large to match other rifles and actually fit in backpacks.
     sprite: _Mono/Objects/Weapons/Guns/Snipers/lee_enfield_inhands_32x.rsi
   - type: Clothing
     sprite: _Mono/Objects/Weapons/Guns/Snipers/lee_enfield_inhands_32x.rsi
