@@ -60,6 +60,14 @@
     {
       "name": "up-equipped-HELMET-vulpkanin",
       "directions": 4
+    },
+    {
+      "name": "up-equipped-HELMET-hydrakin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-hydrakin",
+      "directions": 4
     }
   ]
 }
