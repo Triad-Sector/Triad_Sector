@@ -78,6 +78,9 @@
   parent: BaseCarrierComputer
   name: windreign shipyard console
   components:
+  - type: ShipRepairable
+    repairTime: 20
+    repairCost: 150
   - type: ShipyardListing
     shuttles:
     - Antlion
