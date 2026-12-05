@@ -1,4 +1,5 @@
 using Content.Shared._NF.Clothing.Components; // Triad
+using Content.Shared._EE.Flight; // DeltaV - Harpy Flight
 using Content.Shared.Alert;
 using Content.Shared.Clothing; // Triad
 using Content.Shared.Inventory;
@@ -16,6 +17,7 @@ namespace Content.Shared.Gravity
     {
         [Dependency] protected IGameTiming Timing = default!;
         [Dependency] private AlertsSystem _alerts = default!;
+        [Dependency] private SharedFlightSystem _flight = default!; // DeltaV - Harpy Flight
 
         public static readonly ProtoId<AlertPrototype> WeightlessAlert = "Weightless";
 
@@ -36,6 +38,9 @@ namespace Content.Shared.Gravity
 
             if (TryComp<MovementIgnoreGravityComponent>(uid, out var ignoreGravityComponent))
                 return ignoreGravityComponent.Weightless;
+
+            if (_flight.IsFlying(uid)) // DeltaV - Harpy Flight
+                return true;
 
             // Triad: skip the IInventoryRelayEvent raise when no subscriber exists.
             // The raw IsWeightlessEvent has exactly three direct subscribers: InventoryComponent

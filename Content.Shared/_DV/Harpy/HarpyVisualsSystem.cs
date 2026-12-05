@@ -25,8 +25,8 @@ public sealed partial class HarpyVisualsSystem : EntitySystem
     {
         if (args.Slot == "outerClothing" && HasComp<HarpyHideWingsComponent>(args.Equipment)) // Frontier: Swap tag to comp
         {
-            _humanoidSystem.SetLayerVisibility(uid, HumanoidVisualLayers.RArmExtension, false); // Frontier: RArm<RArmExtension
-            _humanoidSystem.SetLayerVisibility(uid, HumanoidVisualLayers.Tail, false);
+            _humanoidSystem.SetLayerVisibility(uid, HumanoidVisualLayers.RArmExtension, true); // Frontier: RArm<RArmExtension
+            _humanoidSystem.SetLayerVisibility(uid, HumanoidVisualLayers.Tail, true);
         }
     }
 
