@@ -18,6 +18,10 @@
     containers:
       ballistic-ammo: !type:Container
         ents: []
+  # Triad: Made pistol magazines (and speedloaders) 1x1
+  - type: Item
+    size: Tiny
+  # End Triad
 
 - type: entity
   id: SpeedLoader45_magnumFMJ

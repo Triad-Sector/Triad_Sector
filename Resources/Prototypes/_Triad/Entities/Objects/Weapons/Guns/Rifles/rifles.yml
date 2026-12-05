@@ -59,12 +59,11 @@
 
 - type: entity
   parent: [WeaponRifleLecter, BaseFactionGearTDFT0, BaseShipContrabandPermittableTdf]
-  id: WeaponRifleVigil
+  id: WeaponRifleVigil # Todo: Unparent from Lecter and change Lecter back to being a 5.56 assault rifle.
   name: TDF MT-7 Vigil (6.8x52mm Caseless)
   description: The modern Triad Armaments battle rifle, made from modernizing older CDF schematics. Used as the standard rifle in the Triad Defense Force. Accurate, easy to use, and firing the 6.8x52mm STANAG round.
   components:
   - type: Item
-    size: Huge
     sprite: _Triad/Objects/Weapons/Guns/Rifles/vigil_inhands_32x.rsi
   - type: Sprite
     sprite: _Triad/Objects/Weapons/Guns/Rifles/vigil.rsi
@@ -140,8 +139,9 @@
   description: Holk & Zis Dynamic's notoriously heavy burst rifle, featuring a scope and laser to assist in aiming.  A massively overbuilt rifle that was one of HZD's first offerings upon arriving in the sector, commonly seen in the hands of the hands of HZD guards who vigorously complain about its weight.
   components:
   - type: Item
-    size: Huge
     sprite: _Triad/Objects/Weapons/Guns/Rifles/pike_inhands_32x.rsi
+    shape:
+    - 0,0,3,2 # A bit larger than other ARs
   - type: Sprite
     sprite: _Triad/Objects/Weapons/Guns/Rifles/pike.rsi
     layers:

@@ -1,6 +1,6 @@
 - type: entity
   name: VFD MR-8C DMR (8x65mm SKR)
-  parent: [BaseWeaponRifle, BaseGunWieldable, BaseFactionGearSDT2]
+  parent: [BaseItem6x2, BaseWeaponRifle, BaseGunWieldable, BaseFactionGearSDT2] # Triad: Changed to be a 6x2 weapon due to being a DMR.
   id: WeaponRifleMR8C
   description: The DMR variant of the MR-8 series, firing with incredible accuracy. Chambered in 8x65mm SKR. A label on the side reads "FOR MILITARY USE ONLY". Commonly seen in the hands of Solarian Directive PMCs.
   components:
@@ -72,7 +72,7 @@
 
 - type: entity
   name: RMT AK-502 (7.62x39mm)
-  parent: BaseWeaponRifle
+  parent: [ BaseItem4x2, BaseWeaponRifle ] # Triad: Changed to be a 4x2 item due to being a bullpup AR.
   id: WeaponRifleAK502
   description: A combat rifle produced by Reznichenko Military Technologies, an arms contractor. Uses 7.62x39mm ammo.
   components:
@@ -134,7 +134,7 @@
 
 - type: entity
   name: VFD XLR-556 ICWS (5.56x45mm)
-  parent: [BaseWeaponRifle, BaseGunWieldable, BaseFactionGearSDT2]
+  parent: [BaseWeaponRifle, BaseGunWieldable, BaseFactionGearSDT2] # Triad: Not placed in the 4x2 bullpup AR size due to it being more of a bulky light support weapon than an assault rifle.
   id: WeaponRifleXlr556
   description: A proposed next-gen "rifle" for FSR standard infantry, currently field tested by solarian PMC groups such as Blue Diamond Military Contracting. Chambered in 5.56x45mm rifle rounds, its RPM is incredible - but with great firerate comes great fire control...
   components:
@@ -259,8 +259,10 @@
   id: WeaponRiflePrometheus
   description: The Herstal Weapon Manufacture "Prometheus" Light combat rifle (Fusil de Combat Léger) in 556x45mm. Made to be mass producable for fight against xenos. Its firerate is decent with burst being superior and accuracy poor.
   components:
-  - type: Item # Mono
-    size: Huge
+  # Triad: Made Prometheus 5x2 to match other ARs.
+  #- type: Item # Mono
+  #  size: Huge
+  # End Triad
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Rifles/prometheus.rsi # Mono
     layers:
@@ -326,7 +328,7 @@
 
 - type: entity
   name: SKR-WS MLA-34 smartgun (.160 smart) # TODO - make like 5.56 level smartgun ammo for these
-  parent: [BaseWeaponRifle, BaseGunWieldable]
+  parent: [ BaseItem4x2, BaseWeaponRifle, BaseGunWieldable] # Triad: Reparented to be a 4x2 item due to it being a short-barreled carbine.
   id: WeaponRifleMla34
   description: A limited-production special smartgun made as a self-defense weapon for untrained ship crew.
   components:

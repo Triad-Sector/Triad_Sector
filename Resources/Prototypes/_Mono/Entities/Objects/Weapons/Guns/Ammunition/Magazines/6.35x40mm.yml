@@ -67,7 +67,10 @@
     proto: Cartridge635x40mmCaseless
     capacity: 10
   - type: Item
-    size: Small
+    # Triad: Changed pistol magazines to 1x1.
+    #size: Small
+    size: Tiny
+    # End Triad
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/6.35x40mm_caseless/6.35x40mm_caseless_pistol_mag.rsi
     layers:

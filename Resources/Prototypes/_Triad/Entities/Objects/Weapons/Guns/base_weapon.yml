@@ -1,0 +1,40 @@
+# Use one size shorter than the comments below if the weapon is:
+# - A bullpup (for balance reasons, SMGs are generally exempt from this)
+# - Uses a folding stock via foldableComponent
+# - Uses self-propelled munitions, like a smartgun.
+
+- type: entity # For shortened weapons, like stockless SMGs.
+  id: BaseItem3x2
+  abstract: true
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,2,1 # 3x2
+
+- type: entity # For SMGs and energy carbines.
+  id: BaseItem4x2
+  abstract: true
+  components:
+  - type: Item
+    size: Large # This is the standard dimensions of a Large item, but if the parent changes it to a default shape like 5x2, we need this item to change it back.
+    shape:
+    - 0,0,3,1 # 4x2
+
+- type: entity # For intermediate rifles and most shotguns, and energy rifles.
+  id: BaseItem5x2
+  abstract: true
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,4,1 # 5x2
+
+- type: entity # For full-power rifles and DMRs, as well as energy snipers.
+  id: BaseItem6x2
+  abstract: true
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,5,1 # 6x2

@@ -225,13 +225,20 @@
     sprite: Clothing/Back/Backpacks/ertleader.rsi
   - type: Storage
     grid:
-    - 0,0,10,3
+  # Triad Start
+    - 0,0,2,3
+    - 4,0,9,3
+    - 11,0,13,3
   - type: ExplosionResistance # Goobstation
     damageCoefficient: 0.1
   # Triad Start
   - type: Tag
     tags:
     - AdvancedTacticalBackpack
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9 # -10% speed
+  - type: HeldSpeedModifier
   # Triad End
 
 - type: entity
@@ -301,9 +308,11 @@
     sprite: Clothing/Back/Backpacks/syndicate.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.25 # 0.1->0.25 - Mono
-  - type: Storage # Extra space - Mono
-    grid:
-    - 0,0,7,3
+  # Triad: Removing extra space since it already has extra explosion resist
+  #- type: Storage # Extra space - Mono
+  #  grid:
+  #  - 0,0,7,3
+  # End Triad
 
 #Special
 - type: entity

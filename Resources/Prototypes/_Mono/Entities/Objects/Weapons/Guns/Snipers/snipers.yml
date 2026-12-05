@@ -1,7 +1,7 @@
 - type: entity
   id: WeaponRifleAK410
   name: RMT AK-410 (7.62x54mmR)
-  parent: BaseWeaponRifle
+  parent: [ BaseItem5x2, BaseWeaponRifle ] # Triad: Resized to be a 5x2 item since its a bullpup DMR.
   description: "Bullpup DMR feeding from 762x54mmR magazines, developed to modernize RMT long-range weapons."
   components:
   - type: Sprite
@@ -12,7 +12,7 @@
     - state: base
       map: ["enum.GunVisualLayers.Base"]
   - type: Item # Mono
-    size: Huge
+    #size: Huge Triad: Made this large instead to match other rifles.
     sprite: _Mono/Objects/Weapons/Guns/Snipers/ak410_inhands_32x.rsi
   - type: Clothing
     sprite: _Mono/Objects/Weapons/Guns/Snipers/ak410_inhands_32x.rsi
@@ -76,7 +76,7 @@
 - type: entity
   id: WeaponRifleLeeEnfield
   name: MI Lee Enfield Mk 98 (7.62x51mm)
-  parent: BaseWeaponRifle
+  parent: [ BaseItem6x2, BaseWeaponRifle ] # Triad: Resized to be 6x2 since its a sniper rifle (or spesifically, its a full-power rifle, but thats still the same size class as a BR at 6x2)
   description: "Reliable 762x51mm sniper rifle, designed and produced by Militia Ironworks to fit modern standards sniper rifle."
   components:
   - type: Sprite
@@ -87,7 +87,7 @@
     - state: base
       map: ["enum.GunVisualLayers.Base"]
   - type: Item # Mono
-    size: Huge
+    #size: Huge Triad: Made this large to match other rifles and actually fit in backpacks.
     sprite: _Mono/Objects/Weapons/Guns/Snipers/lee_enfield_inhands_32x.rsi
   - type: Clothing
     sprite: _Mono/Objects/Weapons/Guns/Snipers/lee_enfield_inhands_32x.rsi

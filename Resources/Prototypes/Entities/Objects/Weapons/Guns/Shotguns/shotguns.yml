@@ -246,6 +246,7 @@
     sprite: _DV/Objects/Weapons/Guns/Shotguns/sawn.rsi # Delta-V: add _DV prefix
   - type: Item
     size: Small
+    storedRotation: 90 # Triad: Fixed stored rotation making it appear sideways.
     sprite: _DV/Objects/Weapons/Guns/Shotguns/sawn.rsi # Delta-V: add _DV prefix, sawn_inhands_64x<sawn
   - type: Gun
     fireRate: 3.5

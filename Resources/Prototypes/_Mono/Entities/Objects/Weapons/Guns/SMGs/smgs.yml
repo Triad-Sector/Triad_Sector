@@ -54,7 +54,7 @@
 
 - type: entity
   name: RMT AK-220 (9x19mm)
-  parent: [BaseWeaponSubMachineGun, BaseGunWieldable]
+  parent: [BaseItem3x2, BaseWeaponSubMachineGun, BaseGunWieldable] # Triad: Resized to 3x2 since its a bullpup SMG.
   id: WeaponSubMachineGunAK220
   description: A mass produced 9x19mm bullpup SMG. The design originates from Reznichenko Military Technologies, but various Sol and Tau manufacturers produce it via licenses or suspiciously similar "original" designs.
   components:
@@ -372,7 +372,7 @@
 #old drozd sprite SMG
 - type: entity
   name: HWM Firestarter (.45 ACP)
-  parent: [BaseWeaponSubMachineGun, BaseGunWieldable]
+  parent: [BaseItem3x2, BaseWeaponSubMachineGun, BaseGunWieldable] # Triad: Resized to 3x2 since its a bullpup SMG.
   id: WeaponSubMachineGunFirestarter
   description: An excellent fully automatic SMG. Uses .45 ACP ammo.
   components:

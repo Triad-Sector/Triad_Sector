@@ -22,9 +22,11 @@
     grid:
     - 0,0,6,3
   - type: Item
-    size: Huge
+    # Triad: Changed all backpacks to be ginormous 4x4.
+    size: Ginormous
     shape:
-    - 0,0,6,3
+    - 0,0,3,3
+    # End Triad
 
 - type: entity
   parent: [ ClothingBackpackDuffel, NFBackpackHiddenStash ]
@@ -36,9 +38,11 @@
     grid:
     - 0,0,7,4
   - type: Item
-    size: Huge
+    # Triad: Changed all backpacks to be ginormous 4x4.
+    size: Ginormous
     shape:
-    - 0,0,7,5
+    - 0,0,3,3
+    # End Triad
 
 - type: entity
   abstract: true

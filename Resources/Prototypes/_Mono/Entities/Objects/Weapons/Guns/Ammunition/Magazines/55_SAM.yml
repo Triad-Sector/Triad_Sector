@@ -29,6 +29,10 @@
     steps: 5
     zeroVisible: false
   - type: Appearance
+  # Triad: Changed pistol magazines to 1x1.
+  - type: Item
+    size: Tiny
+  # End Triad
 
 - type: entity
   id: Magazine55_SAMPistolHighCapacity

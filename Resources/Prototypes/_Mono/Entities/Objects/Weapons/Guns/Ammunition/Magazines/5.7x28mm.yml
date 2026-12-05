@@ -14,7 +14,10 @@
         - Cartridge57x28mmFMJ
     capacity: 17
   - type: Item
-    size: Small
+    # Triad: Changed pistol magazines to 1x1.
+    #size: Small
+    size: Tiny
+    # End Triad
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container

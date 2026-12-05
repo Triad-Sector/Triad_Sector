@@ -7,7 +7,11 @@
   components:
   - type: Sprite
   - type: Item
-    size: Huge
+    # Triad: Resized weapons to make more sense. 5x2 is the base rifle size, and is adjusted as needed by parents.
+    size: Large
+    shape:
+    - 0,0,4,1 # 5x2
+    # End Triad
   - type: Clothing
     sprite: Objects/Weapons/Guns/Rifles/ak.rsi
     quickEquip: false
@@ -128,12 +132,12 @@
 
 - type: entity
   name: TCA M-6 Lecter (6.8x52mm Caseless)
-  parent: BaseWeaponRifle
+  parent: [ BaseItem6x2, BaseWeaponRifle ] # Triad: Made it a 6x2 item since it's a Battle Rifle.
   id: WeaponRifleLecter
   description: The result of a project to make a new standard battle rifle for the branches of the FSR military. Commonly seen in the hands of Solarian Directive PMCs. Accurate, easy to use, and firing the 6.8x52mm STANAG round. # Triad: Added battle rifle to description.
   components:
   - type: Item # Mono
-    size: Huge
+    #size: Huge Triad: removed this as it makes it unable to store in most backpacks.
     sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter_inhands_32x.rsi
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter.rsi # Mono
