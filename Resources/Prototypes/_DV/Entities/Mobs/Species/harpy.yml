@@ -160,9 +160,9 @@
   - type: MovementSpeedModifier
     #    baseWalkSpeed: 2.5 # Frontier
     #    baseSprintSpeed: 5.0 # Frontier
-    weightlessAcceleration: 2.5
+    WeightlessAcceleration: 2.5
   - type: Inventory
-    speciesId: harpy
+    speciesId: hydrakin
     displacements:
       jumpsuit:
         sizeMaps:

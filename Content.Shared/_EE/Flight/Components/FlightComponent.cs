@@ -27,7 +27,7 @@ public sealed partial class FlightComponent : Component
     ///     Stamina drain per second when flying
     /// </summary>
     [DataField, AutoNetworkedField]
-    public float StaminaDrainRate = 10.0f;
+    public float StaminaDrainRate = 5.0f;
 
     /// <summary>
     ///     DeltaV - Stamina cost when taking off.
@@ -39,13 +39,13 @@ public sealed partial class FlightComponent : Component
     ///     DoAfter delay until the user becomes weightless.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public float ActivationDelay = 0.5f;
+    public float ActivationDelay = 0.25f;
 
     /// <summary>
     ///     Speed modifier while in flight
     /// </summary>
     [DataField, AutoNetworkedField]
-    public float SpeedModifier = 2.0f;
+    public float SpeedModifier = 2.0;
 
     /// <summary>
     ///     DeltaV - Friction modifier while in flight. Should be less than one so 

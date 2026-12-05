@@ -10,7 +10,9 @@ using Content.Shared._EE.Flight.Events;
 using Content.Shared.Standing;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Cuffs.Components;
+using Content.Shared.Damage; // Triad
 using Content.Shared.Damage.Components;
+using Content.Shared.FixedPoint; // Triad
 using Content.Shared.DoAfter;
 using Content.Shared.Mobs;
 using Content.Shared.Popups;
@@ -53,6 +55,7 @@ public abstract class SharedFlightSystem : EntitySystem
         SubscribeLocalEvent<FlightComponent, StunnedEvent>(OnStunned);
         SubscribeLocalEvent<FlightComponent, SleepStateChangedEvent>(OnSleep);
         SubscribeLocalEvent<FlightComponent, StepTriggerAttemptEvent>(OnStepTriggerAttempt);
+        SubscribeLocalEvent<FlightComponent, DamageModifyEvent>(OnDamageModify); // Triad
     }
 
     public override void Update(float frameTime)
@@ -97,7 +100,6 @@ public abstract class SharedFlightSystem : EntitySystem
         _actionsSystem.SetToggled(ent.Comp.ToggleActionEntity, ent.Comp.IsCurrentlyFlying);
         if (_net.IsServer)
             RaiseNetworkEvent(new FlightEvent(GetNetEntity(ent), ent.Comp.IsCurrentlyFlying, ent.Comp.IsAnimated));
-        UpdateHands(ent, active);
         if (active)
             _stamina.TryTakeStamina(ent.Owner, ent.Comp.InitialStaminaCost);
         _stamina.ToggleStaminaDrain(ent, ent.Comp.StaminaDrainRate, active, false);
@@ -142,47 +144,6 @@ public abstract class SharedFlightSystem : EntitySystem
 
         // All preflight checks complete, ready for take-off!
         return true;
-    }
-
-    private void UpdateHands(EntityUid uid, bool flying)
-    {
-        if (!TryComp<HandsComponent>(uid, out var handsComponent))
-            return;
-
-        if (flying)
-            BlockHands(uid, handsComponent);
-        else
-            FreeHands(uid);
-    }
-
-    private void BlockHands(EntityUid uid, HandsComponent handsComponent)
-    {
-        var freeHands = 0;
-        foreach (var hand in _hands.EnumerateHands(uid, handsComponent))
-        {
-            if (hand.HeldEntity is not { } heldItem)
-            {
-                freeHands++;
-                continue;
-            }
-
-            // Is this entity removable? (they might have handcuffs on)
-            if (HasComp<UnremoveableComponent>(heldItem) && heldItem != uid)
-                continue;
-
-            if (_hands.TryDrop(uid, hand, handsComp: handsComponent))
-            {
-                freeHands++;
-            }
-
-            if (freeHands == 2)
-                break;
-        }
-        if (_virtualItem.TrySpawnVirtualItemInHand(uid, uid, out var virtItem1))
-            EnsureComp<UnremoveableComponent>(virtItem1.Value);
-
-        if (_virtualItem.TrySpawnVirtualItemInHand(uid, uid, out var virtItem2))
-            EnsureComp<UnremoveableComponent>(virtItem2.Value);
     }
 
     private void FreeHands(EntityUid uid)
@@ -242,8 +203,8 @@ public abstract class SharedFlightSystem : EntitySystem
             new FlightDoAfterEvent(), uid, target: uid)
             {
                 BlockDuplicate = true,
-                BreakOnMove = true,
-                BreakOnDamage = true,
+                BreakOnMove = false,
+                BreakOnDamage = false,
                 NeedHand = true
             };
 
