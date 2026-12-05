@@ -1,3 +1,5 @@
+using Content.Server._Eclipse.NPC; // Eclipse
+using Content.Server.NPC.HTN; // Eclipse
 using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -78,6 +80,8 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
     private EntityQuery<FixturesComponent> _fixturesQuery;
     private EntityQuery<MovementSpeedModifierComponent> _modifierQuery;
     private EntityQuery<NpcFactionMemberComponent> _factionQuery;
+    private EntityQuery<NPCSpacingComponent> _spacingQuery; // Eclipse
+    private EntityQuery<HTNComponent> _htnQuery; // Eclipse
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<TransformComponent> _xformQuery;
 
@@ -109,6 +113,8 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
         _fixturesQuery = GetEntityQuery<FixturesComponent>();
         _modifierQuery = GetEntityQuery<MovementSpeedModifierComponent>();
         _factionQuery = GetEntityQuery<NpcFactionMemberComponent>();
+        _spacingQuery = GetEntityQuery<NPCSpacingComponent>(); // Eclipse
+        _htnQuery = GetEntityQuery<HTNComponent>(); // Eclipse
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _xformQuery = GetEntityQuery<TransformComponent>();
 

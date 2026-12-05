@@ -1,6 +1,9 @@
 using System.Numerics;
 using Content.Server.Destructible; // Mono
 using Content.Server.NPC.Components;
+using Content.Server._Eclipse.NPC.Abilities; // Eclipse
+using Content.Server._Eclipse.NPC.Accuracy; // Eclipse
+using Content.Shared._Eclipse.NPC; // Eclipse
 using Content.Shared._Goobstation.Weapons.SmartGun;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage.Components;
@@ -22,6 +25,9 @@ public sealed partial class NPCCombatSystem
     [Dependency] private RotateToFaceSystem _rotate = default!;
     [Dependency] private SharedLaserPointerSystem _pointer = default!; // Goobstation
     [Dependency] private DestructibleSystem _destructible = default!;
+    [Dependency] private FactionIFFSystem _iff = default!; // Eclipse
+    [Dependency] private NPCAbilitySystem _abilities = default!; // Eclipse
+    [Dependency] private NPCAccuracySystem _accuracy = default!; // Eclipse
 
     private EntityQuery<CombatModeComponent> _combatQuery;
     private EntityQuery<NPCSteeringComponent> _steeringQuery;
@@ -174,6 +180,8 @@ public sealed partial class NPCCombatSystem
                     steering.ForceMove = true;
                 }
 
+                _accuracy.ResetSettle(uid); // Eclipse
+
                 UpdatePointerLine(gunUid, targetPos, worldPos, comp.Target); // Goobstation
                 continue;
             }
@@ -185,20 +193,29 @@ public sealed partial class NPCCombatSystem
 
             comp.ShootAccumulator += frameTime;
 
-            if (comp.ShootAccumulator < comp.ShootDelay)
+            // Eclipse: NPC reaction time
+            // if (comp.ShootAccumulator < comp.ShootDelay)
+            if (comp.ShootAccumulator < _accuracy.GetReactionTime(uid, comp.ShootDelay))
+            // End Eclipse
             {
                 UpdatePointerLine(gunUid, targetPos, worldPos, comp.Target); // Goobstation
                 continue;
             }
 
             var mapVelocity = targetBody.LinearVelocity;
-            var targetSpot = targetPos + mapVelocity * distance / ShootSpeed;
+            // Eclipse: NPC lead accuracy
+            // var targetSpot = targetPos + mapVelocity * distance / ShootSpeed;
+            var targetSpot = targetPos + mapVelocity * (distance / ShootSpeed * _accuracy.GetLeadAccuracy(uid));
+            // End Eclipse
 
             // If we have a max rotation speed then do that.
             var goalRotation = (targetSpot - worldPos).ToWorldAngle();
             var rotationSpeed = comp.RotationSpeed;
 
-            if (!_rotate.TryRotateTo(uid, goalRotation, frameTime, comp.AccuracyThreshold, rotationSpeed?.Theta ?? double.MaxValue, xform))
+            // Eclipse: NPC facing tolerance
+            // if (!_rotate.TryRotateTo(uid, goalRotation, frameTime, comp.AccuracyThreshold, rotationSpeed?.Theta ?? double.MaxValue, xform))
+            if (!_rotate.TryRotateTo(uid, goalRotation, frameTime, _accuracy.GetFacingTolerance(uid, comp.AccuracyThreshold), rotationSpeed?.Theta ?? double.MaxValue, xform))
+            // End Eclipse
             {
                 UpdatePointerLine(gunUid, targetPos, worldPos, comp.Target); // Goobstation
                 continue;
@@ -233,10 +250,24 @@ public sealed partial class NPCCombatSystem
 
             UpdatePointerLine(gunUid, targetPos, worldPos, comp.Target); // Goobstation
 
+            // Eclipse: Hold fire while throwing a grenade
+            if (_abilities.IsWindingUp(uid))
+                continue;
+            // End Eclipse
+
             if (gun.NextFire > _timing.CurTime)
             {
                 return;
             }
+
+            // Eclipse: NPC aim error
+            if (_accuracy.TryApplyShotError(uid, comp.Target, xform.MapID, worldPos, targetPos, distance, ref targetSpot))
+            {
+                targetCordinates = _mapSystem.TryFindGridAt(xform.MapID, targetSpot, out var shotGridUid, out var shotGrid)
+                    ? new EntityCoordinates(shotGridUid, _mapSystem.WorldToLocal(shotGridUid, shotGrid, targetSpot))
+                    : new EntityCoordinates(xform.MapUid!.Value, targetSpot);
+            }
+            // End Eclipse
 
             _gun.SetTarget(gun, comp.Target); // Frontier - This ensures that the bullet won't fly over the target if it's downed
             _gun.AttemptShoot(uid, gunUid, gun, targetCordinates);
@@ -280,9 +311,17 @@ public sealed partial class NPCCombatSystem
         var destroyAccum = 0f;
         var firerate = gun.Comp.FireRateModified;
         var threshold = shotsThreshold;
+        // Eclipse: Faction IFF
+        var hasIff = _iff.TryGetIFFShooter(source, out var iffShooter);
+        // End Eclipse
         // For consistency with NPC steering.                                                  // Mono
         return _interaction.InRangeUnobstructed(source, target, distance + 0.1f, obstructedMask,
             predicate: (EntityUid uid) => {
+                // Eclipse: Allies don't block the shot
+                if (hasIff && _iff.IsFriendlyTo(iffShooter, uid))
+                    return true;
+                // End Eclipse
+
                 if (_physicsQuery.TryGetComponent(uid, out var physics)
                     && (physics.CollisionLayer & (int)bulletMask) == 0
                 ) // this will collide with the bullet

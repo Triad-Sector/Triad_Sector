@@ -47,6 +47,12 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
+  # Eclipse: Faction IFF, spacing and accuracy
+  - type: FactionIFF
+  - type: NPCSpacing
+  - type: NPCAccuracy
+    preset: Trained
+  # End Eclipse
 
 # Variations
 ## Tier 1
@@ -95,6 +101,22 @@
     availableModes:
     - FullAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  # Eclipse: Throwing frag grenade
+  - type: NPCAbilities
+    abilities:
+    - id: Frag
+      minRange: 5
+      maxRange: 9
+      initialCooldown: 2
+      cooldown: 15
+      avoidAlliesRadius: 3
+      windup: 0.8
+      say: eclipse-npc-ability-frag-out
+      effect: !type:ThrowEntityEffect
+        proto: ExGrenade
+        prime: true
+        inaccuracy: 1
+  # End Eclipse
 
 - type: entity
   name: mercenary soldier
@@ -119,6 +141,21 @@
     availableModes:
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
+  # Eclipse: Throwing smoke grenade
+  - type: NPCAbilities
+    abilities:
+    - id: Smoke
+      minRange: 3
+      maxRange: 8
+      initialCooldown: 2
+      cooldown: 15
+      windup: 0.8
+      say: eclipse-npc-ability-smoke
+      effect: !type:ThrowEntityEffect
+        proto: SmokeGrenade
+        prime: true
+        inaccuracy: 1
+  # End Eclipse
 
 ## Tier 2
 - type: entity
@@ -196,6 +233,22 @@
     availableModes:
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+  # Eclipse: Throwing flashbang
+  - type: NPCAbilities
+    abilities:
+    - id: Flashbang
+      minRange: 7
+      maxRange: 10
+      initialCooldown: 2
+      cooldown: 15
+      avoidAlliesRadius: 7
+      windup: 0.8
+      say: eclipse-npc-ability-flashbang
+      effect: !type:ThrowEntityEffect
+        proto: GrenadeFlashBang
+        prime: true
+        inaccuracy: 1
+  # End Eclipse
 
 ## Tier 3
 - type: entity

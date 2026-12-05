@@ -56,6 +56,20 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
+  # Eclipse: Throwing rocks
+  - type: NPCAbilities
+    abilities:
+    - id: Rock
+      minRange: 3
+      maxRange: 7
+      initialCooldown: 2
+      cooldown: 8
+      windup: 0.4
+      effect: !type:ThrowEntityEffect
+        proto: DesertStone
+        inaccuracy: 1
+        despawnAfter: 15
+  # End Eclipse
 
 # Humans
 ## Tier 1
@@ -94,6 +108,28 @@
     availableModes:
     - FullAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  # Eclipse: Knife stab at close range, throwing rocks
+  - type: NPCAbilities
+    abilities:
+    - id: Knife
+      minRange: 0
+      maxRange: 1.5
+      initialCooldown: 0
+      cooldown: 2
+      effect: !type:MeleeWithItemEffect
+        item: CombatKnife
+        activate: false
+    - id: Rock
+      minRange: 3
+      maxRange: 7
+      initialCooldown: 2
+      cooldown: 8
+      windup: 0.4
+      effect: !type:ThrowEntityEffect
+        proto: DesertStone
+        inaccuracy: 1
+        despawnAfter: 15
+  # End Eclipse
 
 ## Tier 2
 - type: entity
@@ -136,6 +172,28 @@
     availableModes:
     - FullAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  # Eclipse: Knife stab at close range, throwing rocks
+  - type: NPCAbilities
+    abilities:
+    - id: Knife
+      minRange: 0
+      maxRange: 1.5
+      initialCooldown: 0
+      cooldown: 2
+      effect: !type:MeleeWithItemEffect
+        item: CombatKnife
+        activate: false
+    - id: Rock
+      minRange: 3
+      maxRange: 7
+      initialCooldown: 2
+      cooldown: 8
+      windup: 0.4
+      effect: !type:ThrowEntityEffect
+        proto: DesertStone
+        inaccuracy: 1
+        despawnAfter: 15
+  # End Eclipse
 
 ## Tier 3
 - type: entity
@@ -182,6 +240,28 @@
     availableModes:
     - FullAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/smg.ogg
+  # Eclipse: Knife stab at close range, throwing rocks
+  - type: NPCAbilities
+    abilities:
+    - id: Knife
+      minRange: 0
+      maxRange: 1.5
+      initialCooldown: 0
+      cooldown: 2
+      effect: !type:MeleeWithItemEffect
+        item: CombatKnife
+        activate: false
+    - id: Rock
+      minRange: 3
+      maxRange: 7
+      initialCooldown: 2
+      cooldown: 8
+      windup: 0.4
+      effect: !type:ThrowEntityEffect
+        proto: DesertStone
+        inaccuracy: 1
+        despawnAfter: 15
+  # End Eclipse
 
 ## Tier 4 - Dungeon boss
 - type: entity

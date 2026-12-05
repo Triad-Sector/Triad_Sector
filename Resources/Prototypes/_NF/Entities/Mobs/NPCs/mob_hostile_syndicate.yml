@@ -47,6 +47,12 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
+  # Eclipse: Faction IFF, spacing and accuracy
+  - type: FactionIFF
+  - type: NPCSpacing
+  - type: NPCAccuracy
+    preset: Trained
+  # End Eclipse
 
 # Humans
 # Syndicate Captain, "armed" with AP Python
@@ -78,6 +84,22 @@
         path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/python_fire.ogg
         params:
           volume: 2.25
+    # Eclipse: Throwing flashbang
+    - type: NPCAbilities
+      abilities:
+      - id: Flashbang
+        minRange: 7
+        maxRange: 10
+        initialCooldown: 2
+        cooldown: 15
+        avoidAlliesRadius: 7
+        windup: 0.8
+        say: eclipse-npc-ability-flashbang
+        effect: !type:ThrowEntityEffect
+          proto: GrenadeFlashBang
+          prime: true
+          inaccuracy: 1
+    # End Eclipse
 
 - type: entity
   parent: MobSyndicateNavalCaptainA
@@ -144,6 +166,21 @@
       availableModes:
       - SemiAuto
       soundGunshot: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+    # Eclipse: Throwing EMP grenade
+    - type: NPCAbilities
+      abilities:
+      - id: Emp
+        minRange: 3
+        maxRange: 9
+        initialCooldown: 2
+        cooldown: 15
+        windup: 0.8
+        say: eclipse-npc-ability-emp
+        effect: !type:ThrowEntityEffect
+          proto: EmpGrenade
+          prime: true
+          inaccuracy: 1
+    # End Eclipse
 
 - type: entity
   parent: MobSyndicateNavalEngineerA
@@ -208,6 +245,21 @@
       - SemiAuto
       soundGunshot:
         collection: BulletMiss
+    # Eclipse: Throwing smoke grenade
+    - type: NPCAbilities
+      abilities:
+      - id: Smoke
+        minRange: 3
+        maxRange: 8
+        initialCooldown: 2
+        cooldown: 15
+        windup: 0.8
+        say: eclipse-npc-ability-smoke
+        effect: !type:ThrowEntityEffect
+          proto: SmokeGrenade
+          prime: true
+          inaccuracy: 1
+    # End Eclipse
 
 - type: entity
   parent: MobSyndicateNavalMedicA
@@ -271,6 +323,22 @@
       availableModes:
         - SemiAuto
       soundGunshot: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+    # Eclipse: Throwing flashbang
+    - type: NPCAbilities
+      abilities:
+      - id: Flashbang
+        minRange: 7
+        maxRange: 10
+        initialCooldown: 2
+        cooldown: 15
+        avoidAlliesRadius: 7
+        windup: 0.8
+        say: eclipse-npc-ability-flashbang
+        effect: !type:ThrowEntityEffect
+          proto: GrenadeFlashBang
+          prime: true
+          inaccuracy: 1
+    # End Eclipse
 
 - type: entity
   parent: MobSyndicateNavalSecondOfficerA
@@ -333,6 +401,22 @@
       availableModes:
         - FullAuto
       soundGunshot: /Audio/Weapons/Guns/Gunshots/smg.ogg
+    # Eclipse: Throwing frag grenade
+    - type: NPCAbilities
+      abilities:
+      - id: Frag
+        minRange: 5
+        maxRange: 9
+        initialCooldown: 2
+        cooldown: 15
+        avoidAlliesRadius: 3
+        windup: 0.8
+        say: eclipse-npc-ability-frag-out
+        effect: !type:ThrowEntityEffect
+          proto: ExGrenade
+          prime: true
+          inaccuracy: 1
+    # End Eclipse
 
 - type: entity
   parent: MobSyndicateNavalOperatorA
@@ -458,6 +542,21 @@
       - FullAuto
       soundGunshot:
         path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/viper_fire.ogg
+    # Eclipse: Throwing smoke grenade
+    - type: NPCAbilities
+      abilities:
+      - id: Smoke
+        minRange: 3
+        maxRange: 8
+        initialCooldown: 2
+        cooldown: 15
+        windup: 0.8
+        say: eclipse-npc-ability-smoke
+        effect: !type:ThrowEntityEffect
+          proto: SmokeGrenade
+          prime: true
+          inaccuracy: 1
+    # End Eclipse
 
 - type: entity
   parent: MobSyndicateNavalSaboteurA
@@ -554,6 +653,22 @@
       availableModes:
       - SemiAuto
       soundGunshot: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+    # Eclipse: Throwing frag grenade
+    - type: NPCAbilities
+      abilities:
+      - id: Frag
+        minRange: 5
+        maxRange: 9
+        initialCooldown: 2
+        cooldown: 15
+        avoidAlliesRadius: 3
+        windup: 0.8
+        say: eclipse-npc-ability-frag-out
+        effect: !type:ThrowEntityEffect
+          proto: ExGrenade
+          prime: true
+          inaccuracy: 1
+    # End Eclipse
 
 - type: entity
   parent: MobSyndicateNavalCommanderA
@@ -620,6 +735,18 @@
       - FullAuto
       soundGunshot:
         path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/viper_fire.ogg
+    # Eclipse: Knife stab at close range
+    - type: NPCAbilities
+      abilities:
+      - id: Knife
+        minRange: 0
+        maxRange: 1.5
+        initialCooldown: 0
+        cooldown: 2
+        effect: !type:MeleeWithItemEffect
+          item: CombatKnife
+          activate: false
+    # End Eclipse
 
 - type: entity
   parent: MobSyndicateNavalDeckhandA

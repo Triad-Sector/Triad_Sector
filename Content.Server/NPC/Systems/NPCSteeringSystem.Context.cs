@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server._Eclipse.NPC; // Eclipse
 using Content.Server.Examine;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
@@ -658,6 +659,18 @@ public sealed partial class NPCSteeringSystem
     {
         var objectRadius = 0.25f;
         var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
+        // Eclipse: NPC spacing radius, only while it has a target
+        _spacingQuery.TryComp(uid, out var spacing);
+        if (spacing != null &&
+            (!_htnQuery.TryComp(uid, out var htn) ||
+             !htn.Blackboard.TryGetValue<EntityUid>(spacing.TargetKey, out _, EntityManager)))
+        {
+            spacing = null;
+        }
+
+        if (spacing != null)
+            detectionRadius = MathF.Max(detectionRadius, spacing.Radius);
+        // End Eclipse
         var ourVelocity = body.LinearVelocity;
         _factionQuery.TryGetComponent(uid, out var ourFaction);
         var ents = _entSetPool.Get();
@@ -674,7 +687,10 @@ public sealed partial class NPCSteeringSystem
                 !_factionQuery.TryGetComponent(ent, out var otherFaction) ||
                 !_npcFaction.IsEntityFriendly((uid, ourFaction), (ent, otherFaction)) ||
                 // Use <= 0 so we ignore stationary friends in case.
-                Vector2.Dot(otherBody.LinearVelocity, ourVelocity) <= 0f)
+                // Eclipse: Also space from standing allies
+                // Vector2.Dot(otherBody.LinearVelocity, ourVelocity) <= 0f)
+                spacing is not { IncludeStationary: true } && Vector2.Dot(otherBody.LinearVelocity, ourVelocity) <= 0f)
+                // End Eclipse
             {
                 continue;
             }
@@ -711,6 +727,11 @@ public sealed partial class NPCSteeringSystem
             obstacleDirection = offsetRot.RotateVec(obstacleDirection);
             var norm = obstacleDirection.Normalized();
             weight *= 0.25f;
+
+            // Eclipse: Closer allies push harder
+            if (spacing != null)
+                weight = spacing.Weight * (distance == 0f ? 1f : 1f - distance / detectionRadius);
+            // End Eclipse
 
             for (var i = 0; i < InterestDirections; i++)
             {
