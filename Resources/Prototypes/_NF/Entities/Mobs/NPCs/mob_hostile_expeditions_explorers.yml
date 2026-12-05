@@ -73,6 +73,20 @@
             sprite: _Triad/Effects/greyscale_plasma_burns.rsi
             state: plasma-humanoid
             visible: true
+  # Eclipse: Throwing rocks
+  - type: NPCAbilities
+    abilities:
+    - id: Rock
+      minRange: 3
+      maxRange: 7
+      initialCooldown: 2
+      cooldown: 8
+      windup: 0.4
+      effect: !type:ThrowEntityEffect
+        proto: DesertStone
+        inaccuracy: 1
+        despawnAfter: 15
+  # End Eclipse
 
 # Variations
 ## Tier 1
@@ -221,6 +235,28 @@
     availableModes:
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/kinetic_accel.ogg
+  # Eclipse: Crowbar swing at close range, throwing rocks
+  - type: NPCAbilities
+    abilities:
+    - id: Crowbar
+      minRange: 0
+      maxRange: 1.5
+      initialCooldown: 0
+      cooldown: 2
+      effect: !type:MeleeWithItemEffect
+        item: Crowbar
+        activate: false
+    - id: Rock
+      minRange: 3
+      maxRange: 7
+      initialCooldown: 2
+      cooldown: 8
+      windup: 0.4
+      effect: !type:ThrowEntityEffect
+        proto: DesertStone
+        inaccuracy: 1
+        despawnAfter: 15
+  # End Eclipse
 
 ## Tier 2
 - type: entity
@@ -330,6 +366,28 @@
     availableModes:
     - FullAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/kinetic_accel.ogg
+  # Eclipse: Crowbar swing at close range, throwing rocks
+  - type: NPCAbilities
+    abilities:
+    - id: Crowbar
+      minRange: 0
+      maxRange: 1.5
+      initialCooldown: 0
+      cooldown: 2
+      effect: !type:MeleeWithItemEffect
+        item: Crowbar
+        activate: false
+    - id: Rock
+      minRange: 3
+      maxRange: 7
+      initialCooldown: 2
+      cooldown: 8
+      windup: 0.4
+      effect: !type:ThrowEntityEffect
+        proto: DesertStone
+        inaccuracy: 1
+        despawnAfter: 15
+  # End Eclipse
 
 # Tier 3
 - type: entity
@@ -446,6 +504,28 @@
   - type: PointLight
     radius: 7
     energy: 3
+  # Eclipse: Crowbar swing at close range, throwing rocks
+  - type: NPCAbilities
+    abilities:
+    - id: Crowbar
+      minRange: 0
+      maxRange: 1.5
+      initialCooldown: 0
+      cooldown: 2
+      effect: !type:MeleeWithItemEffect
+        item: Crowbar
+        activate: false
+    - id: Rock
+      minRange: 3
+      maxRange: 7
+      initialCooldown: 2
+      cooldown: 8
+      windup: 0.4
+      effect: !type:ThrowEntityEffect
+        proto: DesertStone
+        inaccuracy: 1
+        despawnAfter: 15
+  # End Eclipse
 
 - type: entity
   name: hauler

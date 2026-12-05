@@ -1,0 +1,38 @@
+# NPC accuracy presets. Spread in degrees, distance in tiles, time in seconds.
+
+- type: npcAccuracyPreset
+  id: Untrained # pirates, scavengers, cultists
+  values:
+    aimSpread: 12
+    spreadPerTile: 1.5
+    leadAccuracy: 0.3
+    missChance: 0.25
+    settleTime: 1.5
+    initialSpread: 20
+
+- type: npcAccuracyPreset
+  id: Trained # mercenary soldiers, Syndicate crew
+  values:
+    aimSpread: 6
+    spreadPerTile: 0.75
+    leadAccuracy: 0.7
+    missChance: 0.1
+    settleTime: 0.8
+    initialSpread: 12
+
+- type: npcAccuracyPreset
+  id: Elite # specialists, snipers, bosses
+  values:
+    aimSpread: 2
+    spreadPerTile: 0.3
+    leadAccuracy: 0.9
+    missChance: 0.03
+    settleTime: 0.4
+    initialSpread: 5
+
+- type: npcAccuracyPreset
+  id: Turret # perfect aim
+  values:
+    shooterMovingMultiplier: 1
+    targetMovingMultiplier: 1
+    smokeMultiplier: 1

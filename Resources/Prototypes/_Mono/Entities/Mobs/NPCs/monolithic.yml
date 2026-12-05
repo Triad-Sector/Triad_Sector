@@ -460,6 +460,20 @@
     rootTask:
       task: SimpleHostileCompound
   - type: MovementIgnoreGravity
+  # Eclipse: Throwing boulder
+  - type: NPCAbilities
+    abilities:
+    - id: Boulder
+      minRange: 3
+      maxRange: 9
+      initialCooldown: 4
+      cooldown: 45
+      avoidAlliesRadius: 1.5
+      windup: 1.2
+      effect: !type:ShootProjectileEffect
+        proto: EclipseGolemBoulder
+        speed: 12
+  # End Eclipse
 
 # locust
 

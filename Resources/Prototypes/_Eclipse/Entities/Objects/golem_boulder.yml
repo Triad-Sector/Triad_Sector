@@ -1,0 +1,26 @@
+# Eclipse: Monolith golem boulder throw
+- type: entity
+  parent: BaseBullet
+  id: EclipseGolemBoulder
+  name: boulder
+  description: A chunk of rock thrown hard enough to floor you.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: false
+    sprite: _Mono/Objects/Misc/desert_stone.rsi
+    state: icon
+    scale: 1.5, 1.5
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 10
+    soundHit:
+      collection: MetalThud
+  - type: StaminaDamageOnCollide
+    damage: 100
+  - type: ProjectileThrowOnHit
+    speed: 6
+    distance: 2
+  - type: TimedDespawn
+    lifetime: 2
